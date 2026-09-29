@@ -5,7 +5,7 @@
 
 ---
 
-### Avatar
+### Avatars
 
 <details>
 <summary><a href="Uber-Shader">Uber</a></summary>
@@ -65,7 +65,7 @@
 
 ---
 
-### World
+### Worlds
 
 <details>
 <summary><a href="Standard-Shader">Standard</a></summary>
@@ -172,7 +172,7 @@
 
 ---
 
-### VFX & Camera
+### Special Effects
 
 <details>
 <summary><a href="Particle-Shader">Particles</a></summary>
