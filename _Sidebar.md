@@ -5,7 +5,7 @@
 
 ---
 
-### Avatars
+### Avatar Shaders
 
 <details>
 <summary><a href="Uber-Shader">Uber</a></summary>
@@ -65,7 +65,7 @@
 
 ---
 
-### Worlds
+### Environment Shaders
 
 <details>
 <summary><a href="Standard-Shader">Standard</a></summary>
@@ -172,7 +172,7 @@
 
 ---
 
-### Special Effects
+### Special Effect Shaders
 
 <details>
 <summary><a href="Particle-Shader">Particles</a></summary>
