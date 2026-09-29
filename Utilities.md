@@ -67,8 +67,9 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 - **Enable**: Turns AreaLit on or off.
 - **Specular Occlusion**: Turns AreaLit specular occlusion on or off.
 - **Strength** and **Roughness Multiplier**: The AreaLit values.
-- **Light Mesh** and **Light Texture 0** to **Light Texture 3**: AreaLit's light mesh and light textures. These fields accept any kind of texture (regular textures, Render Textures, or texture arrays), so check the result on your materials.
-- **Occlusion**: The AreaLit occlusion texture.
+- **Light Mesh** and **Light Texture 0** to **Light Texture 2**: AreaLit's light mesh and light textures. These accept any 2D texture, including regular textures and Render Textures.
+- **Light Texture 3**: AreaLit's static light textures. Only accepts a texture array.
+- **Occlusion**: The AreaLit occlusion texture. Accepts any 2D texture.
 - **Occlusion UV Set**: Which coordinates the occlusion texture uses: `UV0` to `UV4`, or `Lightmap UV`.
 
 ## Texture Packer
