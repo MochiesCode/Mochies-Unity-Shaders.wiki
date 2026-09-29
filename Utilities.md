@@ -27,7 +27,7 @@ These buttons act immediately, without **Apply Changes**.
 ### Swap Shaders
 Moves every found material from one shader to another.
 - **Change from**: The shader to swap away from.
-  - `Unity Standard`: Unity's built-in Standard shader (and Autodesk Interactive).
+  - `Unity Standard`: Unity's built-in Standard shader, including Standard (Specular setup) and Autodesk Interactive.
   - `Filamented`: Silent's Filamented shader.
   - `Standard`, `Standard Lite`, or `Standard Mobile`: One of Mochie's Standard variants.
 - **To**: The Mochie Standard variant to swap to: `Standard`, `Standard Lite`, or `Standard Mobile`.
@@ -37,7 +37,7 @@ Swapping between Mochie's Standard variants keeps every setting, since they shar
 
 Every swap works the same as picking the new shader in the material's inspector: the shader's keywords, blending mode, and render queue are set up right away.
 
-When swapping from `Unity Standard`, the textures are carried over to Mochie's Standard: the base color map and color (with tiling and offset), alpha cutoff, normal map, metallic map, occlusion map, height map, emission map and color, detail base color, detail normal map, and detail mask. From Autodesk Interactive, its roughness map carries over too. Values that work differently in Mochie's Standard, like the Metallic and Smoothness sliders, the smoothness stored in the metallic map's alpha, and the rendering mode, aren't carried over, so check each swapped material afterwards.
+When swapping from `Unity Standard`, the textures are carried over to Mochie's Standard: the base color map and color (with tiling and offset), alpha cutoff, normal map, metallic map, occlusion map, height map, emission map and color, detail base color, detail normal map, and detail mask. From Autodesk Interactive, its roughness map carries over too. Standard (Specular setup) materials are switched to the `Specular` workflow with smoothness read from the specular map's alpha, as in Unity, and keep their specular map, specular color, and smoothness value. Values that work differently in Mochie's Standard, like the Metallic and Smoothness sliders, the smoothness stored in the metallic map's alpha, and the rendering mode, aren't carried over, so check each swapped material afterwards.
 
 ### Settings
 The rest of the window holds settings to apply to every found material. Each one has a checkbox on its left: only checked settings are applied, and unchecked settings are left as they are on each material. That lets you change one setting everywhere without flattening the rest.
