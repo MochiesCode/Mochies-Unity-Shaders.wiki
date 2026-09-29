@@ -35,7 +35,9 @@ Moves every found material from one shader to another.
 
 Swapping between Mochie's Standard variants keeps every setting, since they share the same properties. Features the new variant doesn't have (see the [variant table](Standard-Shader#-variants)) are ignored, and come back if you swap back.
 
-Swapping from `Unity Standard` or `Filamented` only changes the shader. Mochie's Standard names most properties differently, so only settings that share a name carry over: the base color map and color (with tiling and offset), alpha cutoff, occlusion map, emission map and color, detail normal map, and detail mask. Normal maps, metallic and smoothness maps, height maps, and the rendering mode have to be set again. Select each swapped material afterwards to check it; the inspector also sets up the material's shader keywords the first time it's shown.
+Every swap works the same as picking the new shader in the material's inspector: the shader's keywords, blending mode, and render queue are set up right away.
+
+When swapping from `Unity Standard`, the textures are carried over to Mochie's Standard: the base color map and color (with tiling and offset), alpha cutoff, normal map, metallic map, occlusion map, height map, emission map and color, detail base color, detail normal map, and detail mask. From Autodesk Interactive, its roughness map carries over too. Values that work differently in Mochie's Standard, like the Metallic and Smoothness sliders, the smoothness stored in the metallic map's alpha, and the rendering mode, aren't carried over, so check each swapped material afterwards.
 
 ### Settings
 The rest of the window holds settings to apply to every found material. Each one has a checkbox on its left: only checked settings are applied, and unchecked settings are left as they are on each material. That lets you change one setting everywhere without flattening the rest.
