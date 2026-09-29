@@ -21,7 +21,7 @@ Patron-only shaders are documented here and marked with a 🔒. They're distribu
 
 ---
 
-### World & Environment Shaders
+### Environment Shaders
 - **[Standard Shader](Standard-Shader)**: PBR environment shader supporting Metallic, Packed Metallic, and Specular workflows, Parallax Occlusion Mapping (POM), Unity Standard and Filament specular models, Screen Space Reflections (SSR), multi-layer wind, procedural rain & puddles, and integrations for Bakery, LTCGI, AreaLit, and VRChat Light Volumes. Available in **Standard**, **Standard Lite** (fewer variants for faster compile times), and **Standard Mobile** (optimized for mobile/Quest).
 
 - **[Water Shader](Water-Shader)**: Water shader with 4 vertex displacement modes (Gerstner waves, noise, Voronoi, flipbooks), wave crest SSS, dual normal maps, flow mapping, depth fog, caustics with directional light tracking, foam, and SSR. Includes the [Underwater Visuals](Underwater-Visuals) companion shader.
@@ -35,7 +35,7 @@ Patron-only shaders are documented here and marked with a 🔒. They're distribu
 
 ---
 
-### VFX & Camera Shaders
+### Special Effects Shaders
 - **[Particle Shader](Particle-Shader)**: VFX shader for Unity Shuriken particle systems with soft particles, flipbook frame blending, distortion, AudioLink, and optional lit PBR shading.
 - **Particles X** 🔒 *Patrons only*: Adds polar/panosphere UVs, dissolve, random hue, rim lighting, cutout rims, light-reactive emission, and outlines.
 
