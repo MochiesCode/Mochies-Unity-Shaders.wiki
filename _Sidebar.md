@@ -172,7 +172,7 @@
 
 ---
 
-### Special Effect Shaders
+### Special Effects Shaders
 
 <details>
 <summary><a href="Particle-Shader">Particles</a></summary>
