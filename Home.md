@@ -44,11 +44,3 @@ Patron-only shaders are documented here and marked with a 🔒. They're distribu
 
 - **[Corruption Shader](Corruption-Shader)** 🔒 *Patrons only*: Procedural cosmic corruption effect using layered 3D noise (tanoise / simplex) and a rotating starfield.
 ---
-
-## 📋 System Requirements
-
-| Parameter | Specification |
-| :--- | :--- |
-| **Unity Version** | `2019 or newer, written specifically for 2022.3` (the version used by VRChat) |
-| **Render Pipeline** | Built-in Render Pipeline (BiRP) |
-| **Depth Texture** | Required for depth-based features. In VRChat, add the **Depth Light** prefab from `Assets/Mochie/Unity/Prefabs`. |
