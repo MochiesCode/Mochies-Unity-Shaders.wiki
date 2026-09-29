@@ -59,8 +59,10 @@ The inspectors set the render queue automatically from the blending mode:
 
 ## 🧰 Editor Tools
 
-- **Tools > Mochie > Global Standard Settings**: Applies specularity, lightmapping, filtering, and AreaLit settings to many Standard materials at once, and swaps materials between Standard, Standard Lite, and Standard Mobile. Supports undo.
-- **Tools > Mochie > Convert to Flipbook Asset** (also on the **Assets** right-click menu): Converts a GIF into a texture array flipbook.
-- **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)**: Creates a new material with the chosen shader.
-- **Texture Packer**: Built into the inspectors to pack separate PBR maps into one packed texture.
-- **Automatic Material Upgrades**: When imported, materials made with older versions of Standard or Standard Lite have their settings migrated to the current property names.
+The package includes these editor utilities. See [Utilities](Utilities) for full details.
+
+- [Global Standard Settings](Utilities#global-standard-settings): Applies specularity, lightmapping, filtering, and AreaLit settings to many Standard materials at once, and swaps materials between Standard variants.
+- [Texture Packer](Utilities#texture-packer): The **Pack Textures** button in the inspectors packs separate PBR maps into one packed texture.
+- [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset): Converts a GIF into a texture array flipbook.
+- [Create Material](Utilities#create-material): Creates a new material that uses Standard, Standard Lite, or Standard Mobile.
+- [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version.

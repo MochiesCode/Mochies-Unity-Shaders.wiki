@@ -1,6 +1,7 @@
 ### [Home](Home)
 
 - [Installation & Setup](Installation-and-Setup)
+- [Utilities](Utilities)
 - [Free vs. Patrons Only](Home#-free-vs-patrons-only)
 
 ---
