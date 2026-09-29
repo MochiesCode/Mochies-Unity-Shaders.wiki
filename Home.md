@@ -1,5 +1,3 @@
-## 🔒 Free vs. Patrons Only
-
 | Free | 🔒 Patrons only |
 | :--- | :--- |
 | Uber, Uber (Outline) | Uber X, Uber X (Outline) |
