@@ -11,7 +11,7 @@
 | LED Screen, LED Screen (Transparent) | Corruption |
 | | Blindness package, X-Ray package |
 
-Patron-only shaders are documented here and marked with a 🔒 so you know what's available. They're distributed only through [Patreon](https://www.patreon.com/mochieshaders).
+Patron-only shaders are documented here and marked with a 🔒. They're distributed only through [Patreon](https://www.patreon.com/mochieshaders).
 
 ---
 
