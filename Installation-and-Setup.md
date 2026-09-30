@@ -16,15 +16,6 @@ Patron-only shaders and packages (see [Free vs. Patrons Only](Home#-free-vs-patr
 
 ---
 
-## ⚙️ Project Requirements
-
-| Requirement | Details |
-| :--- | :--- |
-| **Unity** | `2022.3` (the version used by VRChat) |
-| **Render Pipeline** | Built-in Render Pipeline |
-
----
-
 ## 🌫️ Depth Texture & the Depth Light Prefab
 
 Some features read the camera depth texture:
