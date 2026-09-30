@@ -2,6 +2,7 @@
 🔒 = Patrons only<br>
 - [Installation & Setup](Installation-and-Setup)
 - [Utilities](Utilities)
+- [PBR Overview](PBR-Overview)
 
 ---
 
