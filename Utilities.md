@@ -94,7 +94,7 @@ Clicking it:
    - **With alpha**: `High Quality` (BC7 on PC). `Normal Quality` with alpha (DXT5) is the same size, so the cleaner format costs nothing extra.
 3. Assigns it to the packed map slot, switches the workflow to Packed Metallic, sets the channel selectors to match the layout above, and turns on packed height if a height map was included.
 
-**Packing again** overwrites the texture made last time, as long as it's still assigned to the packed map slot. Its import settings are reset to the ones above, since the compression depends on whether there's an alpha channel. Platform overrides are kept, so use one to lower the **Max Size** or compression for a platform such as Android. Otherwise a new file is created, with a number added if the name is taken. Materials that aren't saved as assets, or that are outside the `Assets` folder (such as in a read-only package), save their packed texture in `Assets`.
+**Packing again** overwrites the texture made last time, as long as it's still assigned to the packed map slot. Otherwise a new file is created, with a number added if the name is taken. Any of the settings above that you changed since the last pack are kept, as are platform overrides. The rest are updated, so an untouched **Max Size** follows the new resolution and untouched compression follows whether there's an alpha channel. Materials that aren't saved as assets, or that are outside the `Assets` folder (such as in a read-only package), save their packed texture in `Assets`.
 
 **Multiple materials**: With several materials selected, each one is packed into its own texture. The workflow only switches once every material packed successfully. If one fails, the Console says why.
 
