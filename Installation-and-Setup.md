@@ -1,7 +1,5 @@
 How to install **Mochie's Shaders** and set up your project.
 
----
-
 ## 📦 Installation
 
 ### Free Shaders
@@ -13,8 +11,6 @@ The shaders install to `Assets/Mochie`.
 
 ### 🔒 Patron-Only Shaders
 Patron-only shaders and packages (see [Free vs. Patrons Only](Home#-free-vs-patrons-only)) are distributed only through [Patreon](https://www.patreon.com/mochieshaders).
-
----
 
 ## 🌫️ Depth Texture & the Depth Light Prefab
 
@@ -31,8 +27,6 @@ Unity only generates a depth texture when something requests it. In VRChat you c
 - **Worlds**: Place a Depth Light in the scene if no directional light with shadows is present.
 - **Avatars**: Parent a Depth Light anywhere on the avatar. Its position doesn't matter.
 
----
-
 ## 🧱 Render Queues
 
 The inspectors set the render queue automatically from the blending mode:
@@ -45,8 +39,6 @@ The inspectors set the render queue automatically from the blending mode:
 
 - **Screen Space Reflections and refraction** need to render after opaque geometry. For example, Standard moves opaque materials with SSR to queue `2501`, and Uber's SSR and refraction require a queue of `2501` or higher.
 - **Render Queue Offset**: Most inspectors (Standard, Glass, Water, Particles, Taken 🔒) have an offset field that adds to or subtracts from the queue above.
-
----
 
 ## 🧰 Editor Tools
 
