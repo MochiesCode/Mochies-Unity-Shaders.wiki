@@ -246,4 +246,3 @@
 - [Issue Tracker](https://github.com/MochiesCode/Mochies-Unity-Shaders/issues)
 
 🔒 = Patrons only<br>
-🚧 = Unreleased, work in progress
