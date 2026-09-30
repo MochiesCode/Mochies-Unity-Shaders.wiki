@@ -7,6 +7,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
 | [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie > Shaders** | Moves materials made with older versions of Standard and Standard Lite to the current version. |
+| [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Unreleased, work in progress.* Removes textures a material doesn't use from builds. |
 
 ## Global Standard Settings
 
@@ -159,3 +160,46 @@ Afterwards, the materials are saved and the Console shows how many were upgraded
 **Material variants** (materials that inherit from a parent material) are skipped, since they take their shader from their parent. Upgrade the parent material instead.
 
 Back up your project before upgrading a large number of materials.
+
+## Build Texture Stripper 🚧
+
+> [!WARNING]
+> **Unreleased and a work in progress.** The Build Texture Stripper isn't in any released version yet. Everything below may change before it ships, and it may not work correctly in every project. Back up your project before trying it.
+
+Materials often keep textures they no longer use, such as the separate metallic and roughness maps left behind after switching to a packed workflow, or the textures of a feature that's been turned off. Unity still includes those textures in builds, which makes uploads bigger and uses more memory. The Build Texture Stripper finds these unused textures on Mochie materials and leaves them out of builds, without changing your materials.
+
+Open it with **Tools > Mochie > Build Texture Stripper**, or right-click an object in the Hierarchy and choose **Mochie > Analyze Textures for Build** to open it and scan that object straight away.
+
+It works with every Mochie shader. Materials using other shaders are ignored.
+
+### How It Works
+A texture counts as unused when the shader can't sample it with the material's current settings. The rules follow the shader code rather than the inspector, and they err on the side of keeping a texture. For example, a feature is only treated as off when both its toggle and its shader keyword agree it's off.
+
+When stripping, the tool never edits your material assets. Instead, it swaps each affected material for a copy with the unused textures removed, only on the copy of the scene or avatar that's being built. A material used by several objects gets a single copy, so batching and instancing aren't affected.
+
+### Build Pipeline Settings
+These settings are saved in the project's `ProjectSettings` folder, so they apply to everyone who builds the project.
+- **Strip Unused Textures on Build**: Off by default. When on, unused textures are stripped from:
+  - **Worlds and player builds**: every scene in the build.
+  - **VRChat avatars**: the copy of the avatar the VRChat SDK builds. This runs after VRCFury and Modular Avatar, so the animators they add are included in the animation check. The stripped copies are saved in a temporary `Assets/_MochieTextureStripperTemp` folder during the build and deleted afterwards. If an error occurs, the avatar build is cancelled instead of uploading with missing materials.
+
+  Play mode is never stripped. Use the [test clone](#analyze--preview) to preview the result.
+- **Animation Safety Check**: On by default. Textures on any material property that an animation changes are never stripped. This covers Animators, Timeline, legacy Animation components, VRChat playable layers, and VRCFury and Modular Avatar components. Animating a texture's tiling or offset also protects that texture.
+- **Strip Features Disabled by Zero Strength / Black Color**: Off by default. Also treats a feature as off when its strength is 0 or its color is black. Only turn this on if no scripts (such as Udon) or material property blocks change those values while the game is running, since the tool can't see those changes. Animations are still checked.
+- **Log Build Summary in Console**: On by default. After each build, the Console lists every texture that was stripped and why.
+
+### Analyze & Preview
+Scans an object without changing anything, so you can check what would be stripped.
+- **Target Avatar / Object**: The object to scan, including all of its children. Defaults to the selected object when the window opens.
+- **Use Selected Object**: Sets the target to the object selected in the Hierarchy.
+- **Scan Unused Textures**: Lists every Mochie material on the target that has unused textures, with each texture slot and the reason it's unused. **Ping** highlights the material in the Project window.
+
+Slots marked *(build only)* are the shader's built-in default textures (such as the Filament LUT, SSR noise, and rain textures), or textures for features the shader doesn't currently sample. They're stripped from builds, but **Clean In-Place** leaves them assigned.
+
+Below the results:
+- **Create Non-Destructive Test Clone in Scene**: Duplicates the target as `<Name>_StrippedTest` and strips it the same way a build would, so you can check it still looks right. Your materials are unchanged. Delete the clone when you're done.
+- **Clean In-Place (Modify Project Assets)**: Removes the unused textures from the material assets themselves, after asking you to confirm. Since materials are shared, this affects every object that uses them, and the animation check only covers the target and the open scenes. Materials that can't be edited (materials inside a model or scene file, or in a read-only package) are skipped. It can be undone with **Ctrl+Z**.
+
+### Things to Know
+- If something other than a renderer still references an original material, such as an animation that swaps materials, a Udon script's material list, or a prefab spawned at runtime, the original still ships with all of its textures. The Console warns you and lists those materials. Scripts that compare a renderer's material to the original will also see the stripped copy instead.
+- Textures that scripts assign or change while the game is running aren't detected.

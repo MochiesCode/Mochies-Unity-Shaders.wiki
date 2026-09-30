@@ -2,6 +2,7 @@
 
 - [Installation & Setup](Installation-and-Setup)
 - [Utilities](Utilities)
+  - [Build Texture Stripper](Utilities#build-texture-stripper-) 🚧
 
 ---
 
@@ -245,4 +246,5 @@
 - [GitHub Repository](https://github.com/MochiesCode/Mochies-Unity-Shaders)
 - [Issue Tracker](https://github.com/MochiesCode/Mochies-Unity-Shaders/issues)
 
-🔒 = Patrons only
+🔒 = Patrons only<br>
+🚧 = Unreleased, work in progress
