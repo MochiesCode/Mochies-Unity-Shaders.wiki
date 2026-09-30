@@ -87,10 +87,10 @@ A workflow is how the PBR maps are supplied to the shader. It's set with the **W
 | Shader | Metallic | Packed Metallic | Specular |
 | :--- | :---: | :---: | :---: |
 | Standard, Standard Lite, Standard Mobile | Yes | Yes | Yes |
-| Uber | Yes | Yes | Yes (2 variants) |
-| Glass | Yes | Yes | |
-| Particles | Yes | Yes | |
-| Splat Mapping 🔒 | | Yes | |
+| Uber | Yes | Yes | Yes |
+| Glass | Yes | Yes | No |
+| Particles | Yes | Yes | No |
+| Splat Mapping 🔒 | | Yes | No |
 
 ### Metallic
 Base color, metallic, and roughness, each in its own texture, along with optional occlusion and height maps. It's the default everywhere, the easiest to author, and matches what most tools and texture libraries produce.
