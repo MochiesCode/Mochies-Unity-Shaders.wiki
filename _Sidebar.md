@@ -1,4 +1,4 @@
-### [Home](Home)
+### [Home](Home) 🔒 = Patrons only<br>
 
 - [Installation & Setup](Installation-and-Setup)
 - [Utilities](Utilities)
@@ -244,5 +244,3 @@
 - [Patreon](https://www.patreon.com/mochieshaders)
 - [GitHub Repository](https://github.com/MochiesCode/Mochies-Unity-Shaders)
 - [Issue Tracker](https://github.com/MochiesCode/Mochies-Unity-Shaders/issues)
-
-🔒 = Patrons only<br>
