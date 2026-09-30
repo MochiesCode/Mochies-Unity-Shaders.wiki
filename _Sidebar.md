@@ -2,7 +2,6 @@
 
 - [Installation & Setup](Installation-and-Setup)
 - [Utilities](Utilities)
-  - [Build Texture Stripper](Utilities#build-texture-stripper-) 🚧
 
 ---
 
