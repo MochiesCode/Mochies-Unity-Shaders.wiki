@@ -253,5 +253,5 @@ PBR materials only look as good as the lighting around them.
 | Packed material looks wrong | Channel selectors don't match the texture | Check the channel selectors, especially in Uber. See [Packed Maps](#packed-maps). |
 | Blocky artifacts in packed channels | Compression mixing the channels together | Set **Compression** to `High Quality`. |
 | Double shadows, or dirty looking lit areas | Lighting or occlusion baked into the base color | Use a clean base color, and put occlusion in the occlusion map. |
-| Everything looks like plastic | Uniform roughness | Add variation to the roughness map: wear, smudges, and scratches. |
+| Everything looks too clean or perfect | Uniform roughness | Add variation to the roughness map: wear, smudges, and scratches. |
 | Materials look different in every world | Reflections rely on each world's probes | Bake probes in your world. On avatars, use Uber's Cubemap or Fallback Cubemap. |
