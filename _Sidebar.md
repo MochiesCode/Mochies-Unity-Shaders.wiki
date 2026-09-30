@@ -1,5 +1,5 @@
-### [Home](Home) 🔒 = Patrons only<br>
-
+### [Home](Home)
+🔒 = Patrons only<br>
 - [Installation & Setup](Installation-and-Setup)
 - [Utilities](Utilities)
 
