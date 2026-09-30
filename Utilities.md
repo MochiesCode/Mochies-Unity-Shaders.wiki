@@ -7,7 +7,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
 | [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** | Moves materials made with older versions of Standard and Standard Lite to the current version. |
-| [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Unreleased, work in progress.* Removes textures a material doesn't use from builds. |
+| [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Work in progress, use at your own risk.* Removes textures a material doesn't use from builds. |
 
 ## Global Standard Settings
 
@@ -172,7 +172,7 @@ Back up your project before upgrading a large number of materials.
 ## Build Texture Stripper 🚧
 
 > [!WARNING]
-> **Unreleased and a work in progress.** The Build Texture Stripper isn't in any released version yet. Everything below may change before it ships, and it may not work correctly in every project. Back up your project before trying it.
+> **Work in progress, use at your own risk.** The Build Texture Stripper is experimental and may not work correctly in every project. Back up your project before using it, and check your builds with the [test clone](#analyze--preview) before uploading. The tool shows this warning at the top of its window too.
 
 Materials often keep textures they no longer use, such as the separate metallic and roughness maps left behind after switching to a packed workflow, or the textures of a feature that's been turned off. Unity still includes those textures in builds, which makes uploads bigger and uses more memory. The Build Texture Stripper finds these unused textures on Mochie materials and leaves them out of builds, without changing your materials.
 
