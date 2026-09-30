@@ -10,7 +10,7 @@ How to install **Mochie's Shaders** and set up your project.
 The shaders install to `Assets/Mochie`.
 
 ### 🔒 Patron-Only Shaders
-Patron-only shaders and packages (see [Free vs. Patrons Only](Home#-free-vs-patrons-only)) are distributed only through [Patreon](https://www.patreon.com/mochieshaders).
+Patron-only shaders and packages are distributed only through [Patreon](https://www.patreon.com/mochieshaders), and follow the same setup process as the free package.
 
 ## 🌫️ Depth Texture & the Depth Light Prefab
 
