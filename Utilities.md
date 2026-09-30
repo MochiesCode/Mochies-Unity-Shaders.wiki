@@ -77,7 +77,7 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 
 ## Texture Packer
 
-The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps. The button is grayed out until at least one of the maps is assigned. Clicking it:
+The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps. The button is hidden until at least one of the maps is assigned. Clicking it:
 
 1. Packs the maps into these channels:
    - **R**: Occlusion
