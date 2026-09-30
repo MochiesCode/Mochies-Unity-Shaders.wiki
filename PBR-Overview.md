@@ -161,7 +161,6 @@ To fix a DirectX map:
 ## Texture Import Settings
 
 Select a texture in the Project window to see its import settings in the Inspector.
-- **sRGB (Color Texture)**: On for color textures (base color and emission). Off for data maps: metallic, roughness, occlusion, height, packed maps, and Standard's specular map. With it on, a data map is read darker than it was painted. A 50% gray roughness is read as about 21%, so the surface looks glossier and less metallic than intended. The Standard, Uber, Glass, and Splat Mapping 🔒 inspectors show a warning under most data maps imported with sRGB on, with a button that fixes it.
 - **Texture Type**: Set normal maps to `Normal map`, or their lighting comes out wrong.
 - **Compression**: For packed maps, `High Quality` (BC7 on PC) keeps each channel clean. Lower quality formats compress the channels together, so detail from one map bleeds into the others as blocky artifacts.
 - **Max Size**: Unity imports textures at up to 2048 by default. Raise it to use a larger texture at full resolution.
@@ -207,10 +206,10 @@ Photoshop, GIMP, Krita, and Affinity Photo work for editing maps, inverting smoo
 These are starting points, not rules. Real materials vary, and a little variation looks more natural than perfectly uniform values.
 
 ### Base Color
-- **Non-metals**: Roughly 30 to 240 in sRGB (0–255). Charcoal is about 50, and fresh snow is about 240.
-- **Metals**: Bright, roughly 180 to 255 in sRGB. Metals are never dark in the base color; darkness in metal comes from what it reflects.
+- **Non-metals**: Roughly 30 to 240, in the 0–255 values shown by image editors. Charcoal is about 50, and fresh snow is about 240.
+- **Metals**: Bright, roughly 180 to 255. Metals are never dark in the base color; darkness in metal comes from what it reflects.
 
-| Metal | Base Color (sRGB) |
+| Metal | Base Color (RGB) |
 | :--- | :--- |
 | Silver | 252, 250, 245 |
 | Aluminum | 245, 246, 246 |
@@ -244,7 +243,6 @@ PBR materials only look as good as the lighting around them.
 
 | Problem | Likely cause | Fix |
 | :--- | :--- | :--- |
-| Surfaces look too glossy or not metallic enough | Data maps imported with sRGB on | Turn off **sRGB (Color Texture)** on metallic, roughness, occlusion, height, and packed maps. |
 | Shiny where it should be dull, and dull where it should be shiny | A smoothness map used as roughness | Turn on **Smoothness Mode** in Standard, or invert the map. |
 | Bumps look lit from the wrong side | A DirectX normal map | Turn on **Flip Green Channel** in the import settings. |
 | Normal map lighting looks strange or washed out | Normal map not imported as one | Set **Texture Type** to `Normal map`. |

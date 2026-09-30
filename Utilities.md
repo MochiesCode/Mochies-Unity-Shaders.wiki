@@ -77,27 +77,42 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 
 ## Texture Packer
 
-The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps. The button is hidden until at least one of the maps is assigned. Clicking it:
+The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button appears in the Metallic workflow once at least one of the maps is assigned:
+- **[Standard](Standard-Shader#primary-textures)**: In Primary Textures, and in Detail Textures (Standard only).
+- **[Uber](Uber-Shader#primary-maps)**: In Textures > Primary Maps.
+- **[Glass](Glass-Shader#textures)**: In Surface.
+- **[Particles](Particle-Shader#lighting)**: In Lighting.
 
+Clicking it:
 1. Packs the maps into these channels:
    - **R**: Occlusion
-   - **G**: Roughness (or Smoothness, when the material uses smoothness)
+   - **G**: Roughness (a smoothness map stays smoothness, so Standard's **Smoothness Mode** still applies)
    - **B**: Metallic
-   - **A**: Height. The texture only gets an alpha channel when a height map is assigned.
-2. Saves the result as a PNG next to the material, named `<Material Name>_Packed.png`. Existing files are never overwritten: if the name is taken, a number is added (`_Packed 1.png`, `_Packed 2.png`, and so on). The texture is imported with **sRGB** off, which is correct for data maps.
-3. Assigns it to the **Packed Map** slot, switches the workflow to packed, sets the channel selectors to match the layout above, and turns on packed height if a height map was included.
+   - **A**: Height, in Standard and Uber. The texture only gets an alpha channel when a height map is assigned. Standard's detail maps put something else here (see below).
+2. Saves the result as a PNG next to the material, named `<Material Name>_PackedMap.png`, or `<Material Name>_DetailPackedMap.png` for Standard's detail maps. It's imported ready to use, with **High Quality** compression and a **Max Size** that fits the texture.
+3. Assigns it to the packed map slot, switches the workflow to Packed Metallic, sets the channel selectors to match the layout above, and turns on packed height if a height map was included.
 
+**Packing again** overwrites the texture made last time, as long as it's still assigned to the packed map slot. Any import settings you changed on it are kept. Otherwise a new file is created, with a number added if the name is taken. Materials that aren't saved as assets, or that are outside the `Assets` folder (such as in a read-only package), save their packed texture in `Assets`.
+
+**Multiple materials**: With several materials selected, each one is packed into its own texture. The workflow only switches once every material packed successfully. If one fails, the Console says why.
+
+**Ctrl+Z** undoes the changes to the material, but the packed texture file stays.
+
+### Keeping the Same Look
 The material should look the same before and after packing:
-- **Values are baked in.** Metallic and Roughness values multiply their maps, and the Occlusion value controls how strong the occlusion is, just as they do in the separate workflow. The packed strength values are then reset to 1, so nothing is applied twice.
+- **Standard, Glass, and Particles**: The Metallic and Roughness values multiply their maps, and the Occlusion value sets how strong the occlusion is. These are baked into the packed texture, and the packed strength values are then reset to 1, so nothing is applied twice.
+- **Uber**: Maps are packed as they are. The packed workflow still uses the **Occlusion Strength** and **Height Strength** values, and the Metallic and Roughness values only fill empty slots.
 - **Empty slots are filled with the value.** For example, with no metallic map and Metallic at 0, the blue channel is black. An empty occlusion slot is white (no occlusion).
-- **In Uber**, the Roughness and Metallic values are only used for empty slots. Assigned maps are packed as they are.
-- **Tiling and offset are baked in.** If a map has its own tiling and offset (like in Glass and Particles), they're applied while packing. The packed map's own tiling is reset to 1 and its offset to 0.
+- **Standard's detail maps** are packed as they are, since the detail strengths work the same way in both detail workflows. An empty detail slot is filled with the value that leaves the base unchanged under its blend mode. `Alpha` and `Lerp`, and the `Replace` mask mode, have no such value, so that detail's strength is set to 0 instead. It had no effect without a map anyway.
+  - **Alpha**: The packed detail map has one alpha channel, shared by all three maps for the `Alpha` blend mode. It's taken from the first map that uses `Alpha` blending (checking occlusion, then roughness, then metallic). If several maps use it with different textures, the Console warns that they'll all blend by that one alpha. With the `Replace` mask mode, the packed detail map has no alpha.
+- **Tiling in Glass and Particles**: These give each map its own tiling and offset. If every assigned map uses the same tiling, it moves to the packed map. Otherwise it's baked into the texture, and the resolution is raised to keep each map's detail, up to 8192 pixels.
+- **UV animation in Particles**: Scrolling and polar UV settings move to the packed map when every assigned map shares them. When they differ, packing can only bake in the static tiling, so a dialog warns that the UV animation will be dropped, with **Pack Anyway** and **Cancel**.
 
-A few more details:
-- **Only the red channel of each map is used**, so use grayscale maps. If a map stores its data in another channel, extract it first.
-- **Resolution**: The packed texture uses the largest width and height of the assigned maps. PNG and JPG maps are read from the original file at full resolution, ignoring their import settings. Other formats (such as TGA, TIF, PSD, or EXR) are read from the imported texture, so their **Max Size** and compression apply. Raise the Max Size first if they're downscaled.
-- **The separate maps stay assigned.** Switch the Workflow back to separate to return to them.
-- If the material isn't saved as an asset, the packed texture is saved in the `Assets` folder.
+### Source Maps
+- **One channel is read from each map**: green in Standard and Particles, and in Uber's occlusion map; red in Glass and Uber's other maps. That's the same channel each shader reads from the separate maps, so use grayscale maps. Single-channel textures work whichever channel is read.
+- **Resolution**: The packed texture uses the largest width and height of the assigned maps (larger when tiling is baked in). Maps are read from their original files at full resolution, ignoring their import settings like **Max Size** and compression. PNG and JPG files are read directly. Other formats, such as TGA, PSD, TIF, and EXR, are imported as a temporary uncompressed copy in `Assets/__MochieTexturePackerTemp`, which is deleted afterwards. Textures without an image file of their own are read from the imported texture.
+- **Precision**: The packed texture has 8 bits per channel, so 16-bit height maps are reduced to 8 bits.
+- **The separate maps stay assigned.** Switch the Workflow back to Metallic to return to them.
 
 ## Convert to Flipbook Asset
 
