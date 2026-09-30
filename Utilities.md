@@ -6,7 +6,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Texture Packer](#texture-packer) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs separate occlusion, roughness, metallic, and height maps into one texture. |
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
-| [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie > Shaders** | Moves materials made with older versions of Standard and Standard Lite to the current version. |
+| [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** | Moves materials made with older versions of Standard and Standard Lite to the current version. |
 | [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Unreleased, work in progress.* Removes textures a material doesn't use from builds. |
 
 ## Global Standard Settings
@@ -154,8 +154,8 @@ Standard and Standard Lite had their properties renamed and their shader files r
 - **When you import an older material later**, such as from an old unitypackage or a model's asset folder, it's upgraded automatically, without asking.
 
 ### Manual Upgrades
-- **Tools > Mochie > Shaders > Upgrade All Materials**: Scans every material in the project and upgrades the ones that need it.
-- **Tools > Mochie > Shaders > Upgrade Selected Materials** (also **Mochie > Upgrade Selected Materials** on the Project window's right-click menu): Upgrades only the selected materials. Selecting a folder includes every material inside it. Materials that don't need upgrading are skipped.
+- **Tools > Mochie > Upgrade All Materials**: Scans every material in the project and upgrades the ones that need it.
+- **Tools > Mochie > Upgrade Selected Materials** (also **Mochie > Upgrade Selected Materials** on the Project window's right-click menu): Upgrades only the selected materials. Selecting a folder includes every material inside it. Materials that don't need upgrading are skipped.
 
 ### What an Upgrade Does
 1. Switches the material to the current Standard or Standard Lite shader.
