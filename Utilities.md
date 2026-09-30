@@ -81,11 +81,11 @@ The **Pack Textures** button combines separate grayscale maps into one packed te
 
 | Shader | Section | Button appears when | Maps packed |
 | :--- | :--- | :--- | :--- |
-| [Standard](Standard-Shader#textures) (all variants) | Primary Textures | **Workflow** is `Metallic` | Occlusion, Roughness, Metallic, Height |
-| [Standard](Standard-Shader#detail-textures) | Detail Textures | **Workflow** is `Separate` | Occlusion, Roughness, Metallic |
-| [Uber](Uber-Shader#textures) | Textures | **Workflow** is `Metallic` | Occlusion, Roughness, Metallic, Height |
-| [Glass](Glass-Shader#surface) | Surface | **Workflow** is `Separate` | Occlusion, Roughness, Metallic |
-| [Particles](Particle-Shader#lighting) | Lighting | **Workflow** is `Separate` | Occlusion, Roughness, Metallic |
+| [Standard](Standard-Shader#textures) (all variants) | Primary Textures | Occlusion, Roughness, Metallic, Height |
+| [Standard](Standard-Shader#detail-textures) | Detail Textures | Occlusion, Roughness, Metallic |
+| [Uber](Uber-Shader#textures) | Textures | Occlusion, Roughness, Metallic, Height |
+| [Glass](Glass-Shader#surface) | Surface | Occlusion, Roughness, Metallic |
+| [Particles](Particle-Shader#lighting) | Lighting | Occlusion, Roughness, Metallic |
 
 The button is grayed out until at least one of the maps is assigned. Clicking it:
 1. Packs the maps into these channels:
