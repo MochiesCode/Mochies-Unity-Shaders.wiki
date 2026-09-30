@@ -118,19 +118,19 @@ With Triplanar sampling, only **Tiling** and **Offset** are shown.
 
 A second set of textures layered over the primary ones, usually tiled much smaller to add close-up detail, like grain on wood or pores on stone.
 
-- **Workflow** *(Standard only)*: `Separate` detail maps, or one `Packed` detail map.
+- **Workflow** *(Standard only)*: `Metallic` uses separate detail maps, and `Packed Metallic` uses one packed detail map.
 - **Sampling Mode** *(Standard only)*: The sampling method for detail textures, with the same options as the primary Sampling Mode. In Lite, detail textures use the primary sampling mode.
 - **Detail Tint** *(when a detail base color is set)*: A color multiplied over the detail base color.
 - **Detail Base Color**: The detail color texture. The value sets how strongly it's applied, and the dropdown sets how it combines with the base color (see blend modes below).
 - **Detail Normal Map**: A second normal map combined with the primary one, with strength.
-- **Detail Metallic** *(Standard only, Separate)*: A detail metallic map, with strength and blend mode.
-- **Detail Roughness** (or **Detail Smoothness**) *(Standard only, Separate)*: A detail roughness map, with strength and blend mode.
-- **Detail Occlusion** *(Standard only, Separate)*: A detail occlusion map, with strength and blend mode.
-- **Packed Map** *(Standard only, Packed)*: One texture containing detail roughness, metallic, and occlusion.
+- **Detail Metallic** *(Standard only, Metallic)*: A detail metallic map, with strength and blend mode.
+- **Detail Roughness** (or **Detail Smoothness**) *(Standard only, Metallic)*: A detail roughness map, with strength and blend mode.
+- **Detail Occlusion** *(Standard only, Metallic)*: A detail occlusion map, with strength and blend mode.
+- **Packed Map** *(Standard only, Packed Metallic)*: One texture containing detail roughness, metallic, and occlusion.
 - **Detail Mask**: Limits where the detail textures appear, with a channel selector. White shows the detail and black hides it. Its mode sets how the detail is applied inside the mask:
   - `Blend`: The detail combines with the primary textures using each map's blend mode.
   - `Replace`: The detail replaces the primary textures, which is useful for painting a different material onto parts of a surface.
-- **Pack Textures** *(Standard only, Separate)*: Packs the separate detail maps into one texture and switches the detail workflow to Packed.
+- **Pack Textures** *(Standard only, Metallic)*: Packs the separate detail maps into one texture and switches the detail workflow to Packed Metallic.
 
 **Blend modes:**
 - `Add`: Adds the detail on top, brightening.
@@ -141,7 +141,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 - `Screen`: Brightens, without blowing out as quickly as Add.
 - `Lerp`: An even 50/50 mix of the base and the detail.
 
-### Packed Detail Settings *(Standard only, Packed)*
+### Packed Detail Settings *(Standard only, Packed Metallic)*
 - **Metallic Channel**, **Roughness Channel** (or **Smoothness Channel**), and **Occlusion Channel**: Which channel of the packed detail map holds each value.
 - **Metallic Blend**, **Roughness Blend**, and **Occlusion Blend** *(Blend mask mode)*: How each detail value combines with the primary value.
 - **Metallic Strength**, **Roughness Strength** (or **Smoothness Strength**), and **Occlusion Strength**: How strongly each detail value is applied.

@@ -55,14 +55,14 @@ Every texture in the inspector has UV settings below it once a texture is assign
 Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module.
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
-  - `Separate`: Each is its own texture.
-  - `Packed`: All three are packed into the channels of one texture, which improves performance and file size.
+  - `Metallic`: Each is its own texture.
+  - `Packed Metallic`: All three are packed into the channels of one texture, which improves performance and file size.
 - **Normal Map**: Determines how light behaves on the surface, faking small details and bumps. The value sets its strength.
-- **Metallic** *(Separate)*: How metallic the particle looks. Higher values decrease visibility of the base color in favor of reflective color, like metal. The value multiplies the map.
-- **Roughness** *(Separate)*: How rough or smooth the surface looks. Rougher surfaces have blurrier reflections and broader highlights. The value multiplies the map.
-- **Occlusion** *(Separate)*: Extra shading that simulates contact shadows in crevices. The value sets its strength.
-- **Pack Textures** *(Separate)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed workflow with matching channel settings.
-- **Packed Map** *(Packed)*: The texture holding metallic, roughness, and occlusion in its channels.
+- **Metallic** *(Metallic)*: How metallic the particle looks. Higher values decrease visibility of the base color in favor of reflective color, like metal. The value multiplies the map.
+- **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher surfaces have blurrier reflections and broader highlights. The value multiplies the map.
+- **Occlusion** *(Metallic)*: Extra shading that simulates contact shadows in crevices. The value sets its strength.
+- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings.
+- **Packed Map** *(Packed Metallic)*: The texture holding metallic, roughness, and occlusion in its channels.
   - **Metallic Channel**, **Roughness Channel**, and **Occlusion Channel**: Which channel holds each value.
   - **Metallic Strength** and **Roughness Strength**: Multiply the packed values.
   - **Occlusion Strength**: How strongly the packed occlusion darkens the particle.

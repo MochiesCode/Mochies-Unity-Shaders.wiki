@@ -10,8 +10,8 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 ## Surface
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
-  - `Separate`: Each is its own texture.
-  - `Packed`: All three are packed into the channels of one texture, which improves performance and file size.
+  - `Metallic`: Each is its own texture.
+  - `Packed Metallic`: All three are packed into the channels of one texture, which improves performance and file size.
 - **Transparency**: How the glass handles transparency.
   - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android.
   - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
@@ -24,13 +24,13 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 - **Base Color**: An unshaded color layer on the glass, such as dirt, stickers, or painted details. It's added on top of the view through the glass, so it can brighten the glass but not darken it (use Grabpass Tint for that). The texture's alpha controls where it appears. Includes tiling and offset.
   - **Lit**: Multiplies the base color by the scene's realtime lighting, so it darkens in shadow. Doesn't support baked lightmaps.
 - **Normal Map**: Adds surface detail that bends reflections, highlights, and the view through the glass. The value sets its strength. Includes tiling and offset.
-- **Metallic** *(Separate)*: How metallic the glass looks. Higher values make reflections and highlights stronger at every angle, like mirrored or coated glass. The value multiplies the map. Includes tiling and offset.
-- **Roughness** *(Separate)*: How rough or smooth the surface looks. Rougher glass has blurrier reflections and broader highlights, and blurs the view through it (see **Blur Strength**). The value multiplies the map. Includes tiling and offset.
-- **Occlusion** *(Separate)*: Extra shading that simulates contact shadows in crevices and corners. It darkens everything, including the view through the glass. The value sets its strength. Includes tiling and offset.
-- **Pack Textures** *(Separate)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed workflow with matching channel settings.
-- **Packed Map** *(Packed)*: The texture holding roughness, metallic, and occlusion in its channels. Includes tiling and offset.
+- **Metallic** *(Metallic)*: How metallic the glass looks. Higher values make reflections and highlights stronger at every angle, like mirrored or coated glass. The value multiplies the map. Includes tiling and offset.
+- **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher glass has blurrier reflections and broader highlights, and blurs the view through it (see **Blur Strength**). The value multiplies the map. Includes tiling and offset.
+- **Occlusion** *(Metallic)*: Extra shading that simulates contact shadows in crevices and corners. It darkens everything, including the view through the glass. The value sets its strength. Includes tiling and offset.
+- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings.
+- **Packed Map** *(Packed Metallic)*: The texture holding roughness, metallic, and occlusion in its channels. Includes tiling and offset.
 
-### Packed Settings *(Packed)*
+### Packed Settings *(Packed Metallic)*
 - **Metallic Channel**, **Roughness Channel**, and **Occlusion Channel**: Which channel of the Packed Map holds each value.
 - **Metallic Strength**: Multiplies the packed metallic value.
 - **Roughness Strength**: Multiplies the packed roughness value.

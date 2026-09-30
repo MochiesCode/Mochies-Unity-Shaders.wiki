@@ -58,14 +58,14 @@ The **Standard** button in this section's header applies preset values that visu
   - `Metallic`: Separate metallic and roughness maps.
   - `Specular`: A specular map defines the color of reflections, with a separate smoothness map.
   - `Specular (Alpha Smoothness)`: A specular map with smoothness in its alpha channel, as in Unity's Standard (Specular setup) shader.
-  - `Packed`: Metallic, roughness, occlusion, and height packed into the channels of one texture.
+  - `Packed Metallic`: Metallic, roughness, occlusion, and height packed into the channels of one texture.
 - **Normal**: Determines how light behaves on the surface. Mainly used to fake small details or smooth bevels on sharp edges without adding geometry. The value sets its strength; negative values invert it.
 - **Metallic** *(Metallic)*: How metallic the surface looks. Higher values reduce the visibility of the base color in favor of reflective color, simulating metal. Lower values look more like plastic. The value is used when no texture is set.
 - **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher surfaces scatter more light instead of reflecting it like a mirror, giving blurrier reflections and broader highlights. The value is used when no texture is set.
 - **Specular Map** *(Specular modes)*: The color and brightness of reflections, with a color used when no texture is set. Bright, colored values look metallic; dark gray values look like plastic.
 - **Smoothness** *(Specular)*: A smoothness map (red channel) with a strength multiplier. White is smooth and black is rough.
 - **Smoothness** *(Specular (Alpha Smoothness))*: A multiplier for the smoothness in the specular map's alpha.
-- **Packed Texture** *(Packed)*: One texture containing the PBR maps.
+- **Packed Texture** *(Packed Metallic)*: One texture containing the PBR maps.
   - **Metallic**, **Roughness**, **Occlusion**, and **Height**: Which channel holds each value.
   - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
   - **Height Strength**: Enables parallax height mapping from the height channel, and sets how deep it looks.
@@ -74,14 +74,14 @@ The **Standard** button in this section's header applies preset values that visu
 - **Height** *(non-packed)*: Uses parallax occlusion mapping to make the surface look like it has real depth. White is high and black is low. The value sets how deep it looks.
   - **Parallax Offset**: Moves the whole height map up or down to hide artifacts.
   - **Parallax Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more.
-- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed with the channels set up automatically.
+- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically.
 
 ### Detail Maps
 A second set of textures, usually tiled smaller, layered over the primary maps to add close-up detail.
 - **UV Set**: Which UV channel the detail maps use: `UV0`, `UV1`, or `UV2`.
 - **Base Color**: A detail color texture, with strength and blend mode.
 - **Normal**: A detail normal map combined with the primary one, with strength.
-- **Metallic** and **Roughness** *(Metallic and Packed)*: Detail maps, each with strength and blend mode.
+- **Metallic** and **Roughness** *(Metallic and Packed Metallic)*: Detail maps, each with strength and blend mode.
 - **Occlusion**: A detail occlusion map, with strength and blend mode.
 - **Tiling**, **Offset**, **Scrolling**, and **Rotation** *(once a detail map is set)*: Shared by all detail maps.
 
@@ -128,7 +128,7 @@ Limit individual features with masks. Darker parts of a mask reduce the masked e
 With **Shading** off, a top-level **Masks** section appears instead, with only the Emission, Emission Pulse, Filtering, and Outline Thickness masks (or **Mask 4** when packed).
 
 ### Metallic Filter
-*Metallic and Packed workflows.* Adjusts the metallic map without editing the texture.
+*Metallic and Packed Metallic workflows.* Adjusts the metallic map without editing the texture.
 - **Preview**: Displays the filtered map on the material in grayscale, so you can see the result while adjusting.
 - **Remap**: Remaps the map's black and white points. Raising the minimum makes dark areas more metallic; lowering the maximum makes bright areas less metallic.
 - **Lightness**: Adds to or subtracts from the whole map.
@@ -136,7 +136,7 @@ With **Shading** off, a top-level **Masks** section appears instead, with only t
 - **Contrast**: Pushes values away from (above 1) or toward (below 1) middle gray.
 
 ### Roughness Filter
-*Metallic and Packed workflows.* Adjusts the roughness map, with the same **Preview**, **Remap**, **Lightness**, **Intensity**, and **Contrast** controls as the Metallic Filter.
+*Metallic and Packed Metallic workflows.* Adjusts the roughness map, with the same **Preview**, **Remap**, **Lightness**, **Intensity**, and **Contrast** controls as the Metallic Filter.
 
 ### Smoothness Filter
 *Specular workflows.* Adjusts the smoothness map, with the same controls as the Metallic Filter.
