@@ -129,7 +129,7 @@ Waves driven by a scrolling noise texture.
 - **Remap**: Remaps the noise to the range vertices move in, from -1 (full downward) to 1 (full upward).
 
 ### Gerstner Waves
-Physically based ocean waves with sharp crests and wide troughs. Up to four waves are combined.
+Physically based ocean waves with sharp crests and wide troughs. Up to three waves are combined. *Coming in the v1.78 update:* a fourth wave.
 
 For best results ensure your base mesh is a plane of approximately 10m x 10m (before scaling in the scene). Also don't be afraid to use extremely large or small values, these settings vary significantly depending on the scale you're working at.
 
@@ -141,11 +141,13 @@ For best results ensure your base mesh is a plane of approximately 10m x 10m (be
 - **Mask**: Limits where waves appear, with strength and channel selection, tiling, and offset. Useful for calming the water near a shore.
 
 #### Wave 1, Wave 2, Wave 3, and Wave 4
-Each wave has its own tab with a toggle in its header. Waves 1 to 3 are on by default and Wave 4 is off. A wave that's toggled off, or has a Strength of 0, is skipped.
+Every wave has the same settings. A wave with a Strength of 0 is skipped.
 - **Strength**: How steep and tall the wave is. Higher values give sharper crests.
 - **Scale**: The wavelength. Higher values give longer, larger waves.
 - **Speed**: How fast the wave travels.
 - **Direction**: The direction the wave travels, in degrees.
+
+*Coming in the v1.78 update:* Wave 4, and a tab for each wave with a toggle in its header. All four waves are on by default, and a wave that's toggled off is skipped.
 
 ### Voronoi
 Bubbling, cell-shaped waves, good for boiling liquids or lava.
@@ -166,11 +168,13 @@ Waves driven by an animated height texture array.
 *Noise Texture, Voronoi, and Flipbook modes.* Limits where the offset applies, with strength and channel selection.
 
 ### Subsurface Scattering
-*When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color. Toggled on or off from its tab header, and on by default. It tints the [Depth Fog](#depth-fog) color, so it only shows when Depth Fog is on.
+*When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color. It shifts the Surface Tint toward its color on the crests.
 - **Tint**: The color of the light through the crests.
 - **Strength**: How strongly the crests take on the tint.
 - **Brightness**: Multiplies the tint's brightness.
 - **Threshold**: How high on a wave the glow starts. Higher values limit it to the very tops.
+
+*Coming in the v1.78 update:* a toggle in its tab header, on by default. It tints the [Depth Fog](#depth-fog) color instead of the Surface Tint, so it only shows when Depth Fog is on.
 
 ## Caustics
 

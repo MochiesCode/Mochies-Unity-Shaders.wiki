@@ -6,8 +6,8 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Texture Packer](#texture-packer) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs separate occlusion, roughness, metallic, and height maps into one texture. |
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
-| [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** | Moves materials made with older versions of Standard and Standard Lite to the current version. |
-| [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Unreleased, work in progress.* Removes textures a material doesn't use from builds. |
+| [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. |
+| [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Coming in the v1.78 update, work in progress.* Removes textures a material doesn't use from builds. |
 
 ## Global Standard Settings
 
@@ -28,7 +28,7 @@ These buttons act immediately, without **Apply Changes**.
 ### Swap Shaders
 Moves every found material from one shader to another.
 - **Change from**: The shader to swap away from.
-  - `Unity Standard`: Unity's built-in Standard shader, including Standard (Specular setup) and Autodesk Interactive.
+  - `Unity Standard`: Unity's built-in Standard shader, including Autodesk Interactive. *Coming in the v1.78 update:* Standard (Specular setup) is included too.
   - `Filamented`: Silent's Filamented shader.
   - `Standard`, `Standard Lite`, or `Standard Mobile`: One of Mochie's Standard variants.
 - **To**: The Mochie Standard variant to swap to: `Standard`, `Standard Lite`, or `Standard Mobile`.
@@ -36,9 +36,9 @@ Moves every found material from one shader to another.
 
 Swapping between Mochie's Standard variants keeps every setting, since they share the same properties. Features the new variant doesn't have (see the [variant table](Standard-Shader#-variants)) are ignored, and come back if you swap back.
 
-Every swap works the same as picking the new shader in the material's inspector: the shader's keywords, blending mode, and render queue are set up right away.
+*Coming in the v1.78 update:* every swap works the same as picking the new shader in the material's inspector: the shader's keywords, blending mode, and render queue are set up right away.
 
-When swapping from `Unity Standard`, the textures are carried over to Mochie's Standard: the base color map and color (with tiling and offset), alpha cutoff, normal map, metallic map, occlusion map, height map, emission map and color, detail base color, detail normal map, and detail mask. From Autodesk Interactive, its roughness map carries over too. Standard (Specular setup) materials are switched to the `Specular` workflow with smoothness read from the specular map's alpha, as in Unity, and keep their specular map, specular color, and smoothness value. Values that work differently in Mochie's Standard, like the Metallic and Smoothness sliders of metallic materials, the smoothness stored in the metallic map's alpha, and the rendering mode, aren't carried over, so check each swapped material afterwards.
+*Coming in the v1.78 update:* when swapping from `Unity Standard`, the textures are carried over to Mochie's Standard: the base color map and color (with tiling and offset), alpha cutoff, normal map, metallic map, occlusion map, height map, emission map and color, detail base color, detail normal map, and detail mask. From Autodesk Interactive, its roughness map carries over too. Standard (Specular setup) materials are switched to the `Specular` workflow with smoothness read from the specular map's alpha, as in Unity, and keep their specular map, specular color, and smoothness value. Values that work differently in Mochie's Standard, like the Metallic and Smoothness sliders of metallic materials, the smoothness stored in the metallic map's alpha, and the rendering mode, aren't carried over, so check each swapped material afterwards.
 
 ### Settings
 The rest of the window holds settings to apply to every found material. Each one has a checkbox on its left: only checked settings are applied, and unchecked settings are left as they are on each material. That lets you change one setting everywhere without flattening the rest.
@@ -77,7 +77,7 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 
 ## Texture Packer
 
-The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button appears in the Metallic workflow once at least one of the maps is assigned:
+The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button is in the Metallic workflow, and works once at least one of the maps is assigned:
 - **[Standard](Standard-Shader#primary-textures)**: In Primary Textures, and in Detail Textures (Standard only).
 - **[Uber](Uber-Shader#primary-maps)**: In Textures > Primary Maps.
 - **[Glass](Glass-Shader#textures)**: In Surface.
@@ -88,31 +88,33 @@ Clicking it:
    - **R**: Occlusion
    - **G**: Roughness (a smoothness map stays smoothness, so Standard's **Smoothness Mode** still applies)
    - **B**: Metallic
-   - **A**: Height, in Standard and Uber. The texture only gets an alpha channel when a height map is assigned. Standard's detail maps put something else here (see below).
-2. Saves the result as a PNG next to the material, named `<Material Name>_PackedMap.png`, or `<Material Name>_DetailPackedMap.png` for Standard's detail maps. It's imported ready to use, with a **Max Size** that fits the texture, `Trilinear` filtering, and an **Aniso Level** of 16. Compression depends on the alpha channel:
+   - **A**: Height, in Standard and Uber. The texture only gets an alpha channel when a height map is assigned. *Coming in the v1.78 update:* Standard's detail maps put something else here (see below).
+2. Saves the result as a PNG next to the material, named `<Material Name>_Packed.png`, with a number added if the name is taken. Materials that aren't saved as assets save it in `Assets`.
+
+   *Coming in the v1.78 update:* it's named `<Material Name>_PackedMap.png`, or `<Material Name>_DetailPackedMap.png` for Standard's detail maps, and materials outside the `Assets` folder (such as in a read-only package) also save it in `Assets`. It's imported ready to use, with a **Max Size** that fits the texture, `Trilinear` filtering, and an **Aniso Level** of 16. Compression depends on the alpha channel:
    - **Without alpha**: `Normal Quality` (DXT1 on PC), which is half the size of `High Quality`. A 2048×2048 map is about 2.7 MB instead of 5.3 MB.
    - **With alpha**: `High Quality` (BC7 on PC). `Normal Quality` with alpha (DXT5) is the same size, so the cleaner format costs nothing extra.
 3. Assigns it to the packed map slot, switches the workflow to Packed Metallic, sets the channel selectors to match the layout above, and turns on packed height if a height map was included.
 
-**Packing again** overwrites the texture made last time, as long as it's still assigned to the packed map slot. Otherwise a new file is created, with a number added if the name is taken. Any of the settings above that you changed since the last pack are kept, as are platform overrides. The rest are updated, so an untouched **Max Size** follows the new resolution and untouched compression follows whether there's an alpha channel. Materials that aren't saved as assets, or that are outside the `Assets` folder (such as in a read-only package), save their packed texture in `Assets`.
+**Packing again** *(Coming in the v1.78 update)*: Overwrites the texture made last time, as long as it's still assigned to the packed map slot. Otherwise a new file is created, with a number added if the name is taken. Any of the settings above that you changed since the last pack are kept, as are platform overrides. The rest are updated, so an untouched **Max Size** follows the new resolution and untouched compression follows whether there's an alpha channel.
 
-**Multiple materials**: With several materials selected, each one is packed into its own texture. The workflow only switches once every material packed successfully. If one fails, the Console says why.
+**Multiple materials** *(Coming in the v1.78 update)*: With several materials selected, each one is packed into its own texture. The workflow only switches once every material packed successfully. If one fails, the Console says why.
 
-**Ctrl+Z** undoes the changes to the material, but the packed texture file stays.
+**Ctrl+Z** *(Coming in the v1.78 update)*: Undoes the changes to the material, but the packed texture file stays.
 
 ### Keeping the Same Look
 The material should look the same before and after packing:
 - **Standard, Glass, and Particles**: The Metallic and Roughness values multiply their maps, and the Occlusion value sets how strong the occlusion is. These are baked into the packed texture, and the packed strength values are then reset to 1, so nothing is applied twice.
-- **Uber**: Maps are packed as they are. The packed workflow still uses the **Occlusion Strength** and **Height Strength** values, and the Metallic and Roughness values only fill empty slots.
+- **Uber** *(Coming in the v1.78 update)*: Maps are packed as they are. The packed workflow still uses the **Occlusion Strength** and **Height Strength** values, and the Metallic and Roughness values only fill empty slots.
 - **Empty slots are filled with the value.** For example, with no metallic map and Metallic at 0, the blue channel is black. An empty occlusion slot is white (no occlusion).
-- **Standard's detail maps** are packed as they are, since the detail strengths work the same way in both detail workflows. An empty detail slot is filled with the value that leaves the base unchanged under its blend mode. `Alpha` and `Lerp`, and the `Replace` mask mode, have no such value, so that detail's strength is set to 0 instead. It had no effect without a map anyway.
+- **Standard's detail maps** *(Coming in the v1.78 update)*: These are packed as they are, since the detail strengths work the same way in both detail workflows. An empty detail slot is filled with the value that leaves the base unchanged under its blend mode. `Alpha` and `Lerp`, and the `Replace` mask mode, have no such value, so that detail's strength is set to 0 instead. It had no effect without a map anyway.
   - **Alpha**: The packed detail map has one alpha channel, shared by all three maps for the `Alpha` blend mode. It's taken from the first map that uses `Alpha` blending (checking occlusion, then roughness, then metallic). If several maps use it with different textures, the Console warns that they'll all blend by that one alpha. With the `Replace` mask mode, the packed detail map has no alpha.
-- **Tiling in Glass and Particles**: These give each map its own tiling and offset. If every assigned map uses the same tiling, it moves to the packed map. Otherwise it's baked into the texture at the resolution of the largest map. A map tiled more than once is repeated within that resolution, so it loses detail. Use matching tiling to keep full detail.
-- **UV animation in Particles**: Scrolling and polar UV settings move to the packed map when every assigned map shares them. When they differ, packing can only bake in the static tiling, so a dialog warns that the UV animation will be dropped, with **Pack Anyway** and **Cancel**.
+- **Tiling in Glass and Particles**: These give each map its own tiling and offset, which is baked into the texture at the resolution of the largest map. A map tiled more than once is repeated within that resolution, so it loses detail. *Coming in the v1.78 update:* if every assigned map uses the same tiling, it moves to the packed map instead, so use matching tiling to keep full detail.
+- **UV animation in Particles** *(Coming in the v1.78 update)*: Scrolling and polar UV settings move to the packed map when every assigned map shares them. When they differ, packing can only bake in the static tiling, so a dialog warns that the UV animation will be dropped, with **Pack Anyway** and **Cancel**.
 
 ### Source Maps
-- **One channel is read from each map**: green in Standard and Particles, and in Uber's occlusion map; red in Glass and Uber's other maps. That's the same channel each shader reads from the separate maps, so use grayscale maps. Single-channel textures work whichever channel is read.
-- **Resolution**: The packed texture is the same size as the largest assigned map (the one with the most pixels), and never larger, even when tiling is baked in. Maps are read from their original files at full resolution, ignoring their import settings like **Max Size** and compression. PNG and JPG files are read directly. Other formats, such as TGA, PSD, TIF, and EXR, are imported as a temporary uncompressed copy in `Assets/__MochieTexturePackerTemp`, which is deleted afterwards. Textures without an image file of their own are read from the imported texture.
+- **One channel is read from each map**: red, so use grayscale maps. *Coming in the v1.78 update:* each map is read from the same channel the shader reads from the separate maps: green in Standard and Particles, and in Uber's occlusion map; red in Glass and Uber's other maps. Single-channel textures work whichever channel is read.
+- **Resolution**: The packed texture is the same size as the largest assigned map, and never larger, even when tiling is baked in. PNG and JPG files are read from their original files at full resolution, ignoring their import settings like **Max Size** and compression. Other formats, and textures without an image file of their own, are read from the imported texture. *Coming in the v1.78 update:* other formats, such as TGA, PSD, TIF, and EXR, are also read at full resolution, from a temporary uncompressed copy in `Assets/__MochieTexturePackerTemp` that's deleted afterwards.
 - **Precision**: The packed texture has 8 bits per channel, so 16-bit height maps are reduced to 8 bits.
 - **The separate maps stay assigned.** Switch the Workflow back to Metallic to return to them.
 
@@ -150,20 +152,21 @@ Each one creates a material that already uses that variant, so you don't have to
 Standard and Standard Lite had their properties renamed and their shader files replaced in an update. Materials made before that would otherwise lose their textures and settings. The upgrader moves them to the current shader and carries their settings over. It recognizes old materials by the older shader file they point to, so it also finds materials that show up pink because that file is gone.
 
 ### Automatic Upgrades
-- **When you import or update the package**, the upgrader scans the project. If it finds materials made with the older shaders, it asks whether to upgrade them. Choose **Upgrade** to upgrade them all, or **Skip** to leave them (you can upgrade them later from the menu).
+- **When you import or update the package**, the upgrader scans the project and upgrades any materials made with the older shaders. *Coming in the v1.78 update:* if it finds any, it asks whether to upgrade them first. Choose **Upgrade** to upgrade them all, or **Skip** to leave them (you can upgrade them later from the menu).
 - **When you import an older material later**, such as from an old unitypackage or a model's asset folder, it's upgraded automatically, without asking.
 
 ### Manual Upgrades
+*Coming in the v1.78 update.*
 - **Tools > Mochie > Upgrade All Materials**: Scans every material in the project and upgrades the ones that need it.
 - **Tools > Mochie > Upgrade Selected Materials** (also **Mochie > Upgrade Selected Materials** on the Project window's right-click menu): Upgrades only the selected materials. Selecting a folder includes every material inside it. Materials that don't need upgrading are skipped.
 
 ### What an Upgrade Does
 1. Switches the material to the current Standard or Standard Lite shader.
 2. Copies each old setting to its new property: textures, strengths and multipliers, workflow and sampling modes, emission and emission pulse, detail maps, specular occlusion, AreaLit settings, UV sets, rotation, and scrolling, culling, and more.
-3. Assigns any missing built-in textures (the Filament LUT, SSR noise, droplet mask, rain texture sheet, and default samplers). Textures that are already assigned are kept.
+3. Assigns the built-in rain texture sheet, droplet mask, and default sampler. *Coming in the v1.78 update:* it also assigns the Filament LUT, SSR noise, and detail default sampler, and only fills in missing ones, so textures that are already assigned are kept.
 4. Sets up the material's shader keywords and blending mode as the inspector would.
 
-Afterwards, the materials are saved and the Console shows how many were upgraded. Upgrading more than 10 materials shows a progress bar, and **Cancel** stops after the current material.
+*Coming in the v1.78 update:* afterwards, the materials are saved and the Console shows how many were upgraded. Upgrading more than 10 materials shows a progress bar, and **Cancel** stops after the current material.
 
 **Material variants** (materials that inherit from a parent material) are skipped, since they take their shader from their parent. Upgrade the parent material instead.
 
@@ -172,7 +175,7 @@ Back up your project before upgrading a large number of materials.
 ## Build Texture Stripper 🚧
 
 > [!WARNING]
-> **Unreleased and a work in progress.** The Build Texture Stripper isn't in any released version yet. Everything below may change before it ships, and it may not work correctly in every project. Back up your project before trying it.
+> **Coming in the v1.78 update, and a work in progress.** The Build Texture Stripper isn't in any released version yet. Everything below may change before it ships, and it may not work correctly in every project. Back up your project before trying it.
 
 Materials often keep textures they no longer use, such as the separate metallic and roughness maps left behind after switching to a packed workflow, or the textures of a feature that's been turned off. Unity still includes those textures in builds, which makes uploads bigger and uses more memory. The Build Texture Stripper finds these unused textures on Mochie materials and leaves them out of builds, without changing your materials.
 

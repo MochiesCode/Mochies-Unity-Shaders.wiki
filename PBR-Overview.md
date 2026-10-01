@@ -129,7 +129,7 @@ This is the common **ORM** layout (occlusion, roughness, metallic) used by Unrea
 
 **Channel selectors** under the packed map let you read any other layout. Check them whenever a packed material looks wrong:
 - **Uber**'s selectors default to metallic in red and occlusion in blue. Its **Pack Textures** button sets them for you, but if you assign an ORM texture yourself, set **Metallic** to `Blue` and **Occlusion** to `Red`.
-- **Standard**'s packed detail map uses the same red, green, and blue layout. Its alpha channel isn't height. It's the alpha that the detail maps' `Alpha` blend mode blends with.
+- **Standard**'s packed detail map uses the same red, green, and blue layout. Its alpha channel isn't height. *Coming in the v1.78 update:* it's the alpha that the detail maps' `Alpha` blend mode blends with.
 
 ### Other Common Layouts
 | Layout | From | Red | Green | Blue | Alpha | Setup in Standard |
@@ -162,7 +162,7 @@ To fix a DirectX map:
 
 Select a texture in the Project window to see its import settings in the Inspector.
 - **Texture Type**: Set normal maps to `Normal map`, or their lighting comes out wrong.
-- **Compression**: For packed maps without alpha, `Normal Quality` (DXT1 on PC) is half the size of `High Quality` (BC7 on PC), but it compresses the channels together, so detail from one map can bleed into the others as blocky artifacts. Switch to `High Quality` if you see them. With alpha, `Normal Quality` (DXT5) is the same size as `High Quality`, so use `High Quality`. The [Texture Packer](Utilities#texture-packer) sets this for you.
+- **Compression**: For packed maps without alpha, `Normal Quality` (DXT1 on PC) is half the size of `High Quality` (BC7 on PC), but it compresses the channels together, so detail from one map can bleed into the others as blocky artifacts. Switch to `High Quality` if you see them. With alpha, `Normal Quality` (DXT5) is the same size as `High Quality`, so use `High Quality`. *Coming in the v1.78 update:* the [Texture Packer](Utilities#texture-packer) sets this for you.
 - **Max Size**: Unity imports textures at up to 2048 by default. Raise it to use a larger texture at full resolution.
 - **Generate Mip Maps**: Leave it on. Without mip maps, textures shimmer and sparkle at a distance.
 
