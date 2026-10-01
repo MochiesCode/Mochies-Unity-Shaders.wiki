@@ -129,7 +129,7 @@ Waves driven by a scrolling noise texture.
 - **Remap**: Remaps the noise to the range vertices move in, from -1 (full downward) to 1 (full upward).
 
 ### Gerstner Waves
-Physically based ocean waves with sharp crests and wide troughs. Three waves are combined.
+Physically based ocean waves with sharp crests and wide troughs. Up to four waves are combined.
 
 For best results ensure your base mesh is a plane of approximately 10m x 10m (before scaling in the scene). Also don't be afraid to use extremely large or small values, these settings vary significantly depending on the scale you're working at.
 
@@ -139,8 +139,8 @@ For best results ensure your base mesh is a plane of approximately 10m x 10m (be
   - **Speed**: Multiplies the speed of all waves.
   - **Recalculate Normals**: Recalculates the mesh's normals from the waves, so lighting and reflections follow their shape.
 - **Mask**: Limits where waves appear, with strength and channel selection, tiling, and offset. Useful for calming the water near a shore.
-- **Wave 1**, **Wave 2**, and **Wave 3**: Each has:
-  - **Strength**: How steep and tall the wave is. Higher values give sharper crests.
+- **Wave 1**, **Wave 2**, **Wave 3**, and **Wave 4**: Each has:
+  - **Strength**: How steep and tall the wave is. Higher values give sharper crests. A wave with a Strength of 0 is skipped. Wave 4 starts at 0, so it's off until you raise it.
   - **Scale**: The wavelength. Higher values give longer, larger waves.
   - **Speed**: How fast the wave travels.
   - **Direction**: The direction the wave travels, in degrees.
