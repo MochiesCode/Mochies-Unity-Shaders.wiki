@@ -66,14 +66,14 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
 - **Reflections**: Where reflections come from.
   - `Off`: No reflections.
   - `Environment`: The world's reflection probes.
-  - `Manual`: A cubemap you provide.
+  - `Cubemap`: A cubemap you provide.
   - `Mirror`: Real VRChat mirror reflections. Requires a VRChat mirror component with this shader selected in its custom shader field. The mesh must face forward on its local Z axis (like Unity's default quad). It costs as much as any other VRChat mirror, so use it very sparingly.
-- **Cubemap** *(Manual)*: The reflection cubemap, with a color tint.
+- **Cubemap** *(Cubemap)*: The reflection cubemap, with a color tint.
   - **Rotation**: Rotates the cubemap on each axis, in degrees.
 - **Normal Swizzle** *(Mirror)*: Determines the axis of offset when applying the normal maps to mirror based reflections. If reflections look broken or incorrect, try each of these options to see which matches the orientation of your surface.
 - **Tint**: A color multiplied over the reflections.
 - **Strength**: Brightness of the reflections.
-- **Screenspace Reflections** *(Environment and Manual modes, in Grabpass mode with Depth Effects on)*: Adds sharp reflections of whatever is visible on screen, on top of the probe or cubemap reflections. The value sets their strength.
+- **Screenspace Reflections** *(Environment and Cubemap modes, in Grabpass mode with Depth Effects on)*: Adds sharp reflections of whatever is visible on screen, on top of the probe or cubemap reflections. The value sets their strength.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
   - **Enable SSR in VR**: Whether SSR is also used for VR players.
