@@ -133,17 +133,19 @@ Physically based ocean waves with sharp crests and wide troughs. Up to four wave
 
 For best results ensure your base mesh is a plane of approximately 10m x 10m (before scaling in the scene). Also don't be afraid to use extremely large or small values, these settings vary significantly depending on the scale you're working at.
 
-- **Global**:
-  - **Strength**: Multiplies the strength of all waves.
-  - **Scale**: Multiplies the scale (wavelength) of all waves.
-  - **Speed**: Multiplies the speed of all waves.
-  - **Recalculate Normals**: Recalculates the mesh's normals from the waves, so lighting and reflections follow their shape.
+#### Global
+- **Strength**: Multiplies the strength of all waves.
+- **Scale**: Multiplies the scale (wavelength) of all waves.
+- **Speed**: Multiplies the speed of all waves.
+- **Recalculate Normals**: Recalculates the mesh's normals from the waves, so lighting and reflections follow their shape.
 - **Mask**: Limits where waves appear, with strength and channel selection, tiling, and offset. Useful for calming the water near a shore.
-- **Wave 1**, **Wave 2**, **Wave 3**, and **Wave 4**: Each has:
-  - **Strength**: How steep and tall the wave is. Higher values give sharper crests. A wave with a Strength of 0 is skipped. Wave 4 starts at 0, so it's off until you raise it.
-  - **Scale**: The wavelength. Higher values give longer, larger waves.
-  - **Speed**: How fast the wave travels.
-  - **Direction**: The direction the wave travels, in degrees.
+
+#### Wave 1, Wave 2, Wave 3, and Wave 4
+Each wave has its own tab with a toggle in its header. Waves 1 to 3 are on by default and Wave 4 is off. A wave that's toggled off, or has a Strength of 0, is skipped.
+- **Strength**: How steep and tall the wave is. Higher values give sharper crests.
+- **Scale**: The wavelength. Higher values give longer, larger waves.
+- **Speed**: How fast the wave travels.
+- **Direction**: The direction the wave travels, in degrees.
 
 ### Voronoi
 Bubbling, cell-shaped waves, good for boiling liquids or lava.
@@ -164,7 +166,7 @@ Waves driven by an animated height texture array.
 *Noise Texture, Voronoi, and Flipbook modes.* Limits where the offset applies, with strength and channel selection.
 
 ### Subsurface Scattering
-*When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color.
+*When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color. Toggled on or off from its tab header, and on by default. It tints the [Depth Fog](#depth-fog) color, so it only shows when Depth Fog is on.
 - **Tint**: The color of the light through the crests.
 - **Strength**: How strongly the crests take on the tint.
 - **Brightness**: Multiplies the tint's brightness.
