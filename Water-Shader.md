@@ -68,7 +68,7 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
   - `Environment`: The world's reflection probes.
   - `Cubemap`: A cubemap you provide.
   - `Mirror`: Real VRChat mirror reflections. Requires a VRChat mirror component with this shader selected in its custom shader field. The mesh must face forward on its local Z axis (like Unity's default quad). It costs as much as any other VRChat mirror, so use it very sparingly.
-- **Cubemap** *(Cubemap)*: The reflection cubemap, with a color tint.
+- **Cubemap**: The reflection cubemap, with a color tint.
   - **Rotation**: Rotates the cubemap on each axis, in degrees.
 - **Normal Swizzle** *(Mirror)*: Determines the axis of offset when applying the normal maps to mirror based reflections. If reflections look broken or incorrect, try each of these options to see which matches the orientation of your surface.
 - **Tint**: A color multiplied over the reflections.
