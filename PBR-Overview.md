@@ -6,7 +6,7 @@ This page covers the ideas behind PBR, the texture maps and workflows the shader
 
 | Shader | PBR support |
 | :--- | :--- |
-| [Standard](Standard-Shader#primary-textures) (and Lite and Mobile) | Full PBR with the Metallic, Packed Metallic, and Specular workflows, detail maps, and height mapping. |
+| [Standard](Standard-Shader#primary-textures) | Full PBR with the Metallic, Packed Metallic, and Specular workflows, detail maps, and height mapping. |
 | [Splat Mapping](Splat-Mapping-Shader#base-layer) 🔒 | Full PBR, with one packed map for each layer. |
 | [Uber](Uber-Shader#textures) | PBR maps and reflections combined with toon-style shading. Metallic, Specular, Specular (Alpha Smoothness), and Packed Metallic workflows. |
 | [Glass](Glass-Shader#surface) | Metallic, roughness, and occlusion, as separate maps or packed. |
