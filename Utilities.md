@@ -135,9 +135,9 @@ To convert a GIF, select it in the Project window, then either right-click it an
 - **Filtering**: The array has mip maps, trilinear filtering, and 16× anisotropic filtering.
 - **Timing**: The GIF's frame timing isn't kept. The playback speed and frame count are set on the material.
 
-Large GIFs can take a while, since every pixel of every frame is processed. A progress bar shows each frame's progress, and **Cancel** stops the conversion without creating anything.
+Large GIFs can take a while, since every pixel of every frame is processed. A progress bar shows each frame's progress, and **Cancel** stops the conversion without creating anything. *Coming in the v1.78 update:* the progress bar counts frames instead ("Frame 3 of 40"). If the file can't be read as a GIF, an error message says why and nothing is created. A GIF that's cut off partway converts the frames it has.
 
-The converter was written by [Poiyomi](https://www.patreon.com/poiyomi) and is included with permission.
+The converter was written by [Poiyomi](https://www.patreon.com/poiyomi) and is included with permission. *Coming in the v1.78 update:* it reads GIFs with its own code instead of System.Drawing, so it no longer needs the `Assets/csc.rsp` file that older versions installed. Updating doesn't remove that file. It's harmless, but if no other package in the project uses it, it can be deleted.
 
 ## Create Material
 
