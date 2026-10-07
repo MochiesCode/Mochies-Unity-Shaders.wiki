@@ -7,6 +7,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
 | [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. |
+| [Fix Old Grabpass Settings](#fix-old-grabpass-settings) | **Tools > Mochie > Fix Old Grabpass Settings** | *Coming in the v1.77.1 update.* Turns off grabpasses that older materials leave running when nothing uses them. |
 | [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Coming in the v1.78 update, work in progress.* Removes textures a material doesn't use from builds. |
 
 ## Global Standard Settings
@@ -171,6 +172,23 @@ Standard and Standard Lite had their properties renamed and their shader files r
 **Material variants** (materials that inherit from a parent material) are skipped, since they take their shader from their parent. Upgrade the parent material instead.
 
 Back up your project before upgrading a large number of materials.
+
+## Fix Old Grabpass Settings
+
+*Coming in the v1.77.1 update.*
+
+A grabpass copies the screen so a material can refract or reflect it, which costs performance. Each material turns its grabpass off when nothing uses it, but older versions saved that setting in a way the current shaders no longer read. Materials last saved with those versions keep running their grabpass, even with screen space reflections or distortion off. Opening one of these materials in the inspector fixes it. **Tools > Mochie > Fix Old Grabpass Settings** fixes every material in the project at once.
+
+It checks every material in the `Assets` folder that uses one of these shaders, and turns its grabpass on only when the material needs it:
+- **Standard** and **Splat Mapping** 🔒: When **Screen Space Reflections** is on.
+- **Standard Lite** and **Standard Mobile**: Never, since they have no grabpass.
+- **Glass**: When the **Blending Mode** is `Grabpass`.
+- **Water** and **Water (Tessellated)** 🔒: When the **Transparency Mode** is `Grabpass`.
+- **Particles** and **Particles X** 🔒: When **Distortion** is on and the **Blending Mode** isn't `Opaque`.
+
+The materials are then saved. A dialog shows how many were fixed, and the Console lists each one. **Cancel** on the progress bar stops the scan, and the materials fixed up to that point are still saved.
+
+**Material variants** are skipped, since they take the setting from their parent material. Fixing the parent fixes them too.
 
 ## Build Texture Stripper 🚧
 
