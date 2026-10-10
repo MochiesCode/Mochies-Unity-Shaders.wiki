@@ -536,7 +536,7 @@ Fades the mesh out with distance from the viewer. Requires a non-opaque blending
 Pins the mesh in front of the camera of anyone within range of the object, like a HUD.
 - **Range**: How close a viewer must be to the object, in meters, to see the effect.
 - **Position**: X and Y move the mesh on screen, and Z scales it.
-- **Rotation**: Rotates the mesh on each axis, in degrees. The button next to these resets them.
+- **Rotation**: Rotates the mesh on each axis, in degrees.
 
 ### Clones
 Renders up to 8 copies of the avatar at offsets from the original.
@@ -589,7 +589,7 @@ Overlays the mesh's wireframe.
 - **Range**: The clipping distance from the camera, in meters.
 
 ### Stencil
-Advanced settings for the stencil buffer, which lets materials mask each other. A reset button in this section's header restores the defaults.
+Advanced settings for the stencil buffer, which lets materials mask each other.
 - **Reference Value**: The stencil value this material reads and writes.
 - **Pass Operation**: What happens to the stencil buffer when the material draws.
 - **Fail Operation**: What happens when the stencil test fails.

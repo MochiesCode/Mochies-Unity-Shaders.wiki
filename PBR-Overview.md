@@ -161,7 +161,6 @@ To fix a DirectX map:
 
 ## Texture Import Settings
 
-Select a texture in the Project window to see its import settings in the Inspector.
 - **Texture Type**: Set normal maps to `Normal map`, or their lighting comes out wrong.
 - **Compression**: For packed maps without alpha, `Normal Quality` (DXT1 on PC) is half the size of `High Quality` (BC7 on PC), but it compresses the channels together, so detail from one map can bleed into the others as blocky artifacts. Switch to `High Quality` if you see them. With alpha, `Normal Quality` (DXT5) is the same size as `High Quality`, so use `High Quality`. *Coming in the v1.78 update:* the [Pack Textures button](Utilities#pack-textures-button) and the [Texture Packer](Utilities#texture-packer) set this for you.
 - **Max Size**: Unity imports textures at up to 2048 by default. Raise it to use a larger texture at full resolution.

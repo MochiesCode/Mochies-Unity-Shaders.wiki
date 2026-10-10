@@ -11,7 +11,7 @@ The **Particle Shader** (`Mochie/Particles`) is a VFX shader for **Unity Particl
 The shader needs a specific vertex stream layout on each Particle System's **Renderer** module: Position, Normal, Tangent, Color, UV, UV2, AnimBlend, AnimFrame, Center, AgePercent, and StableRandom.xyzw, in that order. If any Particle System in the open scene uses the material with incorrect or missing streams, a warning at the top of the inspector lists them. Click **Fix Vertex Streams** to apply the correct layout to all of them.
 
 ### UV Settings
-Every texture in the inspector has UV settings below it once a texture is assigned.
+Each texture has its own UV settings.
 - **Particles**: **Tiling**, **Offset**, and **Scrolling** (how fast the texture moves on each axis).
 - **Particles X**: A **UV Mode**:
   - `Default`: Tiling, offset, and scrolling.
@@ -187,7 +187,7 @@ The **Filtering**, **Distortion**, **Opacity** *(non-opaque modes)*, **Cutout**,
 
 ## Render Settings
 
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the particles draw relative to other objects. The resulting **Render Queue** is shown below it. Non-opaque modes start from the Transparent queue (3000); Opaque starts from Geometry (2000), or AlphaTest (2450) with Cutout.
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the particles draw relative to other objects. Non-opaque modes start from the Transparent queue (3000); Opaque starts from Geometry (2000), or AlphaTest (2450) with Cutout.
 - **Culling**: Which sides of the particle are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces.
 - **ZTest**: How the particle is depth tested against other objects. The default, `LessEqual`, hides it behind closer objects; `Always` draws it on top of everything.
 - **Stencil**: Advanced settings for the stencil buffer, which lets materials mask each other. Outlines' **Stencil Mode** changes these automatically.

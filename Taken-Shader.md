@@ -10,7 +10,7 @@ The **Taken Shader** (`Mochie/Taken`) is a stylized **avatar** effect shader ins
   - `Transparent`: Premultiplied transparency, which keeps glowing parts bright as the material fades.
 - **ZWrite** *(Transparent)*: Whether the material writes to the depth buffer. Turning it on can fix sorting issues within the mesh, at the cost of hiding transparent objects behind it.
 - **Culling**: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects. The resulting **Render Queue** is shown below it.
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects.
 - **Global Tint**: Determines the color of the majority of effects in the shader. The final result is converted to grayscale and multiplied by this color.
 - **Cutout** *(Cutout mode)*: The alpha threshold. Parts of the Base Color texture with lower alpha are cut away.
 - **Smoothstep**: Applies a smoothstep curve to the base color and emission, which increases their contrast.
