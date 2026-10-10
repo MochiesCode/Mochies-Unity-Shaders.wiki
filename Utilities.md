@@ -202,7 +202,7 @@ Converts an animated GIF into a texture array (a `.asset` file), which is the fo
 - [LED Screen](LED-Screen-Shader)'s Flipbook
 - [Water](Water-Shader)'s normal map flipbook, vertex offset flipbook, and caustics flipbook, and the [Underwater Visuals](Underwater-Visuals) caustics flipbook
 
-To convert a GIF, select it in the Project window, then either right-click it and choose **Convert to Flipbook Asset**, or use **Tools > Mochie > Convert to Flipbook Asset**. *Coming in the v1.78 update:* the Tools menu entry is removed, so use the right-click menu. It converts one GIF at a time.
+To convert a GIF, select it in the Project window, then right-click it and choose **Convert to Flipbook Asset**. It converts one GIF at a time.
 
 - **Output**: A texture array with the GIF's name, saved next to it (`Fire.gif` becomes `Fire.asset`). Converting again replaces the existing asset.
 - **Frames**: Each frame becomes one slice of the array, in order.
