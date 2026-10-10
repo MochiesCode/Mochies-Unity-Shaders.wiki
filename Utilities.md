@@ -3,7 +3,8 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | Utility | Where to find it | What it does |
 | :--- | :--- | :--- |
 | [Global Standard Settings](#global-standard-settings) | **Tools > Mochie > Global Standard Settings** | Changes settings on many Standard materials at once and swaps them between shader variants. |
-| [Texture Packer](#texture-packer) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs separate occlusion, roughness, metallic, and height maps into one texture. |
+| [Texture Packer](#texture-packer) | **Tools > Mochie > Texture Packer** | *Coming in the v1.78 update.* Packs any channel of any texture into one texture, with per-channel filtering, previews, and presets for common layouts. |
+| [Pack Textures Button](#pack-textures-button) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs a material's separate occlusion, roughness, metallic, and height maps into one texture. |
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
 | [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. |
@@ -77,6 +78,91 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 - **Occlusion UV Set**: Which coordinates the occlusion texture uses: `UV0` to `UV4`, or `Lightmap UV`.
 
 ## Texture Packer
+
+*Coming in the v1.78 update.*
+
+Open it with **Tools > Mochie > Texture Packer**. The window builds a new texture one channel at a time: each channel of the result can come from any channel of any texture, adjusted with its own filtering, or be filled with a single value. It isn't tied to Mochie's shaders, and its [presets](#presets) cover Mochie's packed maps and other common layouts. To pack the maps a material already uses and switch it to its packed workflow in one step, use the [Pack Textures Button](#pack-textures-button) instead.
+
+The channels are on the left and the output is on the right, or below the channels in a narrow window. Changes to the channels and output settings can be undone with **Ctrl+Z**. Undoing doesn't delete packed files.
+
+### Toolbar
+- **Preset**: Sets up the channels for a packing format. See [Presets](#presets).
+- **Fill From Selection**: Assigns the textures selected in the Project window to the channels named after their maps, like `Rock_AO` to Occlusion and `Rock_Roughness` to Roughness. Selecting a folder includes every texture inside it.
+  - Names are split into words at `_`, `-`, spaces, and capital letters (`RockAO` is `Rock` and `AO`), and case doesn't matter. Occlusion matches `AO`, `Occ`, or `Occlusion`, Roughness matches `Rough` or `Roughness`, Smoothness matches `Smooth`, `Smoothness`, `Gloss`, or `Glossiness`, Metallic matches `Metal`, `Metallic`, or `Metalness`, and Height matches `Height`, `Disp`, `Displacement`, or `Parallax`. Any other channel matches its own name, so `Rock_Detail_Mask` fills Detail Mask.
+  - A roughness map fills a Smoothness channel that has no match, or a smoothness map a Roughness channel, with **Invert** on.
+  - Textures named after more than one channel, like `Rock_MetallicSmoothness`, are skipped, since they're already packed. If several textures match a channel, the first by name is used.
+  - Channels without a match are left as they are. A texture assigned to the alpha channel turns on **Include**.
+- **Reset**: Sets every channel back to the current preset, removing their textures, and clears the **Output** texture.
+- **?**: Opens this page.
+
+### Presets
+Picking a preset sets each channel's name and fill value, whether the texture has an alpha channel, the **sRGB (Color Texture)** setting, and the ending added to the file name.
+
+| Preset | Red | Green | Blue | Alpha | File name ending | Made for |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Mochie Packed Map` | Occlusion | Roughness | Metallic | Height *(off)* | `_PackedMap` | Packed maps in Standard, Uber, Glass, Particles, and Splat Mapping 🔒. Check Uber's channel selectors when assigning it by hand (see [Packed Maps](PBR-Overview#packed-maps)). |
+| `ORM (Unreal, glTF)` | Occlusion | Roughness | Metallic | *(off)* | `_ORM` | Unreal Engine and glTF. Mochie's shaders read it as is. |
+| `Unity Metallic Smoothness` | Metallic | Unused | Unused | Smoothness | `_MetallicSmoothness` | The metallic map of Unity's Standard shader and URP Lit. |
+| `HDRP Mask Map` | Metallic | Occlusion | Detail Mask | Smoothness | `_MaskMap` | HDRP Lit. |
+| `Terrain Mask Map` | Metallic | Occlusion | Height | Smoothness | `_MaskMap` | URP and HDRP terrain layers. |
+| `Color + Alpha` | Red | Green | Blue | Alpha | `_RGBA` | A color texture with a mask in alpha, like an albedo map with smoothness. **sRGB** is on. |
+| `Custom` | Red | Green | Blue | Alpha *(off)* | `_Packed` | A blank layout to set up yourself. |
+
+In `Color + Alpha` and `Custom`, each channel reads the same channel of its texture (red from red, and so on). In the others, every channel reads red, which suits grayscale maps. Each channel's **Fill** starts at 1 for Occlusion, Roughness, Detail Mask, every `Color + Alpha` channel, and the alpha of `ORM` and `Custom`, at 0.5 for Height and Smoothness, and at 0 for Metallic, Unused, and the red, green, and blue of `Custom`.
+
+**Switching presets** keeps your textures: each one moves to the channel with the same name, along with its channel, **Invert**, and filtering settings. A roughness map moving to a Smoothness channel, or the reverse, has **Invert** flipped. Textures whose channel name isn't in the new preset are removed. If no names match at all, such as when switching to or from `Custom`, every texture stays in its channel instead.
+
+**Your own presets**: These are at the bottom of the **Preset** menu.
+- **Save Preset...**: Saves the channels (their names, fill values, channel, **Invert**, and filtering), **Include**, **sRGB**, and the file name ending, without the textures. Type a name and click **Save** or press Enter. Saving under the name of one of your presets asks before replacing it, and built-in preset names can't be used.
+- **Delete Preset**: Deletes one of your presets, after asking.
+- Saved presets are stored in Unity's preferences on this computer, so every project on it can use them. They aren't saved in the project.
+
+### Channels
+Each panel sets one channel of the packed texture: **R** (red), **G** (green), **B** (blue), and **A** (alpha).
+- **Name**: The map the channel holds, like `Occlusion`. Click it to rename it. Presets and **Fill From Selection** use the names to match textures, and your presets save them.
+- **Include** *(A)*: Gives the packed texture an alpha channel. Without one, it uses half the memory (DXT1 instead of BC7 on PC). Dropping a texture on the A panel turns it on.
+- **⋮** (channel menu):
+  - **Copy Channel** and **Paste Channel**: Copies a channel's texture and settings to another channel, keeping that channel's name.
+  - **Swap With**: Swaps the texture and its settings with another channel. Both channels keep their names and fill values.
+  - **Use Texture in Every Channel**: Assigns this channel's texture to all four channels, each reading its own channel (red from red, and so on). Use it to start from an existing packed texture and replace one channel.
+  - **Reset Channel**: Sets the channel back to the current preset, keeping its name.
+- **Thumbnail**: The channel's final values in grayscale. Click it to show the channel in the output preview, and click it again to go back to RGB.
+- **Texture**: The texture the channel reads. Any 2D texture works, and one texture can be used in several channels. Drag a texture onto a panel to assign it. Below it are the texture's full resolution and file type.
+- **Channel** *(with a texture)*: Which channel of the texture to read: `Red`, `Green`, `Blue`, `Alpha`, or `Grayscale`, which combines red, green, and blue by their brightness. Grayscale maps give the same value from red, green, and blue.
+- **Invert** *(with a texture)*: Flips the values, like turning a smoothness map into roughness. It's applied before **Filtering**.
+- **Fill** *(without a texture)*: The value, from 0 to 1, that fills the whole channel. **Filtering** doesn't apply to it.
+
+#### Filtering
+*(With a texture.)* Adjusts the values read from the texture, from top to bottom, after **Invert**. The result is limited to 0 to 1. **Reset** appears once anything is changed, and sets everything back to its default.
+- **Input Levels**: The values that become black and white, 0 to 1 by default. Values outside the range are clipped, and the range is stretched to fill 0 to 1, like Levels in an image editor.
+- **Gamma**: Brightens the midtones above 1 and darkens them below 1, without changing black or white. 1 by default.
+- **Contrast**: Pushes values away from mid gray above 1, or pulls them toward it below 1. 1 by default. It works like **Contrast** in the shaders' [Filtering](Standard-Shader#filtering).
+- **Brightness**: Multiplies the values. 1 by default.
+- **Output Levels**: The range the final values are remapped to, 0 to 1 by default. For example, `0.2` to `1` keeps a roughness map from going below 0.2.
+- **Sampling**: How the texture is resized when its size doesn't match the output. It makes no difference at the same size.
+  - `Bilinear`: Blends neighboring pixels. A texture larger than the output is shrunk in half steps first, so every pixel counts toward the result.
+  - `Point`: Keeps hard pixel edges, for masks and pixel art.
+
+### Output
+- **Preview**: The packed texture. `RGB` shows the red, green, and blue channels together, and `R`, `G`, `B`, and `A` show one channel in grayscale (`A` only with **Include** on). Textures up to 512 pixels are shown at full resolution, and larger ones are scaled down. The previews read the same source files as packing does, and update when a source texture's file changes.
+- Below the preview are the texture's size, whether it has alpha, and about how much memory it takes on PC, with mip maps and the compression a new packed texture gets.
+- **Size**: The packed texture's resolution. Textures of other sizes or shapes are stretched to fill it.
+  - `Auto (Largest Source)`: The full resolution of the largest source texture, ignoring its **Max Size**. Without any textures, it's 1024 × 1024.
+  - `32` to `8192`: A square texture of that size.
+  - `Custom`: Any width and height, up to 16384.
+- **Format**: `PNG` or `TGA`. Both store 8 bits per channel, so 16-bit sources are reduced to 8 bits.
+- **sRGB (Color Texture)**: Imports the packed texture as a color texture. Turn it on when the channels hold color, like an albedo map, and leave it off for data such as occlusion, roughness, and metallic. It doesn't change the packed values.
+- **Output**: The texture **Pack** replaces, which is set to the last packed texture. Assign an existing PNG or TGA in `Assets` to pack into it instead, and **Format** switches to match it. Clear it to pack into a new file.
+- **Pack As...**: Asks where to save, then packs. It suggests the **Output** texture's name and folder. Without one, it suggests the start the source texture names share plus the preset's ending (`Rock_AO` and `Rock_Roughness` give `Rock_PackedMap`), in the first source texture's folder.
+- **Pack**: Packs into the **Output** texture, replacing it. Without an **Output** texture, or with one in the other format, it asks where to save like **Pack As...**.
+
+The packed texture is highlighted in the Project window afterwards. A source texture can't be packed into itself.
+
+### Sources and Import Settings
+- **Sources** are read like the Pack Textures button reads them (see [Source Maps](#source-maps)): from their original files at full resolution, so import settings like **Max Size**, compression, and **sRGB** don't change the values. PNG and JPG files are read directly. Other formats, such as TGA, PSD, TIF, and EXR, are read from a temporary uncompressed copy in `Assets/__MochieTexturePackerTemp` that's deleted afterwards, with a progress bar while it's made. Textures without an image file of their own, like render textures, are read as imported.
+- **Import settings** for the packed texture match the Pack Textures button's: linear unless **sRGB** is on, `Normal Quality` compression without alpha and `High Quality` with alpha, a **Max Size** that fits the texture, `Trilinear` filtering, and an **Aniso Level** of 16. Packing into the same file again keeps your own changes to the compression, **Max Size**, filtering, and **Aniso Level**, as well as platform overrides.
+
+## Pack Textures Button
 
 The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button is in the Metallic workflow, and works once at least one of the maps is assigned:
 - **[Standard](Standard-Shader#primary-textures)**: In Primary Textures, and in Detail Textures (Standard only).
