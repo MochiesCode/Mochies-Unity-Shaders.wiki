@@ -5,7 +5,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Global Standard Settings](#global-standard-settings) | **Tools > Mochie > Global Standard Settings** | Changes settings on many Standard materials at once and swaps them between shader variants. |
 | [Texture Packer](#texture-packer) | **Tools > Mochie > Texture Packer** | *Coming in the v1.78 update.* Packs any channel of any texture into one texture, with per-channel filtering, previews, and presets for common layouts. |
 | [Pack Textures Button](#pack-textures-button) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs a material's separate occlusion, roughness, metallic, and height maps into one texture. |
-| [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF, or **Tools > Mochie > Convert to Flipbook Asset** | Turns an animated GIF into a texture array for flipbook slots. |
+| [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
 | [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. |
 | [Fix Old Grabpass Settings](#fix-old-grabpass-settings) | **Tools > Mochie > Fix Old Grabpass Settings** | Turns off grabpasses that older materials leave running when nothing uses them. |
@@ -202,7 +202,7 @@ Converts an animated GIF into a texture array (a `.asset` file), which is the fo
 - [LED Screen](LED-Screen-Shader)'s Flipbook
 - [Water](Water-Shader)'s normal map flipbook, vertex offset flipbook, and caustics flipbook, and the [Underwater Visuals](Underwater-Visuals) caustics flipbook
 
-To convert a GIF, select it in the Project window, then either right-click it and choose **Convert to Flipbook Asset**, or use **Tools > Mochie > Convert to Flipbook Asset**. It converts one GIF at a time.
+To convert a GIF, select it in the Project window, then either right-click it and choose **Convert to Flipbook Asset**, or use **Tools > Mochie > Convert to Flipbook Asset**. *Coming in the v1.78 update:* the Tools menu entry is removed, so use the right-click menu. It converts one GIF at a time.
 
 - **Output**: A texture array with the GIF's name, saved next to it (`Fire.gif` becomes `Fire.asset`). Converting again replaces the existing asset.
 - **Frames**: Each frame becomes one slice of the array, in order.
