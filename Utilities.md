@@ -83,7 +83,7 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 
 Open it with **Tools > Mochie > Texture Packer**. The window builds a new texture one channel at a time: each channel of the result can come from any channel of any texture, adjusted with its own filtering, or be filled with a single value. It isn't tied to Mochie's shaders, and its [presets](#presets) cover Mochie's packed maps and other common layouts. To pack the maps a material already uses and switch it to its packed workflow in one step, use the [Pack Textures Button](#pack-textures-button) instead.
 
-The channels are on the left and the output is on the right. As a floating window, it sizes itself to fit its contents, growing and shrinking as sections open and close, and can't be resized by hand. If the contents are taller than the screen, they scroll. Docked, it fills its dock area like any other window, and in a narrow dock the output moves below the channels. Changes to the channels and output settings can be undone with **Ctrl+Z**. Undoing doesn't delete packed files.
+The channels are on the left and the output is on the right. Changes to the channels and output settings can be undone with **Ctrl+Z**. Undoing doesn't delete packed files.
 
 ### Toolbar
 - **Preset**: Sets up the channels for a packing format. See [Presets](#presets).
