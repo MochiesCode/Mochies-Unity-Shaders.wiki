@@ -219,7 +219,7 @@ Used when the world has no realtime light. The shader builds its lighting from t
 - **Manual Roughness**: Uses a fixed roughness for reflections instead of the surface's roughness.
 - **Stepping**: Posterizes reflections into the set number of brightness steps, for a toon look. Rough areas are affected less.
 - **Specular Occlusion**: Darkens reflections inside shadowed areas of the material.
-- **Screen Space Reflections**: Adds sharp reflections of whatever is visible on screen, on top of the other reflections.
+- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They fade out as roughness rises. *Coming in the v1.79 update:* They also blur as roughness rises, up to a roughness of 0.5, by the same amount at any screen resolution.
   - **Strength**: How strongly SSR replaces the other reflections.
   - **Max Steps**: The maximum number of steps each reflection ray takes. More steps reach further but cost more.
   - **Step Size**: How far each step moves. Larger steps reach further with fewer steps but are less precise.

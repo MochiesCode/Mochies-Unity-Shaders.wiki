@@ -153,7 +153,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 
 - **Specular Highlights**: Bright highlights where realtime lights reflect off the surface, using a GGX distribution. The value sets their brightness. Baked lights don't create highlights unless you use Bakery's lightmap specular.
 - **Environment Reflections**: Reflections of the surroundings from reflection probes. Supports box projection and blending between two probes. The value sets their brightness.
-- **Screen Space Reflections** *(Standard only)*: Adds sharp reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly.
+- **Screen Space Reflections** *(Standard only)*: Adds reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: How far from the edge of the screen SSR fades out. This hides the edges, where there's no screen information to reflect. At 0 the reflections cut off sharply.
   - **Depth**: How far from the surface objects are picked up in the reflection. Larger values reach further but lose precision for close objects.
   - **Enable in VR**: Whether SSR is also used for VR players. Turn it off to save performance in VR.

@@ -56,7 +56,7 @@ The same settings as [Layer 1](#layer-1-r), controlled by the blue channel and d
 
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly.
+- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information. At 0 the edges are hard.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
   - **Enable in VR**: Whether SSR is also used for VR players.
