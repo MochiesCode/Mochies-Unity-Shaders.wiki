@@ -18,7 +18,7 @@ A ready-made **Underwater** prefab is in `Assets/Mochie/Unity/Prefabs`, alongsid
 
 Blurs the view and applies the tint and hue settings below. The tint and hue settings only apply while Blur is enabled.
 - **Strength**: How far the blur spreads. Higher values give a stronger blur.
-- **High Quality**: Uses about three times as many samples and a slightly wider blur, which gives a smoother result at a higher cost.
+- **High Quality**: Uses about three times as many samples and a slightly wider blur, which gives a smoother result at a higher cost. *Coming in the v1.79 update:* It raises the most samples the blur can take from 43 to 136, without widening it. The blur only takes as many samples as its size on screen needs, so weak blurs and the sharp areas of Depth of Field cost less either way.
 - **Depth of Field**: Keeps nearby objects sharp and blurs distant ones, based on their distance from the viewer.
   - **Radius**: The distance from the viewer, in meters, at which the blur reaches full strength.
   - **Fade**: How far before the Radius the blur starts, in meters. Objects closer than Radius minus Fade stay sharp.
