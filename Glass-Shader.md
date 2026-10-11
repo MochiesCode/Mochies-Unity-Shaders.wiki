@@ -37,7 +37,8 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 - **Occlusion Strength**: How strongly the packed occlusion darkens the glass.
 
 ### Refraction *(Grabpass)*
-- **Blur Quality**: How many samples the blur uses: `Low` (16), `Medium` (22), `High` (43), or `Ultra` (71). Higher quality blurs look smoother but cost more. *Coming in the v1.79 update:* These are the most samples the blur takes. Smaller blurs, like rough glass seen from far away, take only as many as they need, so they cost less.
+- **Blur Quality**: How many samples the blur uses: `Low` (16), `Medium` (22), `High` (43), or `Ultra` (71). Higher quality blurs look smoother but cost more.
+- **Blur Samples** *(Coming in the v1.79 update)*: Replaces Blur Quality. The most samples the blur takes, from 1 to 128 (22 by default; existing materials get the count of their Blur Quality setting). Smaller blurs, like rough glass seen from far away, take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.
 - **Blur Strength**: How strongly the view through the glass is blurred, for a frosted look. The blur is scaled by the roughness, so perfectly smooth glass (0 roughness) is never blurred. *Coming in the v1.79 update:* The blur is sized on the glass rather than on the screen, so it stays the same relative to the glass from any distance instead of looking blurrier the further away you are. Closer than about a meter it stops growing. It's also as strong in VR as on desktop.
 - **Normal Refraction**: How strongly the normal map and rain bend the view through the glass.
 - **Mesh Refraction** *(Glass only)*: Bends the view through the glass based on the shape of the mesh itself, like a lens or a bottle. The value is the **IOR** (index of refraction): 1 doesn't bend at all, and higher values bend more. The effect is strongest near the edges of the object, where the surface faces away from the viewer. Don't use it on flat surfaces.
@@ -58,7 +59,7 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
 - **Color**: The emission map and its HDR color, with tiling and offset.
 - **Strength**: Multiplies the brightness of the emission.
 - **Parallax Offset** *(Glass only)*: Pushes the emission back behind the surface, so it appears to be inside or behind the glass, like a neon sign behind a frosted window. Deeper emission is bent more by the normal map and rain, and blurred more by rough glass.
-- **Blur Quality** and **Blur Strength** *(Premultiplied and Opaque, with a Parallax Offset)*: The same settings as in [Refraction](#refraction-grabpass). They blur the offset emission; the blur increases with the Parallax Offset and the roughness. *Coming in the v1.79 update:* It's as strong in VR as on desktop.
+- **Blur Quality** and **Blur Strength** *(Premultiplied and Opaque, with a Parallax Offset)*: The same settings as in [Refraction](#refraction-grabpass). They blur the offset emission; the blur increases with the Parallax Offset and the roughness. *Coming in the v1.79 update:* **Blur Samples** replaces Blur Quality here too, and the blur is as strong in VR as on desktop.
 
 ## Rain
 

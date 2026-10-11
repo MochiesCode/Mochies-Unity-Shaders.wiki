@@ -300,6 +300,7 @@ Shows a distorted view of what's behind the mesh, like looking through glass or 
 - **Chromatic Abberation**: Separates the red, green, and blue channels of the refraction, creating colored fringes. The value sets how far apart they spread.
 - **Blur**: Blurs the refracted image, for frosted glass. The value sets how blurry it gets. *Coming in the v1.79 update:* The blur is sized on the surface rather than on the screen, so it stays the same relative to the avatar from any distance instead of looking blurrier the further away you are. Closer than about a meter it stops growing.
   - **Use Roughness**: Scales the blur by the surface's roughness, so rougher areas are blurrier.
+  - **Samples** *(Coming in the v1.79 update)*: The most samples the blur takes, from 1 to 128 (16 by default). Weaker or more distant blurs take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.
 - **Unlit**: The refraction ignores scene lighting.
 - **Dissolve Mask**: A texture that limits the refraction, with tiling, offset, and scrolling. The value is a threshold: areas of the mask darker than it refract, so raising it spreads the refraction.
 
