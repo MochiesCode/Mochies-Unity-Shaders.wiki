@@ -117,6 +117,7 @@ Warps the screen using a normal map, like looking through rippled glass or heat 
   - **Radius**: How far from the focus point, in meters, things stay sharp.
   - **Fade**: How gradually sharp areas transition into blur.
   - **Player to Object**: Where the focus point is. 0 is the viewer's camera, 1 is the object.
+  - **Depth Aware** *(Pixel)* *(Coming in the v1.79 update)*: Keeps sharp objects in front from smearing a blurred halo into the blurred areas behind them, while blurred objects still spread over what's behind them. It checks the depth texture at each blur sample, which adds a texture read to every sample. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo.
 - **Y Axis Only** *(Pixel and Dither)*: Blurs only vertically.
 - **Chrom. Abberation** *(Pixel and Dither)*: Blurs the red, green, and blue channels in different directions, creating colored fringes.
 - **Crush** *(Pixel)*: Pushes every pixel of the blur to full brightness in its strongest color channel, giving a harsh, oversaturated look.

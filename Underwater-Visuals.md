@@ -23,6 +23,7 @@ Blurs the view and applies the tint and hue settings below. The tint and hue set
 - **Depth of Field**: Keeps nearby objects sharp and blurs distant ones, based on their distance from the viewer.
   - **Radius**: The distance from the viewer, in meters, at which the blur reaches full strength.
   - **Fade**: How far before the Radius the blur starts, in meters. Objects closer than Radius minus Fade stay sharp.
+  - **Depth Aware** *(Coming in the v1.79 update)*: Keeps sharp objects near the viewer from smearing a blurred halo into the blurred background behind them, while blurred objects still spread over what's behind them. It checks the depth texture at each blur sample, which adds a texture read to every sample. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo.
 - **Screen Tint**: A color multiplied over the whole view.
 - **Hue**: Shifts every color around the color wheel. 0 and 1 are both the original colors. With **Auto Hue Shift** on, this becomes **Shift Speed**, which sets how fast the hue cycles.
 - **Hue Mode**: The method used to shift hue.
