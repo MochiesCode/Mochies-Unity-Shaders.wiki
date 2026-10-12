@@ -7,7 +7,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Pack Textures Button](#pack-textures-button) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs a material's separate occlusion, roughness, metallic, and height maps into one texture. |
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
-| [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. |
+| [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. *Coming in the v1.79 update:* also converts settings that changed in other shaders, and animation clips that animate them. |
 | [Fix Old Grabpass Settings](#fix-old-grabpass-settings) | **Tools > Mochie > Fix Old Grabpass Settings** | Turns off grabpasses that older materials leave running when nothing uses them. |
 | [Build Texture Stripper](#build-texture-stripper-) 🚧 | **Tools > Mochie > Build Texture Stripper** | *Coming in the v1.78 update, work in progress.* Removes textures a material doesn't use from builds. |
 
@@ -228,21 +228,31 @@ Each one creates a material that already uses that variant, so you don't have to
 
 Standard and Standard Lite had their properties renamed and their shader files replaced in an update. Materials made before that would otherwise lose their textures and settings. The upgrader moves them to the current shader and carries their settings over. It recognizes old materials by the older shader file they point to, so it also finds materials that show up pink because that file is gone.
 
+*Coming in the v1.79 update:* it also converts materials of other shaders when a setting changes in an update, such as Glass's Blur Quality becoming Blur Samples (each shader's page notes what existing materials get), and animation clips that animate those settings. Each material remembers the version it was last saved with, so every conversion runs once.
+
 ### Automatic Upgrades
-- **When you import or update the package**, the upgrader scans the project and upgrades any materials made with the older shaders. *Coming in the v1.78 update:* if it finds any, it asks whether to upgrade them first. Choose **Upgrade** to upgrade them all, or **Skip** to leave them (you can upgrade them later from the menu).
-- **When you import an older material later**, such as from an old unitypackage or a model's asset folder, it's upgraded automatically, without asking.
+- **When you import or update the package**, the upgrader scans the project and upgrades any materials made with the older shaders. *Coming in the v1.78 update:* if it finds any, it asks whether to upgrade them first. Choose **Upgrade** to upgrade them all, or **Skip** to leave them (you can upgrade them later from the menu). *Coming in the v1.79 update:* the prompt also counts animation clips that need upgrading.
+- **When you import an older material later**, such as from an old unitypackage or a model's asset folder, it's upgraded automatically, without asking. *Coming in the v1.79 update:* animation clips in an imported unitypackage are upgraded the same way.
+- **When you save a material that hasn't been upgraded** *(Coming in the v1.79 update)*: it's upgraded right before it's saved, so a material you skipped still gets converted once you edit it.
 
 ### Manual Upgrades
 *Coming in the v1.78 update.*
 - **Tools > Mochie > Upgrade All Materials**: Scans every material in the project and upgrades the ones that need it.
 - **Tools > Mochie > Upgrade Selected Materials** (also **Mochie > Upgrade Selected Materials** on the Project window's right-click menu): Upgrades only the selected materials. Selecting a folder includes every material inside it. Materials that don't need upgrading are skipped.
+- **Tools > Mochie > Upgrade Animation Clips** *(Coming in the v1.79 update)*: Scans every animation clip in the project's Assets folder and upgrades the ones that animate settings that changed.
 
 ### What an Upgrade Does
+For materials made with the older Standard and Standard Lite shaders, it:
 1. Switches the material to the current Standard or Standard Lite shader.
 2. Copies each old setting to its new property: textures, strengths and multipliers, workflow and sampling modes, emission and emission pulse, detail maps, specular occlusion, AreaLit settings, UV sets, rotation, and scrolling, culling, and more.
 3. Assigns the built-in rain texture sheet, droplet mask, and default sampler. *Coming in the v1.78 update:* it also assigns the Filament LUT, SSR noise, and detail default sampler, and only fills in missing ones, so textures that are already assigned are kept.
 
-**Material variants** (materials that inherit from a parent material) are skipped, since they take their shader from their parent. Upgrade the parent material instead.
+**Material variants** (materials that inherit from a parent material) are skipped, since they take their shader from their parent. Upgrade the parent material instead. *Coming in the v1.79 update:* variants are upgraded together with their parent, including when only a variant is selected or saved. Only the settings a variant overrides are changed, so everything else keeps following the parent.
+
+### Animation Clips
+*Coming in the v1.79 update.*
+
+A clip that animates a setting that was renamed or converted gets a new curve for the new setting with the same keyframes, converted where the values changed. The old curve stays, since the clip may also animate other shaders that still use the old name. If another shader in the project has both the old and the new setting, the clip is left alone and the Console names the clip to fix by hand, since the new curve would animate that shader too. Each clip is upgraded once, so a curve you delete afterward doesn't come back. Clips inside models (such as FBX files) can't be changed.
 
 Back up your project before upgrading a large number of materials.
 
