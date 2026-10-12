@@ -27,7 +27,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 - **Metallic** *(Metallic)*: How metallic the glass looks. Higher values make reflections and highlights stronger at every angle, like mirrored or coated glass. The value multiplies the map. Includes tiling and offset.
 - **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher glass has blurrier reflections and broader highlights, and blurs the view through it (see **Blur Strength**). The value multiplies the map. Includes tiling and offset.
 - **Occlusion** *(Metallic)*: Extra shading that simulates contact shadows in crevices and corners. It darkens everything, including the view through the glass. The value sets its strength. Includes tiling and offset.
-- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings.
+- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of the **Surface** header.
 - **Packed Map** *(Packed Metallic)*: The texture holding roughness, metallic, and occlusion in its channels. Includes tiling and offset.
 
 ### Packed Settings *(Packed Metallic)*

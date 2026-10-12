@@ -79,7 +79,7 @@ The **Standard** button in this section's header applies preset values that visu
   - **Height Falloff** *(Coming in the v1.79 update)*: Fades the parallax out with distance from the camera, so far away avatars skip the cost.
     - **Min Range**: The distance, in meters, where the fade begins (5 by default).
     - **Max Range**: The distance, in meters, where the parallax is completely gone (10 by default).
-- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically.
+- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of the **Textures** header.
 
 ### Detail Maps
 A second set of textures, usually tiled smaller, layered over the primary maps to add close-up detail.

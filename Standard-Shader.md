@@ -70,7 +70,7 @@ In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height
     - **Max Range**: The distance, in meters, where the effect is completely gone.
 - **Packed Map** *(Packed Metallic)*: One texture containing roughness, metallic, occlusion, and optionally height in its channels. Which channel holds what is set below.
 - **Height Mask** *(Packed Metallic with Packed Height)*: Limits where height mapping applies.
-- **Pack Textures** *(Metallic)*: Packs the separate Metallic, Roughness, Occlusion, and Height maps into a single new texture, then switches the material to Packed Metallic with the channels set up automatically.
+- **Pack Textures** *(Metallic)*: Packs the separate Metallic, Roughness, Occlusion, and Height maps into a single new texture, then switches the material to Packed Metallic with the channels set up automatically. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of the **Primary Textures** header.
 
 ### Emission
 Enabled with the **Emission** checkbox. Emission adds color after all lighting calculations, so the surface appears to glow.
@@ -135,7 +135,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 - **Detail Mask**: Limits where the detail textures appear, with a channel selector. White shows the detail and black hides it. Its mode sets how the detail is applied inside the mask:
   - `Blend`: The detail combines with the primary textures using each map's blend mode.
   - `Replace`: The detail replaces the primary textures, which is useful for painting a different material onto parts of a surface.
-- **Pack Textures** *(Standard only, Metallic)*: Packs the separate detail maps into one texture and switches the detail workflow to Packed Metallic.
+- **Pack Textures** *(Standard only, Metallic)*: Packs the separate detail maps into one texture and switches the detail workflow to Packed Metallic. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of this section's header.
 
 **Blend modes:**
 - `Add`: Adds the detail on top, brightening.

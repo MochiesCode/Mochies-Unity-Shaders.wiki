@@ -162,6 +162,8 @@ The **Pack Textures** button combines separate grayscale maps into one packed te
 - **[Glass](Glass-Shader#textures)**: In Surface.
 - **[Particles](Particle-Shader#lighting)**: In Lighting.
 
+*Coming in the v1.79 update:* the button moves to the top right of that section's header (in Uber, the **Textures** header), as an icon with red, green, and blue stripes.
+
 Clicking it:
 1. Packs the maps into these channels:
    - **R**: Occlusion
