@@ -156,11 +156,13 @@ Each panel sets one channel of the packed texture: **R** (red), **G** (green), *
 
 ## Pack Textures Button
 
-The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button is in the Metallic workflow, and works once at least one of the maps is assigned:
+The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button is in the Metallic workflow of:
 - **[Standard](Standard-Shader#primary-textures)**: In Primary Textures, and in Detail Textures (Standard only).
 - **[Uber](Uber-Shader#primary-maps)**: In Textures > Primary Maps.
 - **[Glass](Glass-Shader#textures)**: In Surface.
 - **[Particles](Particle-Shader#lighting)**: In Lighting.
+
+It works once at least one of the maps is assigned. *Coming in the v1.79 update:* it also works with no maps assigned, packing a 4x4 texture filled with the material's values (see [Keeping the Same Look](#keeping-the-same-look)).
 
 *Coming in the v1.79 update:* the button moves to the top right of that section's header (in Uber, the **Textures** header), as an icon with red, green, and blue stripes.
 
