@@ -96,10 +96,10 @@ Picking a preset sets each channel's name and fill value, whether the texture ha
 | Preset | Red | Green | Blue | Alpha | File name ending | Made for |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `Mochie Packed Map` | Occlusion | Roughness | Metallic | Height *(off)* | `_PackedMap` | Packed maps in Standard, Uber, Glass, Particles, and Splat Mapping 🔒. Check Uber's channel selectors when assigning it by hand (see [Packed Maps](PBR-Overview#packed-maps)). |
-| `Uber Packed Mask 1` *(Coming in the v1.79 update)* | Reflections | Specular | Primary Matcap | Secondary Matcap *(off)* | `_Mask1` | **Mask 1** of Uber's [packed masks](Uber-Shader#masks). |
-| `Uber Packed Mask 2` *(Coming in the v1.79 update)* | Shadows | Diffuse Shading | Subsurface | Detail Maps *(off)* | `_Mask2` | **Mask 2** of Uber's packed masks. |
-| `Uber Packed Mask 3` *(Coming in the v1.79 update)* | Basic Rim | Environment Rim | Refraction | Specular Blend *(off)* | `_Mask3` | **Mask 3** of Uber's packed masks. |
-| `Uber Packed Mask 4` *(Coming in the v1.79 update)* | Emission | Emission Pulse | Filtering | Outline Thickness *(off)* | `_Mask4` | **Mask 4** of Uber's packed masks. |
+| `Uber Packed Mask 1` | Reflections | Specular | Primary Matcap | Secondary Matcap *(off)* | `_Mask1` | **Mask 1** of Uber's [packed masks](Uber-Shader#masks). |
+| `Uber Packed Mask 2` | Shadows | Diffuse Shading | Subsurface | Detail Maps *(off)* | `_Mask2` | **Mask 2** of Uber's packed masks. |
+| `Uber Packed Mask 3` | Basic Rim | Environment Rim | Refraction | Specular Blend *(off)* | `_Mask3` | **Mask 3** of Uber's packed masks. |
+| `Uber Packed Mask 4` | Emission | Emission Pulse | Filtering | Outline Thickness *(off)* | `_Mask4` | **Mask 4** of Uber's packed masks. |
 | `ORM (Unreal, glTF)` | Occlusion | Roughness | Metallic | *(off)* | `_ORM` | Unreal Engine and glTF. Mochie's shaders read it as is. |
 | `Unity Metallic Smoothness` | Metallic | Unused | Unused | Smoothness | `_MetallicSmoothness` | The metallic map of Unity's Standard shader and URP Lit. |
 | `HDRP Mask Map` | Metallic | Occlusion | Detail Mask | Smoothness | `_MaskMap` | HDRP Lit. |
