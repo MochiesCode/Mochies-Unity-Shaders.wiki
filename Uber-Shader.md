@@ -130,7 +130,7 @@ Limit individual features with masks. Darker parts of a mask reduce the masked e
 | **Mask 3** | Basic Rim | Environment Rim | Refraction | Specular Blend |
 | **Mask 4** | Emission | Emission Pulse | Filtering | Outline Thickness |
 
-Packed Specular Blend is the reverse of the separate mask: white gives anisotropic highlights and black gives GGX. A packed mask without an alpha channel reads its alpha as white. *Coming in the v1.79 update:* the [Texture Packer](Utilities#presets) has a preset for each packed mask.
+Packed Specular Blend is the reverse of the separate mask: white gives anisotropic highlights and black gives GGX. *Coming in the v1.79 update:* it matches the separate mask (white is GGX), and the [Texture Packer](Utilities#presets) has a preset for each packed mask.
 
 With **Shading** off, a top-level **Masks** section appears instead, with only the Emission, Emission Pulse, Filtering, and Outline Thickness masks (or **Mask 4** when packed).
 
