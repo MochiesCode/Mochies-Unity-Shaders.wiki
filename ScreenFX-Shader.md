@@ -105,11 +105,11 @@ Warps the screen using a normal map, like looking through rippled glass or heat 
   - `Pixel`: A smooth, disc-shaped blur.
   - `Dither`: A grainy blur made by jittering the screen randomly per pixel.
   - `Radial`: A zoom blur that streaks outward from the center of the screen.
-- **Sample Count** *(Pixel)*: How many samples the blur takes: `16`, `22`, `43`, `71`, or `136`. More samples look smoother but cost more. High counts can be very laggy, so if your Strength is low, stay at or below 43. *Coming in the v1.79 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the blur takes (materials set to 71 or 136 use 64). Weaker blurs, and areas where the blur fades out at the edge of the falloff or near the Depth of Field focus, take only as many as they need, so high counts only cost more when the blur is strong.
+- **Samples** *(Pixel)*: How many samples the blur takes: `16`, `22`, `43`, `71`, or `136`. More samples look smoother but cost more. High counts can be very laggy, so if your Strength is low, stay at or below 43. *Coming in the v1.79 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the blur takes (materials set to 71 or 136 use 64). Weaker blurs, and areas where the blur fades out at the edge of the falloff or near the Depth of Field focus, take only as many as they need, so high counts only cost more when the blur is strong.
 - [Falloff settings](#falloff-settings).
 - **Opacity**: How strongly the blurred image replaces the original.
 - **Strength**: How blurry the image gets.
-- **Sample Count** *(Radial)*: How many steps the radial blur takes. More steps give smoother streaks but cost more.
+- **Samples** *(Radial)*: How many steps the radial blur takes. More steps give smoother streaks but cost more.
 - **Radius** *(Radial)*: How quickly the blur builds up toward the edges of the screen. The center always stays sharp; higher values reduce the blur so more of the screen stays sharp.
 - **Pixelation**: Breaks the screen into large square pixels, like a low-resolution display.
 - **Ripple Grid**: Warps the screen with a fine, wavy grid pattern.
@@ -201,7 +201,7 @@ Draws outlines around scene geometry, based on the depth of what's on screen.
 - [Falloff settings](#falloff-settings).
 - **Enable Mix Tint** *(Sobel)*: Adds a second line color that's mixed with the first.
 - **Remove Inner Shading** *(Sobel)*: Removes fainter lines on nearby surfaces, keeping mainly the strong silhouette edges.
-- **Sample Count** *(Aura)*: How many samples the aura takes: `16`, `22`, or `43`. More samples look smoother but cost more. *Coming in the v1.79 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the aura takes; a thin aura takes only as many as it needs.
+- **Samples** *(Aura)*: How many samples the aura takes: `16`, `22`, or `43`. More samples look smoother but cost more. *Coming in the v1.79 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the aura takes; a thin aura takes only as many as it needs.
 - **Auto Hue Shift**: Continuously cycles the line color's hue, at the set **Shift Speed**. When off, **Hue** sets a fixed hue shift.
 - **Base Line Tint** *(Texture)*: The line color, with an optional texture.
   - **Coordinates**: The spot on the texture that the line color is taken from.
