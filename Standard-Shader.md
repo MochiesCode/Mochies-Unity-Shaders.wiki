@@ -62,7 +62,7 @@ In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height
 - **Occlusion**: Extra shading that simulates contact shadows in crevices and corners where less light reaches (think of how the DVD logo almost never perfectly bounces into the corner of the screen). Darker areas of the map get darker shading. The value sets how strong it is.
 - **Height Map** *(Metallic and Specular; not with Triplanar or in Mobile)*: Uses parallax occlusion mapping to make the surface look like it has real depth, so bricks and cobblestones appear to stick out and shift correctly as you move. White is high and black is low. The value sets how deep the effect is.
   - **Height Mask**: Limits where height mapping applies, with a channel selector. Black areas are flat.
-  - **Height Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v1.79 update:* The count is a base that scales with the viewing angle, from half when looking straight at the surface to double at sharp angles.
+  - **Height Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more.
   - **Height Offset**: Moves the whole height map up or down. Use it to hide artifacts or change whether details appear raised or sunken.
   - **Height Falloff**: Fades the height effect out with distance, which helps performance in large environments.
     - **Min Range**: The distance, in meters, where the fade begins.
@@ -99,7 +99,7 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
 - **Roughness Strength** (or **Smoothness Strength**): Multiplies the packed roughness value.
 - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
 - **Height Strength** *(with Packed Height)*: How deep the parallax effect is.
-- **Height Samples** *(with Packed Height)*: How many steps are used to trace the height. More samples look smoother but cost more. *Coming in the v1.79 update:* The count is a base that scales with the viewing angle, from half when looking straight at the surface to double at sharp angles.
+- **Height Samples** *(with Packed Height)*: How many steps are used to trace the height. More samples look smoother but cost more.
 - **Height Offset** *(with Packed Height)*: Moves the whole height map up or down.
 
 ### UVs
