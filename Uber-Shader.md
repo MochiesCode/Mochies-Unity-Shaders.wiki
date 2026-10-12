@@ -293,7 +293,7 @@ A rim that shows the world's reflections around the edges of the mesh, which hel
 - **Manual Roughness**: Uses a fixed roughness to blur the rim's reflections, instead of the surface's roughness.
 
 ### Refraction
-Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above.
+Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above. *Coming in the v1.79 update:* Turning it on with the Opaque blend mode sets the render queue to 2501 once, if it's below that.
 - **Tint**: A color multiplied over the refracted image.
 - **IOR**: Index of refraction. How strongly the view bends; 1 is no bending, and higher values bend more.
 - **Opacity**: How much of the original surface shows on top of the refraction. At 0 the surface is fully see-through.
