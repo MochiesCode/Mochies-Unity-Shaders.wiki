@@ -70,10 +70,15 @@ The **Standard** button in this section's header applies preset values that visu
   - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
   - **Height Strength**: Enables parallax height mapping from the height channel, and sets how deep it looks.
   - **Height Offset** and **Height Samples** *(with height enabled)*: See Height below.
+  - **Refinement Steps** and **Height Falloff** *(Coming in the v1.79 update)*: With height enabled. See Refinement Steps and Parallax Falloff under Height below.
 - **Occlusion** *(non-packed)*: Extra shading that simulates contact shadows in crevices and corners where less light reaches. Darker areas of the map get darker shading. The value sets how strong it is.
 - **Height** *(non-packed)*: Uses parallax occlusion mapping to make the surface look like it has real depth. White is high and black is low. The value sets how deep it looks.
   - **Parallax Offset**: Moves the whole height map up or down to hide artifacts.
-  - **Parallax Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more.
+  - **Parallax Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v1.79 update:* The range is 1 to 16 (8 by default) instead of 1 to 50, and upgrading a material lowers anything above 16 to 16.
+  - **Refinement Steps** *(Coming in the v1.79 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
+  - **Parallax Falloff** *(Coming in the v1.79 update)*: Fades the parallax out with distance from the camera, so far away avatars skip the cost.
+    - **Min Range**: The distance, in meters, where the fade begins (5 by default).
+    - **Max Range**: The distance, in meters, where the parallax is completely gone (10 by default).
 - **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically.
 
 ### Detail Maps

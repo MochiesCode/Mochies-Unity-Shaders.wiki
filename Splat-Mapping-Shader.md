@@ -24,6 +24,8 @@ The bottom layer, shown wherever the other layers aren't.
 - **Occlusion**: How strongly the occlusion from the Packed Map darkens crevices and corners.
 - **Height Strength** *(Height Mapping)*: How deep the Parallax Occlusion effect looks. Only used when Parallax Occlusion is enabled.
 - **Height Offset** *(Height Mapping)*: Shifts the whole height map up or down for Parallax Occlusion, changing how far the surface appears to be pushed in.
+- **Height Samples** *(Coming in the v1.79 update)*: With Parallax Occlusion. How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother, especially at sharp angles, but cost more.
+- **Refinement Steps** *(Coming in the v1.79 update)*: With Parallax Occlusion. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
 - **Parallax Falloff** *(Parallax Occlusion)*: Fades the effect out based on distance. This can help with performance in larger scale environments.
   - **Min Range**: The distance from the viewer, in meters, within which parallax is at full strength.
   - **Max Range**: The distance, in meters, where parallax has fully faded out.
@@ -118,6 +120,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 - **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
 - **Non-Linear SH**: Evaluates light probe lighting and Bakery's SH and MonoSH lightmaps with a non-linear method, which gives more accurate contrast between lit and unlit sides.
 - **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
+- **Apply Heightmapping** *(Coming in the v1.79 update)*: Shown when a layer uses Parallax Occlusion. Applies the parallax offset to the lightmap as well, so baked shadows follow the parallax depth. Where layers blend, the offset blends between them the same way, and layers without Parallax Occlusion don't move the lightmap. Lightmaps are atlased, so moving their UVs often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
 - **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.
 
 ## Debug
