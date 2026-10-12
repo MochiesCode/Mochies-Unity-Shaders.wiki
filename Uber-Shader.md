@@ -73,7 +73,7 @@ The **Standard** button in this section's header applies preset values that visu
 - **Occlusion** *(non-packed)*: Extra shading that simulates contact shadows in crevices and corners where less light reaches. Darker areas of the map get darker shading. The value sets how strong it is.
 - **Height** *(non-packed)*: Uses parallax occlusion mapping to make the surface look like it has real depth. White is high and black is low. The value sets how deep it looks.
   - **Parallax Offset**: Moves the whole height map up or down to hide artifacts.
-  - **Parallax Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v1.79 update:* The count is a base that scales with the viewing angle, from half when looking straight at the surface to double at sharp angles.
+  - **Parallax Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v1.79 update:* This is now the maximum. The shader uses about one step for every 2 pixels the effect spans on screen, so it takes more steps up close and at sharp angles and only a few far away. Raise it if thin details leave sliver lines at high strength.
 - **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically.
 
 ### Detail Maps
