@@ -66,7 +66,7 @@ The **Standard** button in this section's header applies preset values that visu
 - **Smoothness** *(Specular)*: A smoothness map (red channel) with a strength multiplier. White is smooth and black is rough.
 - **Smoothness** *(Specular (Alpha Smoothness))*: A multiplier for the smoothness in the specular map's alpha.
 - **Packed Texture** *(Packed Metallic)*: One texture containing the PBR maps.
-  - **Metallic**, **Roughness**, **Occlusion**, and **Height**: Which channel holds each value.
+  - **Metallic Channel**, **Roughness Channel**, **Occlusion Channel**, and **Height Channel**: Which channel holds each value.
   - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
   - **Height Strength**: Enables parallax height mapping from the height channel, and sets how deep it looks.
   - **Height Offset** and **Height Samples** *(with height enabled)*: See Height Map below.
@@ -302,7 +302,7 @@ Shows a distorted view of what's behind the mesh, like looking through glass or 
 - **Tint**: A color multiplied over the refracted image.
 - **IOR**: Index of refraction. How strongly the view bends; 1 is no bending, and higher values bend more.
 - **Opacity**: How much of the original surface shows on top of the refraction. At 0 the surface is fully see-through.
-- **Chromatic Abberation**: Separates the red, green, and blue channels of the refraction, creating colored fringes. The value sets how far apart they spread.
+- **Chromatic Aberration**: Separates the red, green, and blue channels of the refraction, creating colored fringes. The value sets how far apart they spread.
 - **Blur**: Blurs the refracted image, for frosted glass. The value sets how blurry it gets. *Coming in the v1.79 update:* The blur works like real frosted glass, which scatters light by a fixed angle, so what's behind the surface looks equally blurred from any distance instead of the blur growing over the avatar as you back away. Without Depth Aware, the shader assumes the background is 5 meters behind the surface.
   - **Use Roughness**: Scales the blur by the surface's roughness, so rougher areas are blurrier.
   - **Samples** *(Coming in the v1.79 update)*: The most samples the blur takes, from 1 to 64 (16 by default). Weaker or more distant blurs take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.

@@ -5,7 +5,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 | Variant | Description |
 | :--- | :--- |
 | **`Mochie/Glass`** | Single-pass refractive glass. |
-| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling Mode setting. |
+| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling setting. |
 
 ## Surface
 
@@ -142,4 +142,4 @@ The AreaLit package files **must** be inside a folder named `AreaLit` (case sens
   - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate meshes. The **Swizzle** sets which two axes are used.
 - **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often.
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the glass draws relative to other objects. Grabpass and Premultiplied glass starts from the Transparent queue (3000), and Opaque glass from the Geometry queue (2000).
-- **Culling Mode** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
+- **Culling** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).

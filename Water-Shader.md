@@ -73,10 +73,10 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
 - **Normal Swizzle** *(Mirror)*: Determines the axis of offset when applying the normal maps to mirror based reflections. If reflections look broken or incorrect, try each of these options to see which matches the orientation of your surface.
 - **Tint**: A color multiplied over the reflections.
 - **Strength**: Brightness of the reflections.
-- **Screenspace Reflections** *(Environment and Cubemap modes, in Grabpass mode with Depth Effects on)*: Adds reflections of whatever is visible on screen, on top of the probe or cubemap reflections. Only smooth water (roughness below about 0.3) gets them. The value sets their strength. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
+- **Screen Space Reflections** *(Environment and Cubemap modes, in Grabpass mode with Depth Effects on)*: Adds reflections of whatever is visible on screen, on top of the probe or cubemap reflections. Only smooth water (roughness below about 0.3) gets them. The value sets their strength. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
-  - **Enable SSR in VR**: Whether SSR is also used for VR players.
+  - **Enable in VR**: Whether SSR is also used for VR players.
 - **Apply to Backfaces**: Shows reflections on the underside of the surface too, when viewed from below.
 
 ### Specular Highlights
@@ -312,7 +312,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.
   - `Grabpass`: The water refracts and tints the scene behind it. Required for depth effects.
-- **Culling Mode**: Which sides of the mesh are drawn. Set it to `Off` to see the underside of the water from below.
+- **Culling**: Which sides of the mesh are drawn. Set it to `Off` to see the underside of the water from below.
 - **ZWrite**: Whether the water writes to the depth buffer. It's set automatically when you change the Transparency Mode (on for Opaque, off otherwise), but can be overridden afterward.
 - **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene.
 - **Texture Coordinate Space**: How textures are mapped.

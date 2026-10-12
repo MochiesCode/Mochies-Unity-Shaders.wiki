@@ -118,7 +118,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 
 - **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes, which make baked lighting respond to normal maps: `None`, `SH`, `RNM`, or `MonoSH`. Match this to the directional mode used in your Bakery bake. See the Bakery documentation for details.
 - **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
-- **Non-Linear SH**: Evaluates light probe lighting and Bakery's SH and MonoSH lightmaps with a non-linear method, which gives more accurate contrast between lit and unlit sides.
+- **Nonlinear SH**: Evaluates light probe lighting and Bakery's SH and MonoSH lightmaps with a non-linear method, which gives more accurate contrast between lit and unlit sides.
 - **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
 - **Apply Height Mapping** *(Coming in the v1.79 update)*: Shown when a layer uses Parallax Occlusion. Applies the parallax offset to the lightmap as well, so baked shadows follow the parallax depth. Where layers blend, the offset blends between them the same way, and layers without Parallax Occlusion don't move the lightmap. Lightmaps are atlased, so moving their UVs often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
 - **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.

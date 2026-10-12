@@ -363,7 +363,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 - **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps, so baked lights appear as highlights on the surface. The value sets their brightness. Requires one of the Bakery modes.
 - **Bicubic Lightmap Sampling**: Samples lightmaps with bicubic filtering to hide aliasing on shadows, giving a smooth gradient on otherwise low-resolution shadows.
 - **Apply Height Mapping** *(when the material has a height map)*: Applies the parallax height offset to the lightmap as well, so baked shadows follow the parallax depth.
-- **Non-Linear SH**: Evaluates light probe lighting with a non-linear method, which gives more accurate, higher-contrast probe lighting.
+- **Nonlinear SH**: Evaluates light probe lighting with a non-linear method, which gives more accurate, higher-contrast probe lighting.
 - **Double Sided Global Illumination**: Treats faces as double-sided during lightmapping, so the back faces of single-sided geometry also block and bounce light.
 - **Ignore Realtime GI**: When enabled, the material ignores Enlighten realtime GI.
 

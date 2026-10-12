@@ -114,7 +114,7 @@ Enabled with its toggle. Dissolves the particle away with a noise pattern.
   - **Random Offset**: Randomly offsets UVs on a per-particle basis, so each particle dissolves in a different pattern.
 - **Dissolve Amount** *(Manual)*: How much of the particle is dissolved. At 0 it's whole; at 1 it's gone.
 - **Age Threshold** *(Particle Lifetime)*: The part of the particle's life over which it dissolves, where 0 is when it spawns and 1 is when it dies. It starts dissolving at the minimum and is fully gone at the maximum.
-- **Rim Blending**: How the glowing edge combines with the particle: `Add` brightens it with the color, and `Multiply` tints it.
+- **Rim Blend**: How the glowing edge combines with the particle: `Add` brightens it with the color, and `Multiply` tints it.
 - **Rim Color**: The HDR color of the edge along the dissolve. Its alpha sets how strong it is.
 - **Rim Width**: How wide the edge is.
 
