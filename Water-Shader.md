@@ -295,6 +295,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 
 ## Lightmap Settings
 
+When baking lightmaps, the water blocks light like a solid surface whenever its Mesh Renderer's **Cast Shadows** is on, whatever the Transparency Mode. Turn it off on transparent water, or everything under the surface comes out dark.
 - **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes: `None`, `SH`, `RNM`, or `MonoSH`. Match this to the directional mode used in your Bakery bake. See the Bakery documentation for details.
 - **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
 - **Lightmap UV Distortion**: How much the normal maps warp the lightmap, so baked lighting ripples with the surface.
