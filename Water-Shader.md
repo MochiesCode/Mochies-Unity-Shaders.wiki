@@ -275,10 +275,10 @@ The AreaLit package files **must** be inside a folder named `AreaLit` (case sens
 
 ## Tessellation 🔒
 
-Subdivides the mesh on the GPU near the viewer, so waves stay smooth up close without needing a dense mesh everywhere.
+Subdivides the mesh on the GPU near the viewer, so waves stay smooth up close without needing a dense mesh everywhere. *Coming in the v2.0 update:* the mesh is only subdivided while a [Vertex Offset](#vertex-offset) mode is on, since without one the extra vertices wouldn't change anything.
 
 - **Vertex Offset Mask**: Fades the vertex offset out over the same distance range as the tessellation, so distant, less-subdivided water stays flat instead of looking jagged.
-- **Min Factor**: How much the mesh is subdivided at and beyond the Max Distance.
+- **Min Factor**: How much the mesh is subdivided at and beyond the Max Distance. *Coming in the v2.0 update:* in `World` [Texture Coordinate Space](#render-settings) it isn't multiplied by the object's scale (only the Max Factor is), since by default the Vertex Offset Mask has flattened the waves that far out.
 - **Max Factor**: How much the mesh is subdivided within the Min Distance. Higher values give smoother waves but cost more.
 - **Min Distance**: The distance, in meters, within which tessellation is at its Max Factor.
 - **Max Distance**: The distance, in meters, beyond which tessellation drops to its Min Factor.
@@ -308,7 +308,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the water draws relative to other objects.
 - **Stencil Reference**: The stencil value the water writes wherever its surface is drawn. [Underwater Visuals](Underwater-Visuals) uses it to keep its caustics off the water's surface, so both materials must use the same value.
-- **Transparency Mode**: How the water handles transparency.
+- **Transparency Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v2.0 update:* only `Opaque` water casts shadows, since the shadow can't be transparent.
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.
   - `Grabpass`: The water refracts and tints the scene behind it. Required for depth effects.
@@ -317,5 +317,5 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 - **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene.
 - **Texture Coordinate Space**: How textures are mapped.
   - `UV`: Uses the regular UVs baked into the mesh. Vertex offsets (Noise, Gerstner, Voronoi, and Flipbook) are applied in object space, so they scale with the object.
-  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water. *Coming in the v1.78 update:* vertex offsets are calculated from world position in world units too, so waves line up across separate meshes and aren't affected by the object's scale or rotation, and the remaining axis of the Swizzle is the direction they push the surface. Normal maps follow the world coordinates instead of rotating with the mesh. A scaled-up mesh needs more vertices to hold the same wave detail; `Mochie/Water (Tessellated)` adds them automatically by scaling its tessellation with the object.
+  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water. *Coming in the v1.78 update:* vertex offsets are calculated from world position in world units too, so waves line up across separate meshes and aren't affected by the object's scale or rotation, and the remaining axis of the Swizzle is the direction they push the surface. Normal maps follow the world coordinates instead of rotating with the mesh. A scaled-up mesh needs more vertices to hold the same wave detail; `Mochie/Water (Tessellated)` adds them automatically by scaling its tessellation with the object. *Coming in the v2.0 update:* only its Max Factor scales, so distant water doesn't get the extra vertices.
 - **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often. UV and World modes keep separate values.
