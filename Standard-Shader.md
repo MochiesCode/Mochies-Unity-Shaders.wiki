@@ -63,7 +63,7 @@ In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height
 - **Height Map** *(Metallic and Specular; not with Triplanar or in Mobile)*: Uses parallax occlusion mapping to make the surface look like it has real depth, so bricks and cobblestones appear to stick out and shift correctly as you move. White is high and black is low. The value sets how deep the effect is.
   - **Height Mask**: Limits where height mapping applies, with a channel selector. Black areas are flat.
   - **Height Samples**: How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother, especially at sharp angles, but cost more.
-  - **Refinement Steps** *(Coming in the v2.0 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
+  - **Refinement Steps** *(Coming in the v2.0 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. Steps too small to see, like on distant surfaces or ones seen head-on, are skipped, so the value is a maximum and higher values mostly cost up close at sharp angles. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
   - **Height Offset**: Moves the whole height map up or down. Use it to hide artifacts or change whether details appear raised or sunken.
   - **Height Falloff**: Fades the height effect out with distance, which helps performance in large environments.
     - **Min Range**: The distance, in meters, where the fade begins.
@@ -101,7 +101,7 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
 - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
 - **Height Strength** *(with Packed Height)*: How deep the parallax effect is.
 - **Height Samples** *(with Packed Height)*: How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother but cost more.
-- **Refinement Steps** *(Coming in the v2.0 update)*: With Packed Height. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. From 0 to 8 (4 by default).
+- **Refinement Steps** *(Coming in the v2.0 update)*: With Packed Height. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. Steps too small to see, like on distant surfaces or ones seen head-on, are skipped, so the value is a maximum and higher values mostly cost up close at sharp angles. From 0 to 8 (4 by default).
 - **Height Offset** *(with Packed Height)*: Moves the whole height map up or down.
 - **Height Falloff** *(Coming in the v2.0 update)*: With Packed Height. Fades the height effect out with distance, which helps performance in large environments.
   - **Min Range**: The distance, in meters, where the fade begins.
