@@ -24,8 +24,8 @@ The bottom layer, shown wherever the other layers aren't.
 - **Occlusion**: How strongly the occlusion from the Packed Map darkens crevices and corners.
 - **Height Strength** *(Height Mapping)*: How deep the Parallax Occlusion effect looks. Only used when Parallax Occlusion is enabled.
 - **Height Offset** *(Height Mapping)*: Shifts the whole height map up or down for Parallax Occlusion, changing how far the surface appears to be pushed in.
-- **Height Samples** *(Coming in the v1.79 update)*: With Parallax Occlusion. How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother, especially at sharp angles, but cost more.
-- **Refinement Steps** *(Coming in the v1.79 update)*: With Parallax Occlusion. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
+- **Height Samples** *(Coming in the v2.0 update)*: With Parallax Occlusion. How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother, especially at sharp angles, but cost more.
+- **Refinement Steps** *(Coming in the v2.0 update)*: With Parallax Occlusion. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
 - **Height Falloff** *(Parallax Occlusion)*: Fades the effect out based on distance. This can help with performance in larger scale environments.
   - **Min Range**: The distance from the viewer, in meters, within which parallax is at full strength.
   - **Max Range**: The distance, in meters, where parallax has fully faded out.
@@ -58,7 +58,7 @@ The same settings as [Layer 1](#layer-1-r), controlled by the blue channel and d
 
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
+- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information. At 0 the edges are hard.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
   - **Enable in VR**: Whether SSR is also used for VR players.
@@ -120,7 +120,7 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 - **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
 - **Nonlinear SH**: Evaluates light probe lighting and Bakery's SH and MonoSH lightmaps with a non-linear method, which gives more accurate contrast between lit and unlit sides.
 - **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
-- **Apply Height Mapping** *(Coming in the v1.79 update)*: Shown when a layer uses Parallax Occlusion. Applies the parallax offset to the lightmap as well, so baked shadows follow the parallax depth. Where layers blend, the offset blends between them the same way, and layers without Parallax Occlusion don't move the lightmap. Lightmaps are atlased, so moving their UVs often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
+- **Apply Height Mapping** *(Coming in the v2.0 update)*: Shown when a layer uses Parallax Occlusion. Applies the parallax offset to the lightmap as well, so baked shadows follow the parallax depth. Where layers blend, the offset blends between them the same way, and layers without Parallax Occlusion don't move the lightmap. Lightmaps are atlased, so moving their UVs often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
 - **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.
 
 ## Debug

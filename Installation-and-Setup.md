@@ -49,4 +49,4 @@ The package includes these editor utilities. See [Utilities](Utilities) for full
 - [Pack Textures Button](Utilities#pack-textures-button): The **Pack Textures** button in the inspectors packs separate PBR maps into one packed texture.
 - [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset): Converts a GIF into a texture array flipbook.
 - [Create Material](Utilities#create-material): Creates a new material that uses Standard, Standard Lite, or Standard Mobile.
-- [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version. *Coming in the v1.79 update:* also converts settings that changed in other shaders, and animation clips that animate them.
+- [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version. *Coming in the v2.0 update:* also converts settings that changed in other shaders, and animation clips that animate them.

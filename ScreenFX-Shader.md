@@ -105,7 +105,7 @@ Warps the screen using a normal map, like looking through rippled glass or heat 
   - `Pixel`: A smooth, disc-shaped blur.
   - `Dither`: A grainy blur made by jittering the screen randomly per pixel.
   - `Radial`: A zoom blur that streaks outward from the center of the screen.
-- **Samples** *(Pixel)*: How many samples the blur takes: `16`, `22`, `43`, `71`, or `136`. More samples look smoother but cost more. High counts can be very laggy, so if your Strength is low, stay at or below 43. *Coming in the v1.79 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the blur takes (materials set to 71 or 136 use 64). Weaker blurs, and areas where the blur fades out at the edge of the falloff or near the Depth of Field focus, take only as many as they need, so high counts only cost more when the blur is strong.
+- **Samples** *(Pixel)*: How many samples the blur takes: `16`, `22`, `43`, `71`, or `136`. More samples look smoother but cost more. High counts can be very laggy, so if your Strength is low, stay at or below 43. *Coming in the v2.0 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the blur takes (materials set to 71 or 136 use 64). Weaker blurs, and areas where the blur fades out at the edge of the falloff or near the Depth of Field focus, take only as many as they need, so high counts only cost more when the blur is strong.
 - [Falloff settings](#falloff-settings).
 - **Opacity**: How strongly the blurred image replaces the original.
 - **Strength**: How blurry the image gets.
@@ -117,7 +117,7 @@ Warps the screen using a normal map, like looking through rippled glass or heat 
   - **Radius**: How far from the focus point, in meters, things stay sharp.
   - **Fade**: How gradually sharp areas transition into blur.
   - **Player to Object**: Where the focus point is. 0 is the viewer's camera, 1 is the object.
-  - **Depth Aware** *(Pixel)* *(Coming in the v1.79 update)*: Keeps sharp objects in front from smearing a blurred halo into the blurred areas behind them, while blurred objects still spread over what's behind them. It checks the depth texture at each blur sample, which adds a texture read to every sample. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo.
+  - **Depth Aware** *(Pixel)* *(Coming in the v2.0 update)*: Keeps sharp objects in front from smearing a blurred halo into the blurred areas behind them, while blurred objects still spread over what's behind them. It checks the depth texture at each blur sample, which adds a texture read to every sample. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo.
 - **Y Axis Only** *(Pixel and Dither)*: Blurs only vertically.
 - **Chromatic Aberration** *(Pixel and Dither)*: Blurs the red, green, and blue channels in different directions, creating colored fringes.
 - **Crush** *(Pixel)*: Pushes every pixel of the blur to full brightness in its strongest color channel, giving a harsh, oversaturated look.
@@ -201,7 +201,7 @@ Draws outlines around scene geometry, based on the depth of what's on screen.
 - [Falloff settings](#falloff-settings).
 - **Enable Mix Tint** *(Sobel)*: Adds a second line color that's mixed with the first.
 - **Remove Inner Shading** *(Sobel)*: Removes fainter lines on nearby surfaces, keeping mainly the strong silhouette edges.
-- **Samples** *(Aura)*: How many samples the aura takes: `16`, `22`, or `43`. More samples look smoother but cost more. *Coming in the v1.79 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the aura takes; a thin aura takes only as many as it needs.
+- **Samples** *(Aura)*: How many samples the aura takes: `16`, `22`, or `43`. More samples look smoother but cost more. *Coming in the v2.0 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the aura takes; a thin aura takes only as many as it needs.
 - **Auto Hue Shift**: Continuously cycles the line color's hue, at the set **Shift Speed**. When off, **Hue** sets a fixed hue shift.
 - **Base Line Tint** *(Texture)*: The line color, with an optional texture.
   - **Coordinates**: The spot on the texture that the line color is taken from.

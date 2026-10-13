@@ -73,7 +73,7 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
 - **Normal Swizzle** *(Mirror)*: Determines the axis of offset when applying the normal maps to mirror based reflections. If reflections look broken or incorrect, try each of these options to see which matches the orientation of your surface.
 - **Tint**: A color multiplied over the reflections.
 - **Strength**: Brightness of the reflections.
-- **Screen Space Reflections** *(Environment and Cubemap modes, in Grabpass mode with Depth Effects on)*: Adds reflections of whatever is visible on screen, on top of the probe or cubemap reflections. Only smooth water (roughness below about 0.3) gets them. The value sets their strength. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
+- **Screen Space Reflections** *(Environment and Cubemap modes, in Grabpass mode with Depth Effects on)*: Adds reflections of whatever is visible on screen, on top of the probe or cubemap reflections. Only smooth water (roughness below about 0.3) gets them. The value sets their strength. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
   - **Enable in VR**: Whether SSR is also used for VR players.

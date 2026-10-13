@@ -63,14 +63,14 @@ In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height
 - **Height Map** *(Metallic and Specular; not with Triplanar or in Mobile)*: Uses parallax occlusion mapping to make the surface look like it has real depth, so bricks and cobblestones appear to stick out and shift correctly as you move. White is high and black is low. The value sets how deep the effect is.
   - **Height Mask**: Limits where height mapping applies, with a channel selector. Black areas are flat.
   - **Height Samples**: How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother, especially at sharp angles, but cost more.
-  - **Refinement Steps** *(Coming in the v1.79 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
+  - **Refinement Steps** *(Coming in the v2.0 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
   - **Height Offset**: Moves the whole height map up or down. Use it to hide artifacts or change whether details appear raised or sunken.
   - **Height Falloff**: Fades the height effect out with distance, which helps performance in large environments.
     - **Min Range**: The distance, in meters, where the fade begins.
     - **Max Range**: The distance, in meters, where the effect is completely gone.
 - **Packed Map** *(Packed Metallic)*: One texture containing roughness, metallic, occlusion, and optionally height in its channels. Which channel holds what is set below.
 - **Height Mask** *(Packed Metallic with Packed Height)*: Limits where height mapping applies.
-- **Pack Textures** *(Metallic)*: Packs the separate Metallic, Roughness, Occlusion, and Height maps into a single new texture, then switches the material to Packed Metallic with the channels set up automatically. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of the **Primary Textures** header.
+- **Pack Textures** *(Metallic)*: Packs the separate Metallic, Roughness, Occlusion, and Height maps into a single new texture, then switches the material to Packed Metallic with the channels set up automatically. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of the **Primary Textures** header.
 
 ### Emission
 Enabled with the **Emission** checkbox. Emission adds color after all lighting calculations, so the surface appears to glow.
@@ -101,9 +101,9 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
 - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
 - **Height Strength** *(with Packed Height)*: How deep the parallax effect is.
 - **Height Samples** *(with Packed Height)*: How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother but cost more.
-- **Refinement Steps** *(Coming in the v1.79 update)*: With Packed Height. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. From 0 to 8 (4 by default).
+- **Refinement Steps** *(Coming in the v2.0 update)*: With Packed Height. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. From 0 to 8 (4 by default).
 - **Height Offset** *(with Packed Height)*: Moves the whole height map up or down.
-- **Height Falloff** *(Coming in the v1.79 update)*: With Packed Height. Fades the height effect out with distance, which helps performance in large environments.
+- **Height Falloff** *(Coming in the v2.0 update)*: With Packed Height. Fades the height effect out with distance, which helps performance in large environments.
   - **Min Range**: The distance, in meters, where the fade begins.
   - **Max Range**: The distance, in meters, where the effect is completely gone.
 
@@ -135,7 +135,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 - **Detail Mask**: Limits where the detail textures appear, with a channel selector. White shows the detail and black hides it. Its mode sets how the detail is applied inside the mask:
   - `Blend`: The detail combines with the primary textures using each map's blend mode.
   - `Replace`: The detail replaces the primary textures, which is useful for painting a different material onto parts of a surface.
-- **Pack Textures** *(Standard only, Metallic)*: Packs the separate detail maps into one texture and switches the detail workflow to Packed Metallic. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of this section's header.
+- **Pack Textures** *(Standard only, Metallic)*: Packs the separate detail maps into one texture and switches the detail workflow to Packed Metallic. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of this section's header.
 
 **Blend modes:**
 - `Add`: Adds the detail on top, brightening.
@@ -158,7 +158,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 
 - **Specular Highlights**: Bright highlights where realtime lights reflect off the surface, using a GGX distribution. The value sets their brightness. Baked lights don't create highlights unless you use Bakery's lightmap specular.
 - **Environment Reflections**: Reflections of the surroundings from reflection probes. Supports box projection and blending between two probes. The value sets their brightness.
-- **Screen Space Reflections** *(Standard only)*: Adds reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly. *Coming in the v1.79 update:* They blur as roughness rises, by the same amount at any screen resolution.
+- **Screen Space Reflections** *(Standard only)*: Adds reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: How far from the edge of the screen SSR fades out. This hides the edges, where there's no screen information to reflect. At 0 the reflections cut off sharply.
   - **Depth**: How far from the surface objects are picked up in the reflection. Larger values reach further but lose precision for close objects.
   - **Enable in VR**: Whether SSR is also used for VR players. Turn it off to save performance in VR.

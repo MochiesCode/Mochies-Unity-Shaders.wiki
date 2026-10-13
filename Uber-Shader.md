@@ -70,16 +70,16 @@ The **Standard** button in this section's header applies preset values that visu
   - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
   - **Height Strength**: Enables parallax height mapping from the height channel, and sets how deep it looks.
   - **Height Offset** and **Height Samples** *(with height enabled)*: See Height Map below.
-  - **Refinement Steps** and **Height Falloff** *(Coming in the v1.79 update)*: With height enabled. See Refinement Steps and Height Falloff under Height Map below.
+  - **Refinement Steps** and **Height Falloff** *(Coming in the v2.0 update)*: With height enabled. See Refinement Steps and Height Falloff under Height Map below.
 - **Occlusion** *(non-packed)*: Extra shading that simulates contact shadows in crevices and corners where less light reaches. Darker areas of the map get darker shading. The value sets how strong it is.
 - **Height Map** *(non-packed)*: Uses parallax occlusion mapping to make the surface look like it has real depth. White is high and black is low. The value sets how deep it looks.
   - **Height Offset**: Moves the whole height map up or down to hide artifacts.
-  - **Height Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v1.79 update:* The range is 1 to 16 (8 by default) instead of 1 to 50, and upgrading a material lowers anything above 16 to 16.
-  - **Refinement Steps** *(Coming in the v1.79 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
-  - **Height Falloff** *(Coming in the v1.79 update)*: Fades the parallax out with distance from the camera, so far away avatars skip the cost.
+  - **Height Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v2.0 update:* The range is 1 to 16 (8 by default) instead of 1 to 50, and upgrading a material lowers anything above 16 to 16.
+  - **Refinement Steps** *(Coming in the v2.0 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
+  - **Height Falloff** *(Coming in the v2.0 update)*: Fades the parallax out with distance from the camera, so far away avatars skip the cost.
     - **Min Range**: The distance, in meters, where the fade begins (5 by default).
     - **Max Range**: The distance, in meters, where the parallax is completely gone (10 by default).
-- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically. *Coming in the v1.79 update:* it's an icon with red, green, and blue stripes in the top right of the **Textures** header.
+- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of the **Textures** header.
 
 ### Detail Maps
 A second set of textures, usually tiled smaller, layered over the primary maps to add close-up detail.
@@ -226,7 +226,7 @@ Used when the world has no realtime light. The shader builds its lighting from t
 - **Manual Roughness**: Uses a fixed roughness for reflections instead of the surface's roughness.
 - **Stepping**: Posterizes reflections into the set number of brightness steps, for a toon look. Rough areas are affected less.
 - **Specular Occlusion**: Darkens reflections inside shadowed areas of the material.
-- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They fade out as roughness rises. *Coming in the v1.79 update:* They also blur as roughness rises, up to a roughness of 0.5, by the same amount at any screen resolution.
+- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They fade out as roughness rises. *Coming in the v2.0 update:* They also blur as roughness rises, up to a roughness of 0.5, by the same amount at any screen resolution.
   - **Strength**: How strongly SSR replaces the other reflections.
   - **Max Steps**: The maximum number of steps each reflection ray takes. More steps reach further but cost more.
   - **Step Size**: How far each step moves. Larger steps reach further with fewer steps but are less precise.
@@ -300,15 +300,15 @@ A rim that shows the world's reflections around the edges of the mesh, which hel
 - **Manual Roughness**: Uses a fixed roughness to blur the rim's reflections, instead of the surface's roughness.
 
 ### Refraction
-Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above. *Coming in the v1.79 update:* Turning it on with the Opaque blend mode sets the render queue to 2501 once, if it's below that.
+Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above. *Coming in the v2.0 update:* Turning it on with the Opaque blend mode sets the render queue to 2501 once, if it's below that.
 - **Tint**: A color multiplied over the refracted image.
 - **IOR**: Index of refraction. How strongly the view bends; 1 is no bending, and higher values bend more.
 - **Opacity**: How much of the original surface shows on top of the refraction. At 0 the surface is fully see-through.
 - **Chromatic Aberration**: Separates the red, green, and blue channels of the refraction, creating colored fringes. The value sets how far apart they spread.
-- **Blur**: Blurs the refracted image, for frosted glass. The value sets how blurry it gets. *Coming in the v1.79 update:* The blur works like real frosted glass, which scatters light by a fixed angle, so what's behind the surface looks equally blurred from any distance instead of the blur growing over the avatar as you back away. Without Depth Aware, the shader assumes the background is 5 meters behind the surface.
+- **Blur**: Blurs the refracted image, for frosted glass. The value sets how blurry it gets. *Coming in the v2.0 update:* The blur works like real frosted glass, which scatters light by a fixed angle, so what's behind the surface looks equally blurred from any distance instead of the blur growing over the avatar as you back away. Without Depth Aware, the shader assumes the background is 5 meters behind the surface.
   - **Use Roughness**: Scales the blur by the surface's roughness, so rougher areas are blurrier.
-  - **Samples** *(Coming in the v1.79 update)*: The most samples the blur takes, from 1 to 64 (16 by default). Weaker or more distant blurs take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.
-  - **Depth Aware** *(Coming in the v1.79 update)*: Keeps objects in front of the surface from smearing a blurred halo into the refraction. The blur checks the camera depth texture at each of its samples and leaves out anything in front of the surface. It also uses the real distance to what's behind the surface instead of assuming 5 meters, so objects close behind it stay sharper. VRChat only renders the depth texture when the scene has the Depth Light prefab (in `Assets/Mochie/Unity/Prefabs`) or another directional light with shadows, and without it the blur can come out wrong. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo. It adds a depth texture read to every sample.
+  - **Samples** *(Coming in the v2.0 update)*: The most samples the blur takes, from 1 to 64 (16 by default). Weaker or more distant blurs take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.
+  - **Depth Aware** *(Coming in the v2.0 update)*: Keeps objects in front of the surface from smearing a blurred halo into the refraction. The blur checks the camera depth texture at each of its samples and leaves out anything in front of the surface. It also uses the real distance to what's behind the surface instead of assuming 5 meters, so objects close behind it stay sharper. VRChat only renders the depth texture when the scene has the Depth Light prefab (in `Assets/Mochie/Unity/Prefabs`) or another directional light with shadows, and without it the blur can come out wrong. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo. It adds a depth texture read to every sample.
 - **Unlit**: The refraction ignores scene lighting.
 - **Dissolve Mask**: A texture that limits the refraction, with tiling, offset, and scrolling. The value is a threshold: areas of the mask darker than it refract, so raising it spreads the refraction.
 
