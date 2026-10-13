@@ -182,7 +182,7 @@ The metallic settings have no effect with the Specular primary workflow. *Coming
 
 Moves the mesh's vertices in the shader, for simple animation and wind without animating the object itself.
 
-Meshes set to *batching static* may behave differently at runtime with wind or rotation. Use GPU instancing instead: disable *batching static* in the object's static dropdown, then enable **Enable GPU Instancing** in this material's Render Settings. *Coming in the v2.0 update:* Wind and rotation look the same whether or not Unity batches the mesh, so *batching static* works without any setup. The exception is objects that move or get spawned at runtime, which can cast incorrect shadows when Unity dynamically batches them; enable **Enable GPU Instancing** for those. Meshes that already use their UV7 channel for something else aren't covered either, and the build logs a warning for them.
+Meshes set to *batching static* may behave differently at runtime with wind or rotation. Use GPU instancing instead: disable *batching static* in the object's static dropdown, then enable **Enable GPU Instancing** in this material's Render Settings. *Coming in the v2.0 update:* Wind and rotation look the same whether or not Unity batches the mesh, so *batching static* works without any setup. The exception is objects that rotate, scale or get spawned at runtime, which can cast incorrect shadows when Unity dynamically batches them; enable **Enable GPU Instancing** for those. Meshes that already use their UV7 channel for something else aren't covered either, and the build logs a warning for them.
 
 - **Mask**: Limits how much each vertex moves. The dropdown selects which channel of the mask is used. Black areas don't move.
 - **Static Rotation**: Rotates the mesh around the object's pivot by a fixed angle on each axis.
@@ -384,7 +384,7 @@ Lightmaps are atlased, so manipulating their UVs with **Apply Height Mapping** o
 - **Unity Scene Fog**: Enables or disables Unity's scene fog on this material.
 - **Vertex Base Color**: Multiplies the base color by the mesh's vertex colors.
 - **Flip Normals on Backfaces**: Flips the normals of back faces. This both causes and fixes issues with backfaces appearing black when lightmapped, and which way it goes appears to be random. *We love Unity.*
-- **Enable GPU Instancing**: Lets many copies of this mesh with this material render in one batch, which helps performance. Recommended over static batching when using Vertex Manipulation. *Coming in the v2.0 update:* Static batching works with Vertex Manipulation too, and instancing is only needed for objects that move or get spawned at runtime.
+- **Enable GPU Instancing**: Lets many copies of this mesh with this material render in one batch, which helps performance. Recommended over static batching when using Vertex Manipulation. *Coming in the v2.0 update:* Static batching works with Vertex Manipulation too, and instancing is only needed for objects that rotate, scale or get spawned at runtime.
 - **Debug Mode**: Shows the **Debug** section.
 
 ## Debug
