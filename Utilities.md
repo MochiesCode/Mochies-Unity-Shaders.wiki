@@ -5,6 +5,7 @@ Mochie's Shaders come with several editor utilities. Most are under **Tools > Mo
 | [Global Standard Settings](#global-standard-settings) | **Tools > Mochie > Global Standard Settings** | Changes settings on many Standard materials at once and swaps them between shader variants. |
 | [Texture Packer](#texture-packer) | **Tools > Mochie > Texture Packer** | *Coming in the v1.78 update.* Packs any channel of any texture into one texture, with per-channel filtering, previews, and presets for common layouts. |
 | [Pack Textures Button](#pack-textures-button) | **Pack Textures** button in the Standard, Uber, Glass, and Particles inspectors | Packs a material's separate occlusion, roughness, metallic, and height maps into one texture. |
+| [Copy and Paste Sections](#copy-and-paste-sections) | Right-click a section header in a material's inspector | *Coming in the v2.0 update.* Copies one section's settings to the same section of other materials using the same shader. |
 | [Convert to Flipbook Asset](#convert-to-flipbook-asset) | Right-click a GIF | Turns an animated GIF into a texture array for flipbook slots. |
 | [Create Material](#create-material) | **Assets > Create > Material (Mochie Standard / Standard Lite / Standard Mobile)** | Creates a new material that already uses a Standard variant. |
 | [Material Upgrader](#material-upgrader) | Runs automatically, or **Tools > Mochie** *(Coming in the v1.78 update)* | Moves materials made with older versions of Standard and Standard Lite to the current version. *Coming in the v2.0 update:* also converts settings that changed in other shaders, and animation clips that animate them. |
@@ -214,6 +215,16 @@ The material should look the same before and after packing:
 - **Resolution**: The packed texture is the same size as the largest assigned map, and never larger, even when tiling is baked in. PNG and JPG files are read from their original files at full resolution, ignoring their import settings like **Max Size** and compression. Other formats, and textures without an image file of their own, are read from the imported texture. *Coming in the v1.78 update:* other formats, such as TGA, PSD, TIF, and EXR, are also read at full resolution.
 - **Precision**: The packed texture has 8 bits per channel, so 16-bit height maps are reduced to 8 bits.
 - **The separate maps stay assigned.** Switch the Workflow back to Metallic to return to them.
+
+## Copy and Paste Sections
+
+*Coming in the v2.0 update.*
+
+Right-click a section's header in a material's inspector, such as **Rain** in Standard or **Emission** in Uber, to copy that section's settings to other materials:
+- **Copy**: Copies every setting the section shows right now, including the toggle in its header and the settings in any closed sections inside it. Settings the section is hiding aren't copied, such as Rain's ripple settings while its mode is set to `Droplets`.
+- **Paste**: Sets the copied settings on the same section of the selected materials, and leaves everything outside that section as it is. It only works on a material that uses the same shader as the one you copied from, so Standard and Standard Lite, or Uber and Uber X, can't paste into each other.
+
+The copied settings are kept until Unity reloads its scripts, which happens after a script changes and when entering Play mode.
 
 ## Convert to Flipbook Asset
 

@@ -47,6 +47,7 @@ The package includes these editor utilities. See [Utilities](Utilities) for full
 - [Global Standard Settings](Utilities#global-standard-settings): Applies specularity, lightmapping, filtering, and AreaLit settings to many Standard materials at once, and swaps materials between Standard variants.
 - [Texture Packer](Utilities#texture-packer) *(Coming in the v1.78 update)*: A window that packs any channel of any texture into one texture, with filtering, previews, and presets.
 - [Pack Textures Button](Utilities#pack-textures-button): The **Pack Textures** button in the inspectors packs separate PBR maps into one packed texture.
+- [Copy and Paste Sections](Utilities#copy-and-paste-sections) *(Coming in the v2.0 update)*: Right-click a section header in a material's inspector to copy its settings to the same section of other materials.
 - [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset): Converts a GIF into a texture array flipbook.
 - [Create Material](Utilities#create-material): Creates a new material that uses Standard, Standard Lite, or Standard Mobile.
 - [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version. *Coming in the v2.0 update:* also converts settings that changed in other shaders, and animation clips that animate them.
