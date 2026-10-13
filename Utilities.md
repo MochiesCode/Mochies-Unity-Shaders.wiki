@@ -87,7 +87,7 @@ Matches the [Wind](Standard-Shader#wind) settings. Handy for giving all of a wor
 - **Symmetry**: `X`, `Y`, `Z`, or `Off`.
 - **Layers**: How many wind layers are combined, from 1 to 3.
 - **Direction** and **Global Strength**: The wind values.
-- **Wind Layer 1** to **Wind Layer 3**: Each layer's **Strength**, **Scale**, **Speed**, and **Smoothness**.
+- **Wind Layer 1** to **Wind Layer 3**: Each layer's **Strength**, **Scale**, **Speed**, and **Smoothness**. When **Layers** is checked, only the layers up to its count are shown and applied. When it's unchecked, all three are shown, since each material keeps its own layer count.
 
 ## Texture Packer
 
