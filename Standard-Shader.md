@@ -174,6 +174,7 @@ The metallic settings have no effect with the Specular primary workflow. *Coming
   - **Lightmap HDR**: Applies a gamma curve to the lightmap before it's used, deepening the occlusion in darker areas.
 - **Indirect Specular Occlusion** *(Google Filament model)*: How much lightmaps and light probes contribute to specular occlusion. Higher values make reflections darker in dimly lit areas.
 - **Realtime Specular Occlusion** *(Google Filament model)*: How much realtime shadows contribute to specular occlusion, when a realtime light is present.
+- **Mirror Reflections** *(Coming in the v2.0 update)*: Replaces the probe reflections with real VRChat mirror reflections, even when Environment Reflections is off. Requires a VRChat mirror component on the object with this shader selected in its custom shader field, and the mesh must face forward on its local Z axis (like Unity's default quad). The reflection still goes through the specular model, so metallic, Fresnel and occlusion all affect it; use metallic 1 and roughness 0 for a clear mirror. Normal maps distort it, at any orientation. The value sets its brightness. It costs as much as any other VRChat mirror, so use it sparingly.
 
 ## Vertex Manipulation
 
