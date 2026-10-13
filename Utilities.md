@@ -78,18 +78,6 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 - **Occlusion**: The AreaLit occlusion texture. Accepts any 2D texture.
 - **Occlusion UV Set**: Which coordinates the occlusion texture uses: `UV0` to `UV4`, or `Lightmap UV`.
 
-#### Wind Settings
-*Coming in the v2.0 update.*
-
-Matches the [Wind](Standard-Shader#wind) settings. Handy for giving all of a world's foliage the same wind. These only apply to Standard materials, since Standard Lite and Standard Mobile don't have [Vertex Manipulation](Standard-Shader#vertex-manipulation).
-- **Enable**: Turns Wind on or off. Turning it on also turns on Vertex Manipulation, which wind needs to work. Turning it off leaves Vertex Manipulation on, since its rotation and offset may still be in use.
-- **Noise Texture**: The wind noise texture. Starts as `Blend Noise`, the Standard shader's default. Accepts any 2D texture.
-- **Masking Mode**: `Texture` or `Vertex Color`.
-- **Symmetry**: `X`, `Y`, `Z`, or `Off`.
-- **Layers**: How many wind layers are combined, from 1 to 3.
-- **Direction** and **Global Strength**: The wind values.
-- **Wind Layer 1** to **Wind Layer 3**: Each layer's **Strength**, **Scale**, **Speed**, and **Smoothness**. When **Layers** is checked, only the layers up to its count are shown and applied. When it's unchecked, all three are shown, since each material keeps its own layer count.
-
 ## Texture Packer
 
 *Coming in the v1.78 update.*
