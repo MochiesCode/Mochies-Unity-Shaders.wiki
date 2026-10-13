@@ -4,7 +4,7 @@ The effect is drawn over the whole screen whenever any part of the object is in 
 
 The water surface writes a stencil value wherever it's drawn, and the caustics skip those pixels, so they light the geometry under the water but not the water's surface itself. Both materials must use the same **Stencil Reference**.
 
-A ready-made **Underwater** prefab is in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which this shader requires. The Underwater prefab already includes one.
+A ready-made **Underwater** prefab is in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which this shader requires. The Underwater prefab already includes one. *Coming in the v2.0 update:* both prefabs are in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
 
 ## Base
 

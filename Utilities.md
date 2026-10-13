@@ -24,7 +24,7 @@ The top of the window controls which materials the tool works on.
 
 ### Tools
 These buttons act immediately, without **Apply Changes**.
-- **Restore Default Textures**: Reassigns the Standard shader's built-in textures on every found material: the [Default Textures](Standard-Shader#default-textures) (Filament LUT, SSR noise, droplet mask, and rain texture sheet) and the hidden default sampler textures. Use it if materials lose them, such as materials copied from another project, or ones where a built-in texture was swapped by mistake. The textures are loaded from `Assets/Mochie/Unity/Textures`, so the package must be in its default location.
+- **Restore Default Textures**: Reassigns the Standard shader's built-in textures on every found material: the [Default Textures](Standard-Shader#default-textures) (Filament LUT, SSR noise, droplet mask, and rain texture sheet) and the hidden default sampler textures. Use it if materials lose them, such as materials copied from another project, or ones where a built-in texture was swapped by mistake. The textures are loaded from `Assets/Mochie/Unity/Textures`, so the package must be in its default location. *Coming in the v2.0 update:* they're loaded from `Packages/Mochie's Unity Shaders/Unity/Textures`.
 - **Debug View**: Switches every found material to the chosen [Debug View](Standard-Shader#debug) and turns on its **Debug Mode**, so the whole scene shows the same component: base color, normals, roughness, lighting, and so on. It's useful for spotting inconsistent textures or lighting across a scene. Set it back to `None` to turn debug output off on all of them.
 
 ### Swap Shaders

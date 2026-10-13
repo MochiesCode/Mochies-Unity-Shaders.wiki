@@ -7,7 +7,7 @@ The **Water Shader** (`Mochie/Water`) is a water shader for **worlds**: oceans, 
 | **`Mochie/Water`** | The standard water shader. |
 | **`Mochie/Water (Tessellated)`** | Adds distance-based GPU tessellation and the [Tessellation](#tessellation-) section. |
 
-Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which is required for depth effects (Caustics, Depth Fog, Edge Fade, depth-based foam, and screen space reflections). The tessellated prefabs require Water (Tessellated).
+Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which is required for depth effects (Caustics, Depth Fog, Edge Fade, depth-based foam, and screen space reflections). The tessellated prefabs require Water (Tessellated). *Coming in the v2.0 update:* the Depth Light and the non-tessellated water prefabs are in `Packages/Mochie's Unity Shaders/Unity/Prefabs`, while the tessellated prefabs stay in `Assets/Mochie/Unity/Prefabs`.
 
 ## Base
 

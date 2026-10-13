@@ -1,4 +1,4 @@
-The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface blending shader for **worlds**. It blends up to four PBR layers across a single mesh using vertex colors or a mask texture, with height-based blending, parallax occlusion mapping, rain, and puddles. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled.
+The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface blending shader for **worlds**. It blends up to four PBR layers across a single mesh using vertex colors or a mask texture, with height-based blending, parallax occlusion mapping, rain, and puddles. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
 
 ## Layer Blending Source
 

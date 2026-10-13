@@ -23,7 +23,7 @@ The **LED Screen Shader** (`Mochie/LED Screen`) emulates the red, green, and blu
 
 ## Panel
 
-- **RGB Matrix Texture**: The sub-pixel layout pattern of the panel, with tiling and offset. The **Tiling** sets the screen's resolution: the image is shown as one pixel per repeat of the pattern, so higher tiling gives a sharper image made of smaller pixels. Included patterns are in `Assets/Mochie/Unity/Textures/Subpixel Patterns`: LG OLED, Modern LED, Old CRT, and Pentile.
+- **RGB Matrix Texture**: The sub-pixel layout pattern of the panel, with tiling and offset. The **Tiling** sets the screen's resolution: the image is shown as one pixel per repeat of the pattern, so higher tiling gives a sharper image made of smaller pixels. Included patterns are in `Assets/Mochie/Unity/Textures/Subpixel Patterns`: LG OLED, Modern LED, Old CRT, and Pentile. *Coming in the v2.0 update:* they're in `Packages/Mochie's Unity Shaders/Unity/Textures/Subpixel Patterns`.
 - **Backlit**: Adds a faint glow to every sub-pixel, even where the image is black, like the backlight of an LCD panel.
 
 ## Render Settings

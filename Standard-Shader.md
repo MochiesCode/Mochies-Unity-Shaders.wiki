@@ -1,4 +1,4 @@
-The **Standard Shader** (`Mochie/Standard`) is a PBR shader for **world** surfaces. It features extra sampling modes, parallax occlusion mapping, rain and puddles, wind, and support for Bakery, VRChat Light Volumes, LTCGI, and AreaLit. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled.
+The **Standard Shader** (`Mochie/Standard`) is a PBR shader for **world** surfaces. It features extra sampling modes, parallax occlusion mapping, rain and puddles, wind, and support for Bakery, VRChat Light Volumes, LTCGI, and AreaLit. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
 
 ## 📌 Variants
 

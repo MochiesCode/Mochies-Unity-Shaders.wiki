@@ -22,7 +22,7 @@ Some features read the camera depth texture:
 - **Screen FX**: Depth of field, triplanar distortion, and several Screen FX X 🔒 effects
 - **Corruption** 🔒 and **Blindness** 🔒
 
-Unity only generates a depth texture when something requests it. In VRChat you can't add scripts to cameras, so the included **Depth Light** prefab (`Assets/Mochie/Unity/Prefabs`) handles it. It's a directional light with near-zero intensity and shadows enabled, which makes Unity render the depth texture. Any directional light with shadows enabled has the same effect.
+Unity only generates a depth texture when something requests it. In VRChat you can't add scripts to cameras, so the included **Depth Light** prefab (`Assets/Mochie/Unity/Prefabs`) handles it. It's a directional light with near-zero intensity and shadows enabled, which makes Unity render the depth texture. Any directional light with shadows enabled has the same effect. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
 
 - **Worlds**: Place a Depth Light in the scene if no directional light with shadows is present.
 - **Avatars**: Parent a Depth Light anywhere on the avatar. Its position doesn't matter.
