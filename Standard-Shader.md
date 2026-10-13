@@ -34,7 +34,7 @@ Create a material with **Assets > Create > Material (Mochie Standard / Standard 
 
 **Mobile:** Cutout can be *extremely* expensive on mobile platforms. Avoid it there if at all possible.
 
-In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height**, and **Roughness/Smoothness Source** settings appear in this section instead of Primary Textures.
+In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height**, and **Roughness/Smoothness Source** settings appear in this section instead of Primary Textures. Mobile only shows **Workflow**. *Coming in the v2.0 update:* Mobile shows **Roughness/Smoothness Source** too.
 
 ## Primary Textures
 
@@ -57,7 +57,7 @@ In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height
 - **Alpha Mask** *(when Alpha Source is Alpha Mask)*: A separate texture that controls transparency. Black is transparent and white is opaque. Includes an opacity multiplier and a channel selector for which channel to read.
 - **Normal Map**: Determines how light behaves on the surface. Mainly used to fake small details or smooth bevels on sharp edges without adding geometry. The value sets how strong the effect is.
 - **Metallic** *(Metallic)*: How metallic the surface looks. Higher values reduce the visibility of the base color in favor of reflective color, simulating metal. Lower values look more like plastic. The map is multiplied by the value.
-- **Specular Map** *(Specular)*: The color and brightness of reflections and specular highlights, with a color multiplied over it. Bright, colored values give metal-like reflections; dark gray values give plastic-like reflections.
+- **Specular Map** *(Specular)*: The color and brightness of reflections and specular highlights, with a color multiplied over it. Bright, colored values give metal-like reflections; dark gray values give plastic-like reflections. Without a map, the color alone sets them, and its white default turns the surface into a mirror with none of the base color showing, so lower it. *Coming in the v2.0 update:* like in Unity's Standard (Specular setup) shader, the color is only used when there's no map, and it's hidden while a map is assigned. Its default is a dark gray that reflects like plastic (existing materials get it wherever the old white isn't in use). Materials whose color tinted their specular map lose the tint, and the Console names them so you can bake the tint into the map.
 - **Roughness** (or **Smoothness**): How rough or smooth the surface looks. Rougher surfaces scatter more light instead of reflecting it like a mirror, giving blurrier reflections and broader, softer highlights. The map is multiplied by the value. In Specular Alpha mode, only the value is shown.
 - **Occlusion**: Extra shading that simulates contact shadows in crevices and corners where less light reaches (think of how the DVD logo almost never perfectly bounces into the corner of the screen). Darker areas of the map get darker shading. The value sets how strong it is.
 - **Height Map** *(Metallic and Specular; not with Triplanar or in Mobile)*: Uses parallax occlusion mapping to make the surface look like it has real depth, so bricks and cobblestones appear to stick out and shift correctly as you move. White is high and black is low. The value sets how deep the effect is.
@@ -128,7 +128,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 - **Detail Tint** *(when a detail base color is set)*: A color multiplied over the detail base color.
 - **Detail Base Color**: The detail color texture. The value sets how strongly it's applied, and the dropdown sets how it combines with the base color (see blend modes below).
 - **Detail Normal Map**: A second normal map combined with the primary one, with strength.
-- **Detail Metallic** *(Standard only, Metallic)*: A detail metallic map, with strength and blend mode.
+- **Detail Metallic** *(Standard only, Metallic)*: A detail metallic map, with strength and blend mode. It has no effect with the Specular primary workflow. *Coming in the v2.0 update:* it's hidden then.
 - **Detail Roughness** (or **Detail Smoothness**) *(Standard only, Metallic)*: A detail roughness map, with strength and blend mode.
 - **Detail Occlusion** *(Standard only, Metallic)*: A detail occlusion map, with strength and blend mode.
 - **Packed Map** *(Standard only, Packed Metallic)*: One texture containing detail roughness, metallic, and occlusion.
@@ -150,6 +150,8 @@ A second set of textures layered over the primary ones, usually tiled much small
 - **Metallic Channel**, **Roughness Channel** (or **Smoothness Channel**), and **Occlusion Channel**: Which channel of the packed detail map holds each value.
 - **Metallic Blend**, **Roughness Blend**, and **Occlusion Blend** *(Blend mask mode)*: How each detail value combines with the primary value. *Coming in the v1.78 update:* with the `Alpha` blend mode, every channel blends using the packed detail map's alpha channel, since it has only one alpha for all three. The alpha channel isn't used for anything else, and there's no channel selector for it.
 - **Metallic Strength**, **Roughness Strength** (or **Smoothness Strength**), and **Occlusion Strength**: How strongly each detail value is applied.
+
+The metallic settings have no effect with the Specular primary workflow. *Coming in the v2.0 update:* they're hidden then.
 
 ### UVs
 - **UV Set**, **Swizzle**, **Tiling**, **Offset**, **Scroll Speed**, and **Rotation**: The same options as the primary UVs, applied to the detail textures independently.
@@ -265,7 +267,7 @@ Adds standing water to upward-facing surfaces. Inside puddles, the surface becom
 - **Puddle Map**: Where puddles form. White areas become puddles. The color tints the water, and its alpha sets how strong the tint is. When **Use Height Map** is enabled, only the **Color** is shown.
 - **Threshold**: Remaps the puddle map or height map into puddles. Narrowing the range gives sharper puddle edges; moving it changes how much of the surface is covered.
 - **Strength**: Overall amount of water. At 0 there are no puddles.
-- **Metallic**: The metallic value inside puddles. Usually left at 0, since water isn't metallic.
+- **Metallic**: The metallic value inside puddles. Usually left at 0, since water isn't metallic. With the Specular workflow, puddles always reflect like water and this has no effect. *Coming in the v2.0 update:* it works with the Specular workflow too.
 - **Occlusion Strength** *(with an occlusion map or Packed Metallic)*: How much of the surface's ambient occlusion shows through the water. At 0 the water covers it completely.
 
 ### Height Settings *(when the material has a height map)*
