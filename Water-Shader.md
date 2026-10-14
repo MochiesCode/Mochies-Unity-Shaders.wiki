@@ -46,7 +46,7 @@ Grabpass and non-grabpass modes keep separate tint values, so switching the Tran
 
 ## Normal Maps
 
-Normal maps shape the small waves and ripples on the surface, which drive the refraction, reflections, and highlights.
+Normal maps shape the small waves and ripples on the surface, which drive the refraction, reflections, and highlights. *Coming in the v2.0 update:* They also bend the sunlight for [Normal Maps caustics](#caustics) and [God Rays](#god-rays). For that, each normal map gets a curvature map, made automatically the first time it's needed and remade when the normal map changes. The included normal maps come with theirs. Others get theirs saved next to them as `<name> Curvature.asset` (or in `Assets` when the normal map is in a package), so keep it with the normal map.
 
 - **Mode**: `Texture` (two scrolling normal maps) or `Flipbook` (an animated texture array).
 - **Refraction Strength**: How strongly the normals distort the view through the water.
@@ -103,7 +103,7 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
   - `Manual`: Highlights from a fixed, white light direction you set, so the water sparkles even in baked worlds.
 - **Tint**: The color of the highlights.
 - **Strength**: Brightness of the highlights.
-- **Light Direction** *(Manual)*: The direction the highlight light comes from (XYZ). *Coming in the v2.0 update:* It's also the direction of the [God Rays](#god-rays) when they don't follow a realtime light.
+- **Light Direction** *(Manual)*: The direction the highlight light comes from (XYZ). *Coming in the v2.0 update:* It's also the direction of the [God Rays](#god-rays) and [Normal Maps caustics](#caustics) when they don't follow a realtime light.
 
 ## Emission
 
@@ -209,19 +209,21 @@ Projects moving light patterns onto the geometry under the water, like sunlight 
   - `Voronoi`: Procedural, generated in the shader. No texture needed.
   - `Texture`: A caustics texture, layered twice for movement.
   - `Flipbook`: An animated caustics texture array. Gives the most realistic motion.
+  - `Normal Maps` *(Coming in the v2.0 update)*: Calculated from the water's own [normal maps](#normal-maps): the sunlight is bent by the waves on the surface above, the way real caustics form, so they match the ripples and move with them. Like real caustics, the light is even right under the surface and gathers into bright lines a little deeper. [God Rays](#god-rays) with the Normal Maps pattern land on them. They brighten and darken the ground rather than adding light, since they only move the sunlight around. No texture needed.
 - **Caustics Texture** *(Texture)*: The caustics pattern.
 - **Shadow Texture** *(Texture)*: A second pattern that subtly darkens the ground under the caustics, for extra contrast. The value sets how strong the darkening is.
 - **Caustics Flipbook** *(Flipbook)*: The animated caustics texture array.
 - **Blending** *(Flipbook)*: How the caustics combine with the ground: `Add` brightens, `Overlay` also darkens the gaps between the lines for more contrast.
 - **Color**: The color of the caustics. It's also tinted by the Surface Tint.
-- **Strength**: Brightness of the caustics.
+- **Strength**: Brightness of the caustics. *Coming in the v2.0 update:* In Normal Maps mode, how strongly they brighten and darken the ground.
 - **Power** *(Voronoi)*: How thin and sharp the caustic lines are. Higher values give thinner lines.
-- **Dispersion** *(Voronoi and Flipbook)*: Separates the red, green, and blue channels, giving the caustics rainbow-colored edges.
-- **Speed**: How fast the caustics animate.
-- **Scale**: How large the caustic pattern is. Higher values give smaller patterns.
+- **Dispersion** *(Voronoi and Flipbook)*: Separates the red, green, and blue channels, giving the caustics rainbow-colored edges. *Coming in the v2.0 update:* Normal Maps mode has it too, where each color comes to a focus at a slightly different depth, tinting the edges of the lines like real water does a little.
+- **Speed** *(Voronoi, Texture, and Flipbook)*: How fast the caustics animate.
+- **Scale** *(Voronoi, Texture, and Flipbook)*: How large the caustic pattern is. Higher values give smaller patterns.
 - **Depth Fade**: Determines how strongly caustics will fade out at greater depths. Higher values make them fade out closer to the surface.
-- **Rotation**: Rotates the caustics projection in 3D space. This changes the angle they're projected at, like the angle of the sun.
-- **Rotate With Light**: Rotates the caustics projection to align with the directional light vector in the scene. If no directional light is present, falls back to the manual rotation setting.
+- **Rotation** *(Voronoi, Texture, and Flipbook)*: Rotates the caustics projection in 3D space. This changes the angle they're projected at, like the angle of the sun.
+- **Light Direction** *(Normal Maps)* *(Coming in the v2.0 update)*: The direction the light comes from (XYZ, pointing toward it) when Rotate With Light is off or there's no realtime directional light. It's the same setting as the Light Direction of the [God Rays](#god-rays) and Manual specular highlights, so the rays land on the caustics.
+- **Rotate With Light**: Rotates the caustics projection to align with the directional light vector in the scene. If no directional light is present, falls back to the manual rotation setting. *Coming in the v2.0 update:* In Normal Maps mode it falls back to the Light Direction, and lights as dim as the Depth Light prefab are ignored.
 - **Distortion** *(Voronoi and Texture)*: Warps the caustics with a normal map, so they wobble naturally.
   - **Distortion Texture**: The normal map that warps the caustics.
   - **Distortion Strength**: How far the caustics are warped.
@@ -239,22 +241,25 @@ Makes the water murkier the deeper you look into it, hiding the bottom in deep a
 
 *Coming in the v2.0 update.*
 
-Shafts of sunlight in the water below the surface. Shadows that fall on the surface cut matching gaps out of the rays, so a pier or a boat leaves a dark wedge in the water beneath it. The light keeps the sun's angle instead of bending at the surface, like the shadows on the ground under the water, so the gaps line up with those shadows. The light is even right at the surface; the rays form over the first half meter below it and soften as they go deeper. Like caustics and depth fog, they only show when looking down through the surface.
+Shafts of sunlight in the water below the surface. Shadows that fall on the surface cut matching gaps out of the rays, so a pier or a boat leaves a dark wedge in the water beneath it. The light keeps the sun's angle instead of bending at the surface, like the shadows on the ground under the water, so the gaps line up with those shadows. The light is even right at the surface, and the waves focus it into rays further down. Looking down into the water, the rays fan out from the point opposite the sun, like real sunbeams under water. Like caustics and depth fog, they only show when looking down through the surface.
 
 The shadows come from the water's lightmap when it has one, otherwise from realtime shadows:
 - **Lightmapped**: Sunlit parts of the lightmap let the light in and shadowed parts block it, as set by the Lightmap Threshold. If the light bakes a shadowmask, it's used instead. The water needs to be flat with its lightmap UVs in one piece, like Unity's Plane, or the shadows land in the wrong places. Lights baked as indirect only (Unity's Baked Indirect mixed lighting, or Bakery's Indirect Only) leave their shadows out of the lightmap, so they can't mask the rays.
 - **Realtime**: Without a lightmap, the rays use the realtime shadows of the scene's main directional light, but only when it's the only directional light casting shadows. A realtime sun with shadows already gives the water its depth, so turn off the Depth Light, whose own shadows would keep the rays from using the sun's. Past the shadow distance there are no shadows to mask the rays.
 
-- **Pattern**: The pattern of light the rays are made of, as it lands on the surface. Two copies of it drift past each other, and the rays form where both are bright, so they shift like caustics. Its red channel is used, and it needs mipmaps. It defaults to the caustics texture.
+- **Pattern**: Where the light the rays are made of comes from.
+  - `Normal Maps`: The sunlight is bent by the water's own [normal maps](#normal-maps) on its way in, the way real waves focus it, so the rays line up with the waves on the surface and move with them. Their size and sharpness follow the normal maps: more tiling gives finer rays, and a higher Strength focuses the light into sharper rays closer to the surface. A lower sun focuses it more strongly. The rays land on [Normal Maps caustics](#caustics). They're subtle, like real sunbeams seen from above, so raise the Strength or Contrast for bolder rays. Flow mapping and stochastic sampling of the normal maps don't move the rays.
+  - `Flipbook`: The light comes from a caustics flipbook instead. The rays are bolder, but they don't follow the waves on the surface.
+- **Flipbook** *(Flipbook pattern)*: The light as it lands on the surface, as a texture array played as a flipbook, fading from each frame into the next. Its red channel is used, and it needs mipmaps. Thin bright lines on black work best. It defaults to the included god rays flipbook.
+- **Scale** *(Flipbook pattern)*: How large the flipbook is. Higher values give more, thinner rays.
+- **Speed** *(Flipbook pattern)*: How fast the flipbook plays. It also drifts slowly across the surface.
 - **Color**: The color of the rays. It's also tinted by the Surface Tint. Light in water takes on the water's color, so a color close to it keeps the water from turning milky.
 - **Strength**: How bright the rays are. At 1, a deep, fully lit stretch of water adds about the full Color.
-- **Contrast**: How much the pattern splits the light into separate rays. At 0 the lit water glows evenly, and the shadows still cut through it.
-- **Scale**: How large the pattern is. Higher values give more, thinner rays.
-- **Speed**: How fast the pattern drifts.
+- **Contrast**: How much the pattern splits the light into separate rays. At 0 the lit water glows evenly, and the shadows still cut through it. At 1 the Normal Maps pattern is as strong as the waves make it.
 - **Fade Distance**: How far the light travels through the water, in meters, before the rays fade to about a third. It counts both the way down from the surface and the way back to the viewer, so lower values keep the rays near the surface, like murkier water.
 - **Directionality**: How much brighter the rays are when looking toward the light, the way real water scatters most light forward. When looking down into the water the light reaches the viewer sideways or backward, so higher values dim the rays there and brighten them when looking across the water toward the sun. At 0 they're the same from every angle.
-- **Samples**: The most steps each pixel takes through the water. More steps follow shadows more closely but cost more, and the rays are traced for every pixel of the water, so they're one of its more expensive features, especially at VR resolutions. Distant water takes fewer steps on its own.
-- **Light Direction**: The direction the light comes from (XYZ, pointing toward it) when Rotate With Light is off or there's no realtime directional light. Set it to match a baked sun so the rays line up with its shadows. It's the same setting as the Light Direction of Manual specular highlights.
+- **Samples**: The most steps each pixel takes through the water. Each step also reads the light's pattern up to a quarter as many times as this (1 to 4), so higher values give smoother rays as well as following shadows more closely. They cost more, though, and the rays are traced for every pixel of the water, so they're one of its more expensive features, especially at VR resolutions. Distant water takes fewer steps on its own.
+- **Light Direction**: The direction the light comes from (XYZ, pointing toward it) when Rotate With Light is off or there's no realtime directional light. Set it to match a baked sun so the rays line up with its shadows. It's the same setting as the Light Direction of Manual specular highlights and Normal Maps caustics.
 - **Rotate With Light**: Uses the direction of the scene's realtime directional light when there is one, otherwise the Light Direction. Lights as dim as the Depth Light prefab are ignored.
 - **Lightmap Threshold**: On lightmapped water, how bright the lightmap is where the water is in sunlight. The rays fade out where it's darker and are gone below half of it. Raise it if shadowed water still gets rays, lower it if sunlit water doesn't. Not used with a shadowmask.
 
