@@ -93,6 +93,7 @@
 <details>
 <summary><a href="Water-Shader">Water</a></summary>
 
+- [Shader Variant](Water-Shader#shader-variant)
 - [Base](Water-Shader#base)
 - [Normal Maps](Water-Shader#normal-maps)
 - [Specularity](Water-Shader#specularity)

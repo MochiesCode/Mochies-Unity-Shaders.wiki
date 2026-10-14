@@ -9,6 +9,17 @@ The **Water Shader** (`Mochie/Water`) is a water shader for **worlds**: oceans, 
 
 Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which is required for depth effects (Caustics, Depth Fog, Edge Fade, depth-based foam, and screen space reflections). The tessellated prefabs require Water (Tessellated). *Coming in the v2.0 update:* the Depth Light and the non-tessellated water prefabs are in `Packages/Mochie's Unity Shaders/Unity/Prefabs`, while the tessellated prefabs stay in `Assets/Mochie/Unity/Prefabs`.
 
+## Shader Variant
+
+- **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
+  - `Unity Standard`: The default. Matches Unity's Standard shader.
+  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, most noticeably on rough water. Reflections also dim everything beneath them, like the view through the water and foam, so glancing angles show more reflection and less of what's below the surface. It also darkens reflections and Bakery lightmap highlights in dimly lit areas (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
+- **Transparency Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v1.78 update:* only `Opaque` water casts shadows, since the shadow can't be transparent. Materials from older versions switch over when their Transparency Mode is changed. *Coming in the v2.0 update:* they switch over automatically.
+  - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
+  - `Premultiplied`: Alpha-blended transparency without refraction.
+  - `Grabpass`: The water refracts and tints the scene behind it. Required for depth effects.
+- **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene.
+
 ## Base
 
 - **Base Color**: A texture multiplied over the water's color, with optional **Stochastic** sampling (uses the UVs to generate pseudo-random sampling positions that hide tiling artifacts; 3 samples per texture). With a texture set, it also has:
@@ -61,11 +72,8 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
 - **Roughness**: How rough or smooth the surface looks. Rougher water has blurrier reflections and broader highlights. The value multiplies the map.
 - **Metallic**: How metallic the surface looks. Usually left at 0 for water, but useful for liquids like mercury. The value multiplies the map.
 - **Decal Mode**: Uses the alpha and UVs of the decal base color for blending and sampling the roughness and metallic maps, so they only apply to the decal.
-- **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
-  - `Unity Standard`: The default. Matches Unity's Standard shader.
-  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, most noticeably on rough water. Reflections also dim everything beneath them, like the view through the water and foam, so glancing angles show more reflection and less of what's below the surface. It also darkens reflections and Bakery lightmap highlights in dimly lit areas (specular occlusion), set by the two options below.
-  - **Indirect Specular Occlusion** *(Google Filament)*: How much baked lighting darkens reflections. Low values only affect the darkest spots, like under a dock, while higher values darken reflections in brighter areas too. Like the water's own lighting, water that isn't lightmapped is only affected through [light volumes](#light-volumes).
-  - **Realtime Specular Occlusion** *(Google Filament)*: How much the realtime directional light darkens reflections where the waves face away from it, and in its shadows in Opaque mode. Has no effect without a realtime directional light.
+- **Indirect Specular Occlusion** *(Google Filament shading model)* *(Coming in the v2.0 update)*: How much baked lighting darkens reflections. Low values only affect the darkest spots, like under a dock, while higher values darken reflections in brighter areas too. Like the water's own lighting, water that isn't lightmapped is only affected through [light volumes](#light-volumes).
+- **Realtime Specular Occlusion** *(Google Filament shading model)* *(Coming in the v2.0 update)*: How much the realtime directional light darkens reflections where the waves face away from it, and in its shadows in Opaque mode. Has no effect without a realtime directional light.
 
 ### Reflections
 - **Reflections**: Where reflections come from.
@@ -314,13 +322,8 @@ Turn off **Cast Shadows** on the Mesh Renderer of transparent water before bakin
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the water draws relative to other objects.
 - **Stencil Reference**: The stencil value the water writes wherever its surface is drawn. [Underwater Visuals](Underwater-Visuals) uses it to keep its caustics off the water's surface, so both materials must use the same value.
-- **Transparency Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v1.78 update:* only `Opaque` water casts shadows, since the shadow can't be transparent. Materials from older versions switch over when their Transparency Mode is changed. *Coming in the v2.0 update:* they switch over automatically.
-  - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
-  - `Premultiplied`: Alpha-blended transparency without refraction.
-  - `Grabpass`: The water refracts and tints the scene behind it. Required for depth effects.
 - **Culling**: Which sides of the mesh are drawn. Set it to `Off` to see the underside of the water from below.
-- **ZWrite**: Whether the water writes to the depth buffer. It's set automatically when you change the Transparency Mode (on for Opaque, off otherwise), but can be overridden afterward.
-- **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene.
+- **ZWrite**: Whether the water writes to the depth buffer. It's set automatically when you change the [Transparency Mode](#shader-variant) (on for Opaque, off otherwise), but can be overridden afterward.
 - **Texture Coordinate Space**: How textures are mapped.
   - `UV`: Uses the regular UVs baked into the mesh. Vertex offsets (Noise, Gerstner, Voronoi, and Flipbook) are applied in object space, so they scale with the object.
   - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water. *Coming in the v1.78 update:* vertex offsets are calculated from world position in world units too, so waves line up across separate meshes and aren't affected by the object's scale or rotation, and the remaining axis of the Swizzle is the direction they push the surface. Normal maps follow the world coordinates instead of rotating with the mesh. A scaled-up mesh needs more vertices to hold the same wave detail; `Mochie/Water (Tessellated)` adds them automatically by scaling its Max Factor with the object, so distant water doesn't get the extra vertices.
