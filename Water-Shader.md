@@ -198,7 +198,7 @@ Waves driven by an animated height texture array.
 
 ## Depth Effects
 
-*Grabpass mode.* Turns on the effects that read the depth of the scene behind the water: the ones below, plus depth-based [foam](#foam) and [Screen Space Reflections](#reflections). Requires a **Depth Light** prefab in the scene. *Coming in the v2.0 update:* [God Rays](#god-rays) and [Refraction Fade Depth](#normal-maps) are depth effects too.
+*Grabpass mode.* Turns on the effects that read the depth of the scene behind the water: the ones below, plus [Screen Space Reflections](#reflections). Requires a **Depth Light** prefab in the scene. *Coming in the v2.0 update:* [God Rays](#god-rays) and [Refraction Fade Depth](#normal-maps) are depth effects too.
 
 ### Caustics
 
@@ -258,6 +258,13 @@ The shadows come from the water's lightmap when it has one, otherwise from realt
 - **Rotate With Light**: Uses the direction of the scene's realtime directional light when there is one, otherwise the Light Direction. Lights as dim as the Depth Light prefab are ignored.
 - **Lightmap Threshold**: On lightmapped water, how bright the lightmap is where the water is in sunlight. The rays fade out where it's darker and are gone below half of it. Raise it if shadowed water still gets rays, lower it if sunlit water doesn't. Not used with a shadowmask.
 
+### Edge Foam
+
+White water where the water meets geometry, like a shoreline or around rocks. It looks like the rest of the foam, using the foam texture, color, roughness, and Noise Texture from [Foam](#foam), even when Foam itself is off. *Coming in the v2.0 update:* it has its own toggle, so it can be combined with [Placed Foam](#placed-foam).
+- **Power**: How quickly the foam fades away from the edge. Higher values give a thinner band of foam.
+- **Strength**: How visible the foam is along the edges.
+- **Noise**: How strongly the Noise Texture breaks up the edge foam.
+
 ### Edge Fade
 
 Fades the water out where it meets geometry, so the shoreline blends in softly instead of cutting a hard line.
@@ -266,27 +273,33 @@ Fades the water out where it meets geometry, so the shoreline blends in softly i
 
 ## Foam
 
-Adds white water, along shorelines and on wave crests.
+Adds white water on wave crests and wherever it's placed with a mask or vertex colors. The settings at the top set how all foam looks, including [Edge Foam](#edge-foam) along shorelines.
 
-- **Mode**: Where edge foam appears.
-  - `Depth`: Where the water meets geometry, like a shoreline or around rocks. Requires Depth Effects.
-  - `Mask`: Where a **Foam Map** is white, with its own **UV Set**, tiling, and offset.
-  - `Vertex Color`: Where a selected **Channel** of the mesh's vertex colors is bright, so foam can be painted onto the mesh.
-- **Roughness**: How rough the foam should be when calculating reflections and specular highlights.
-- **Edge Power** *(Depth)*: Intensity of the edge foam gradient. Higher values give a thinner band of foam along the edges.
-- **Edge Strength** *(Depth)*: How visible the foam is on the edges.
-- **Strength** *(Mask and Vertex Color)*: How visible the foam is.
-- **Crest Strength**: How visible foam is on the crests of Gerstner waves.
-- **Crest Threshold**: How high or low a Gerstner wave must be to have crest foam.
 - **Foam Texture**: The foam's pattern, with an HDR color and optional **Stochastic** sampling. Its alpha and brightness control where foam shows.
   - **Scale**: How many times the foam texture repeats.
   - **Scrolling**: How fast the foam moves on each axis.
   - **Distortion Strength**: How much the normal maps warp the foam.
   - **Create Normals**: Automatically generates normals for the foam based on the grayscale value of the foam texture, so it looks bumpy. The value sets their strength.
-- **Noise Texture**: A texture that breaks up the foam into irregular patches.
+- **Roughness**: How rough the foam should be when calculating reflections and specular highlights.
+- **Noise Texture**: A texture that breaks up the foam into irregular patches. How strongly it affects each kind of foam is set in that foam's own section.
   - **Scale** and **Scrolling**: Size and movement of the noise.
-  - **Edge Noise**: How strongly the noise texture should affect edge foam (or Mask and Vertex Color foam).
-  - **Crest Noise**: How strongly the noise texture should affect crest foam.
+
+### Crest Foam
+
+*Noise Texture, Gerstner Waves, and Voronoi [Vertex Offset](#vertex-offset) modes.* Foam on the highest parts of the waves.
+- **Strength**: How visible the foam is on the wave crests.
+- **Threshold**: How high on a wave the foam starts. Higher values limit it to the very tops.
+- **Noise**: How strongly the Noise Texture breaks up the crest foam.
+
+### Placed Foam
+
+Foam wherever a mask or the mesh's vertex colors put it.
+- **Mode**: Where the foam appears.
+  - `Off`: No placed foam.
+  - `Mask`: Where a **Foam Map** is white, with its own **UV Set**, tiling, and offset.
+  - `Vertex Color`: Where a selected **Channel** of the mesh's vertex colors is bright, so foam can be painted onto the mesh.
+- **Strength**: How visible the foam is.
+- **Noise**: How strongly the Noise Texture breaks up the placed foam.
 
 ## Rain
 
