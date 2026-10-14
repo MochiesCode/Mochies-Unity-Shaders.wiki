@@ -46,7 +46,7 @@ Grabpass and non-grabpass modes keep separate tint values, so switching the Tran
 
 ## Normal Maps
 
-Normal maps shape the small waves and ripples on the surface, which drive the refraction, reflections, and highlights. *Coming in the v2.0 update:* They also bend the sunlight for [Normal Maps caustics](#caustics) and [God Rays](#god-rays). For that, each normal map gets a curvature map, made automatically the first time it's needed and remade when the normal map changes. The included normal maps come with theirs. Others get theirs saved next to them as `<name> Curvature.asset` (or in `Assets` when the normal map is in a package), so keep it with the normal map.
+Normal maps shape the small waves and ripples on the surface, which drive the refraction, reflections, and highlights. *Coming in the v2.0 update:* They also bend the sunlight for [Normal Maps caustics](#caustics) and [God Rays](#god-rays). For that, each normal map gets a caustics map, made automatically the first time it's needed and remade when the normal map changes. The included normal maps come with theirs. Others get theirs saved next to them as `<name> Caustics.asset` (or in `Assets` when the normal map is in a package), so keep it with the normal map. With a flipbook, the caustics and rays are a little softer deeper down.
 
 - **Mode**: `Texture` (two scrolling normal maps) or `Flipbook` (an animated texture array).
 - **Refraction Strength**: How strongly the normals distort the view through the water.
