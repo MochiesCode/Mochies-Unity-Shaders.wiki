@@ -154,7 +154,7 @@ For best results ensure your base mesh is a plane of approximately 10m x 10m (be
 - **Strength**: Multiplies the strength of all waves.
 - **Scale**: Multiplies the scale (wavelength) of all waves.
 - **Speed**: Multiplies the speed of all waves.
-- **Recalculate Normals**: Recalculates the mesh's normals from the waves, so lighting and reflections follow their shape.
+- **Recalculate Normals**: Recalculates the mesh's normals from the waves, so lighting and reflections follow their shape. *Coming in the v2.0 update:* They're calculated for every pixel rather than at the vertices, so the shading follows waves shorter than the gaps between the mesh's vertices and doesn't change with how finely the mesh is tessellated or which way it's turned. On mobile platforms like Quest they're still calculated at the vertices.
 - **Warp Strength** *(Coming in the v1.78 update)*: Bends the wave crests with slowly moving noise, so the combined waves don't form a visibly repeating pattern. Higher values give more irregular, wandering crests. 0 turns it off. At high values the recalculated normals stop matching the wave shape exactly.
 - **Warp Scale** *(Coming in the v1.78 update)*: The frequency of the noise. Lower values give broader bends. Keep the bends several times wider than the largest wave, or the waves distort instead of curving.
 - **Warp Speed** *(Coming in the v1.78 update)*: How fast the noise changes over time.
