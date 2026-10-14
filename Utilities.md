@@ -306,7 +306,7 @@ When stripping, the tool never edits your material assets. Instead, it swaps eac
 
 ### Build Pipeline Settings
 These settings are saved in the project's `ProjectSettings` folder, so they apply to everyone who builds the project.
-- **Strip Unused Textures on Build**: Off by default. When on, unused textures are stripped from:
+- **Strip Unused Textures on Build**: Off by default. *Coming in the v2.0 update:* on by default, for new projects and projects that haven't changed any of these settings yet. When on, unused textures are stripped from:
   - **Worlds and player builds**: every scene in the build.
   - **VRChat avatars**: the copy of the avatar the VRChat SDK builds. This runs after VRCFury and Modular Avatar, so the animators they add are included in the animation check. If an error occurs, the avatar build is cancelled instead of uploading with missing materials.
 
