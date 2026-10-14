@@ -13,8 +13,8 @@ A ready-made **Underwater** prefab is in `Assets/Mochie/Unity/Prefabs`, alongsid
 - **Falloff**: Only shows the effect while the viewer is inside a box. The box follows the object's position and rotation, but not its scale. The effect switches on and off instantly as the viewer crosses the box's edges. While the object is selected, the box is drawn in the Scene view.
   - **Size**: The width, height, and depth of the box in meters, along the object's local axes.
   - **Offset**: Moves the box away from the object's position, in meters, along the object's local axes.
-- **Water** *(Coming in the v2.0 update)*: The [Water](Water-Shader) material that `Normal Maps` [caustics](#caustics) and [God Rays](#god-rays) follow. They use its normal maps, light direction, and caustics and god rays settings, so they're the same light the water shows from above. Neither shows until a water is picked. The rest comes from the object in the open scene that uses the material (if several do, the one whose area overlaps this object's the most):
-  - **Surface**: The top of the object's bounds, so the water should be flat. Its waves don't move it.
+- **Water** *(Coming in the v2.0 update)*: The [Water](Water-Shader) material of the water this effect is under. `Normal Maps` [caustics](#caustics) and [God Rays](#god-rays) follow it: they use its normal maps, light direction, and caustics and god rays settings, so they're the same light the water shows from above. Neither shows until a water is picked. The rest comes from the object in the open scene that uses the material (if several do, the one whose area overlaps this object's the most):
+  - **Surface**: The top of the object's bounds, so the water should be flat. Its waves don't move it. The [Fog](#fog) and Depth of Field [blur](#blur) stop at it too, so what's seen up through the surface, like the sky, is only as fogged and blurred as the water in front of it.
   - **Texture coordinates**: The water needs world space texture coordinates across XZ, or UVs that lie flat across it, like Unity's Plane.
   - **Shadows**: The object's lightmap (or shadowmask), the same way the water's own [God Rays](Water-Shader#god-rays) use it, so its lightmap UVs need to be in one piece. Without a lightmap, realtime shadows are used like the water does.
 
@@ -26,7 +26,7 @@ Blurs the view and applies the tint and hue settings below. The tint and hue set
 - **Strength**: How far the blur spreads. Higher values give a stronger blur.
 - **High Quality**: Uses about three times as many samples and a slightly wider blur, which gives a smoother result at a higher cost.
 - **Samples** *(Coming in the v2.0 update)*: Replaces High Quality. The most samples the blur takes, from 1 to 64 (43 by default; materials with High Quality on get 64). The blur only takes as many samples as its size on screen needs, so weak blurs and the sharp areas of Depth of Field cost less. More samples look smoother.
-- **Depth of Field**: Keeps nearby objects sharp and blurs distant ones, based on their distance from the viewer.
+- **Depth of Field**: Keeps nearby objects sharp and blurs distant ones, based on their distance from the viewer. *Coming in the v2.0 update:* With a **Water** picked in [Base](#base), only the distance through the water counts, so what's seen up through the surface is only as blurred as the water in front of it.
   - **Radius**: The distance from the viewer, in meters, at which the blur reaches full strength.
   - **Fade**: How far before the Radius the blur starts, in meters. Objects closer than Radius minus Fade stay sharp.
   - **Depth Aware** *(Coming in the v2.0 update)*: Keeps sharp objects near the viewer from smearing a blurred halo into the blurred background behind them, while blurred objects still spread over what's behind them. It checks the depth texture at each blur sample, which adds a texture read to every sample. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo.
@@ -77,7 +77,7 @@ Their pattern, color, strength, contrast, fade distance, directionality, light d
 
 ## Fog
 
-Fills the view with colored fog that thickens with distance from the viewer. It covers everything behind it, including the sky.
+Fills the view with colored fog that thickens with distance from the viewer. It covers everything behind it, including the sky. *Coming in the v2.0 update:* With a **Water** picked in [Base](#base), only the water fogs, so what's seen up through the surface, like the sky, only gets as much fog as the water in front of it. Close under the surface it stays clear, and it thickens the deeper the viewer is and the lower the angle they look up at the surface, since there's more water in the way.
 - **Color**: The color of the fog (HDR).
 - **Opacity**: How opaque the fog gets at full thickness. At 1, anything past the Radius is completely hidden.
 - **Radius**: The distance from the viewer, in meters, at which the fog reaches full thickness.
