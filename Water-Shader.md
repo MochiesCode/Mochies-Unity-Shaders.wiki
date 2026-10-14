@@ -18,7 +18,7 @@ Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Pr
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.
   - `Grabpass`: The water refracts and tints the scene behind it. Required for depth effects.
-- **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene.
+- **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene. *Coming in the v2.0 update:* God Rays are a depth effect too.
 - **Texture Coordinate Space**: How textures are mapped.
   - `UV`: Uses the regular UVs baked into the mesh. Vertex offsets (Noise, Gerstner, Voronoi, and Flipbook) are applied in object space, so they scale with the object.
   - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water. *Coming in the v1.78 update:* vertex offsets are calculated from world position in world units too, so waves line up across separate meshes and aren't affected by the object's scale or rotation, and the remaining axis of the Swizzle is the direction they push the surface. Normal maps follow the world coordinates instead of rotating with the mesh. A scaled-up mesh needs more vertices to hold the same wave detail; `Mochie/Water (Tessellated)` adds them automatically by scaling its Max Factor with the object, so distant water doesn't get the extra vertices.
@@ -104,7 +104,7 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
   - `Manual`: Highlights from a fixed, white light direction you set, so the water sparkles even in baked worlds.
 - **Tint**: The color of the highlights.
 - **Strength**: Brightness of the highlights.
-- **Light Direction** *(Manual)*: The direction the highlight light comes from (XYZ).
+- **Light Direction** *(Manual)*: The direction the highlight light comes from (XYZ). *Coming in the v2.0 update:* It's also the direction of the [God Rays](#god-rays) when they don't follow a realtime light.
 
 ## Emission
 
@@ -255,6 +255,29 @@ Adds white water, along shorelines and on wave crests.
 - **Color**: The color of the fog. Its alpha sets how opaque the fog gets in deep water. It's also tinted by the Surface Tint.
 - **Brightness**: Multiplies the fog color's brightness.
 - **Power**: How quickly the fog thickens with depth. Higher values make even shallow water murky.
+
+## God Rays
+
+*Coming in the v2.0 update.*
+
+*Grabpass mode with Depth Effects on.* Shafts of sunlight in the water below the surface. Shadows that fall on the surface cut matching gaps out of the rays, so a pier or a boat leaves a dark wedge in the water beneath it. The light keeps the sun's angle instead of bending at the surface, like the shadows on the ground under the water, so the gaps line up with those shadows. The light is even right at the surface; the rays form over the first half meter below it and soften as they go deeper. Like caustics and depth fog, they only show when looking down through the surface.
+
+The shadows come from the water's lightmap when it has one, otherwise from realtime shadows:
+- **Lightmapped**: Sunlit parts of the lightmap let the light in and shadowed parts block it, as set by the Lightmap Threshold. If the light bakes a shadowmask, it's used instead. The water needs to be flat with its lightmap UVs in one piece, like Unity's Plane, or the shadows land in the wrong places. Lights baked as indirect only (Unity's Baked Indirect mixed lighting, or Bakery's Indirect Only) leave their shadows out of the lightmap, so they can't mask the rays.
+- **Realtime**: Without a lightmap, the rays use the realtime shadows of the scene's main directional light, but only when it's the only directional light casting shadows. A realtime sun with shadows already gives the water its depth, so turn off the Depth Light, whose own shadows would keep the rays from using the sun's. Past the shadow distance there are no shadows to mask the rays.
+
+- **Pattern**: The pattern of light the rays are made of, as it lands on the surface. Two copies of it drift past each other, and the rays form where both are bright, so they shift like caustics. Its red channel is used, and it needs mipmaps. It defaults to the caustics texture.
+- **Color**: The color of the rays. It's also tinted by the Surface Tint. Light in water takes on the water's color, so a color close to it keeps the water from turning milky.
+- **Strength**: How bright the rays are. At 1, a deep, fully lit stretch of water adds about the full Color.
+- **Contrast**: How much the pattern splits the light into separate rays. At 0 the lit water glows evenly, and the shadows still cut through it.
+- **Scale**: How large the pattern is. Higher values give more, thinner rays.
+- **Speed**: How fast the pattern drifts.
+- **Fade Distance**: How far the light travels through the water, in meters, before the rays fade to about a third. It counts both the way down from the surface and the way back to the viewer, so lower values keep the rays near the surface, like murkier water.
+- **Directionality**: How much brighter the rays are when looking toward the light, the way real water scatters most light forward. When looking down into the water the light reaches the viewer sideways or backward, so higher values dim the rays there and brighten them when looking across the water toward the sun. At 0 they're the same from every angle.
+- **Samples**: The most steps each pixel takes through the water. More steps follow shadows more closely but cost more, and the rays are traced for every pixel of the water, so they're one of its more expensive features, especially at VR resolutions. Distant water takes fewer steps on its own.
+- **Light Direction**: The direction the light comes from (XYZ, pointing toward it) when Rotate With Light is off or there's no realtime directional light. Set it to match a baked sun so the rays line up with its shadows. It's the same setting as the Light Direction of Manual specular highlights.
+- **Rotate With Light**: Uses the direction of the scene's realtime directional light when there is one, otherwise the Light Direction. Lights as dim as the Depth Light prefab are ignored.
+- **Lightmap Threshold**: On lightmapped water, how bright the lightmap is where the water is in sunlight. The rays fade out where it's darker and are gone below half of it. Raise it if shadowed water still gets rays, lower it if sunlit water doesn't. Not used with a shadowmask.
 
 ## Edge Fade
 

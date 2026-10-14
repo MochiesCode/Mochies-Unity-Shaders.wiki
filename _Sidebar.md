@@ -103,6 +103,7 @@
 - [Caustics](Water-Shader#caustics)
 - [Foam](Water-Shader#foam)
 - [Depth Fog](Water-Shader#depth-fog)
+- [God Rays](Water-Shader#god-rays)
 - [Edge Fade](Water-Shader#edge-fade)
 - [Rain](Water-Shader#rain)
 - [LTCGI](Water-Shader#ltcgi)
