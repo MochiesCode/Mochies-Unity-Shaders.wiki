@@ -202,7 +202,7 @@ Waves driven by an animated height texture array.
 
 ### Caustics
 
-Projects moving light patterns onto the geometry under the water, like sunlight focused through ripples. Caustics are only visible when looking down through the surface, not from below it.
+Projects moving light patterns onto the geometry under the water, like sunlight focused through ripples. Caustics are only visible when looking down through the surface, not from below it. *Coming in the v2.0 update:* [Underwater Visuals](Underwater-Visuals#caustics) can show the `Normal Maps` ones from below.
 
 - **Mode**: How the caustics are generated.
   - `Off`: No caustics.
@@ -242,7 +242,7 @@ Makes the water murkier the deeper you look into it, hiding the bottom in deep a
 
 *Coming in the v2.0 update.*
 
-Shafts of sunlight in the water below the surface. Shadows that fall on the surface cut matching gaps out of the rays, so a pier or a boat leaves a dark wedge in the water beneath it. The light keeps the sun's angle instead of bending at the surface, like the shadows on the ground under the water, so the gaps line up with those shadows. The light is even right at the surface, and the waves focus it into rays further down. Looking down into the water, the rays fan out from the point opposite the sun, like real sunbeams under water. Like caustics and depth fog, they only show when looking down through the surface.
+Shafts of sunlight in the water below the surface. Shadows that fall on the surface cut matching gaps out of the rays, so a pier or a boat leaves a dark wedge in the water beneath it. The light keeps the sun's angle instead of bending at the surface, like the shadows on the ground under the water, so the gaps line up with those shadows. The light is even right at the surface, and the waves focus it into rays further down. Looking down into the water, the rays fan out from the point opposite the sun, like real sunbeams under water. Like caustics and depth fog, they only show when looking down through the surface. [Underwater Visuals](Underwater-Visuals#god-rays) shows them from below.
 
 The shadows come from the water's lightmap when it has one, otherwise from realtime shadows:
 - **Lightmapped**: Sunlit parts of the lightmap let the light in and shadowed parts block it, as set by the Lightmap Threshold. If the light bakes a shadowmask, it's used instead. The water needs to be flat with its lightmap UVs in one piece, like Unity's Plane, or the shadows land in the wrong places. Lights baked as indirect only (Unity's Baked Indirect mixed lighting, or Bakery's Indirect Only) leave their shadows out of the lightmap, so they can't mask the rays.

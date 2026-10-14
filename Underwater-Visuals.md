@@ -1,4 +1,4 @@
-**Underwater Visuals** (`Mochie/Underwater Visuals`) is the companion shader to the [Water Shader](Water-Shader). It adds blur, caustics, and fog to the viewer's screen while they're under the water.
+**Underwater Visuals** (`Mochie/Underwater Visuals`) is the companion shader to the [Water Shader](Water-Shader). It adds blur, caustics, and fog to the viewer's screen while they're under the water. *Coming in the v2.0 update:* It can also show the water's own caustics and [God Rays](#god-rays) from below, so they match what the water shows from above.
 
 The effect is drawn over the whole screen whenever any part of the object is in view, so the prefab uses a large cube that covers the underwater area. Enable **Falloff** to only show the effect while the viewer is inside a box, such as the volume below the water's surface. The effect is hidden in mirrors, and doesn't render on mobile platforms like Quest.
 
@@ -13,6 +13,12 @@ A ready-made **Underwater** prefab is in `Assets/Mochie/Unity/Prefabs`, alongsid
 - **Falloff**: Only shows the effect while the viewer is inside a box. The box follows the object's position and rotation, but not its scale. The effect switches on and off instantly as the viewer crosses the box's edges. While the object is selected, the box is drawn in the Scene view.
   - **Size**: The width, height, and depth of the box in meters, along the object's local axes.
   - **Offset**: Moves the box away from the object's position, in meters, along the object's local axes.
+- **Water** *(Coming in the v2.0 update)*: The [Water](Water-Shader) material that `Normal Maps` [caustics](#caustics) and [God Rays](#god-rays) follow. They use its normal maps, light direction, and caustics and god rays settings, so they're the same light the water shows from above. Neither shows until a water is picked. The rest comes from the object in the open scene that uses the material (if several do, the one whose area overlaps this object's the most):
+  - **Surface**: The top of the object's bounds, so the water should be flat. Its waves don't move it.
+  - **Texture coordinates**: The water needs world space texture coordinates across XZ, or UVs that lie flat across it, like Unity's Plane.
+  - **Shadows**: The object's lightmap (or shadowmask), the same way the water's own [God Rays](Water-Shader#god-rays) use it, so its lightmap UVs need to be in one piece. Without a lightmap, realtime shadows are used like the water does.
+
+  The inspector shows where it found the surface and where the shadows come from, or what's wrong. Everything is copied into this material whenever either material's inspector is open or edited, after a lightmap bake, when entering Play mode, and before a VRChat upload, which also makes any caustics maps the water's normal maps are missing. Bakery bakes don't trigger it, but the next upload or opening this material does.
 
 ## Blur
 
@@ -34,12 +40,13 @@ Blurs the view and applies the tint and hue settings below. The tint and hue set
 
 ## Caustics
 
-Projects moving light patterns onto everything around the viewer, like sunlight filtering down through the surface. They're added on top of the scene, fade out with distance, and don't appear on the sky.
+Projects moving light patterns onto everything around the viewer, like sunlight filtering down through the surface. They're added on top of the scene, fade out with distance, and don't appear on the sky. *Coming in the v2.0 update:* `Normal Maps` caustics are multiplied in instead, and only light what's under the water's surface.
 
 - **Style**: How the caustics are generated.
   - `Voronoi`: Procedural, generated in the shader. No texture needed.
   - `Texture`: A caustics texture, layered twice for movement.
   - `Flipbook`: An animated caustics texture array. Gives the most realistic motion.
+  - `Normal Maps` *(Coming in the v2.0 update)*: The water's own `Normal Maps` [caustics](Water-Shader#caustics), from the **Water** picked in [Base](#base), so the pattern on the ground is the same from above and below the surface. They brighten and darken what's under the surface rather than adding light, only where the sunlight reaches it, and only while the viewer is under the surface too, where the water can't show its own. Their color, strength, dispersion, light direction, and Lightmap Threshold are the water's, so only Range and Fade are set here.
 - **Caustics Texture** *(Texture)*: The caustics pattern.
 - **Caustics Flipbook** *(Flipbook)*: The animated caustics texture array.
 - **Color**: The color of the caustics.
@@ -57,6 +64,16 @@ Projects moving light patterns onto everything around the viewer, like sunlight 
   - **Distortion Strength**: How far the caustics are warped.
   - **Distortion Scale**: The size of the warping pattern. Higher values give a smaller pattern.
   - **Distortion Speed**: How fast the warping pattern moves on each axis.
+
+## God Rays
+
+*Coming in the v2.0 update.*
+
+The water's own [God Rays](Water-Shader#god-rays) seen from under the water: shafts of sunlight in the water around the viewer, from the **Water** picked in [Base](#base), so they line up with the rays the water shows from above, with the same shadows cutting gaps out of them. Looking toward the sun they fan out from it, and looking away they gather toward the point opposite it. They reach as far as whatever's in front of the viewer, or the surface when looking up, and they're dimmer the deeper the viewer is, since the light has further to come down. They only show while the viewer is under the water's surface, where the water can't show its own.
+
+Their pattern, color, strength, contrast, fade distance, directionality, light direction, and Lightmap Threshold are the water's. They're added over the fog, the way the water adds its rays over its depth fog, and under the blur, which softens them and colors them with the Screen Tint while it's enabled. The water's Surface Tint doesn't color them, since the viewer isn't looking through the surface. Unlike the caustics, they also cover the surface seen from below, since they're in the water in front of it.
+
+- **Samples**: The most steps each pixel takes through the water. Each step also reads the light's pattern up to a quarter as many times as this (1 to 4), so higher values give smoother rays that follow shadows more closely, but cost more. Under the water the rays cover the whole screen, which makes them the most expensive part of the effect, especially at VR resolutions, so this can be lower than the water's.
 
 ## Fog
 
