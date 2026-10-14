@@ -50,7 +50,7 @@ Grabpass and non-grabpass modes keep separate tint values, so switching the Tran
 Normal maps shape the small waves and ripples on the surface, which drive the refraction, reflections, and highlights.
 
 - **Mode**: `Texture` (two scrolling normal maps) or `Flipbook` (an animated texture array).
-- **Refraction Strength**: How strongly the normals distort the view through the water.
+- **Refraction Strength**: How strongly the normals distort the view through the water. *Coming in the v2.0 update:* With Depth Effects on, the distortion weakens where the view passes through less than a meter of water, like real refraction, so it doesn't pull in what's above the water at shorelines or around objects standing in it.
 - **Horizon Adjustment**: Adjusts the strength of the effect at sharper viewing angles to avoid artifacts. The normals flatten out toward the horizon, which hides noisy reflections in the distance.
 - **Horizon Adjustment Distance**: How close to the horizon the viewing angle must be before Horizon Adjustment flattens the normals. Higher values limit the flattening to angles nearer the horizon.
 - **Invert**: Flips the direction of all normals, in case your textures look lit from the wrong side.
