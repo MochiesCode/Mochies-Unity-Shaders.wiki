@@ -61,6 +61,11 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
 - **Roughness**: How rough or smooth the surface looks. Rougher water has blurrier reflections and broader highlights. The value multiplies the map.
 - **Metallic**: How metallic the surface looks. Usually left at 0 for water, but useful for liquids like mercury. The value multiplies the map.
 - **Decal Mode**: Uses the alpha and UVs of the decal base color for blending and sampling the roughness and metallic maps, so they only apply to the decal.
+- **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
+  - `Unity Standard`: The default. Matches Unity's Standard shader.
+  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, most noticeably on rough water. Reflections also dim everything beneath them, like the view through the water and foam, so glancing angles show more reflection and less of what's below the surface. It also darkens reflections and Bakery lightmap highlights in dimly lit areas (specular occlusion), set by the two options below.
+  - **Indirect Specular Occlusion** *(Google Filament)*: How much baked lighting darkens reflections. Low values only affect the darkest spots, like under a dock, while higher values darken reflections in brighter areas too. Like the water's own lighting, water that isn't lightmapped is only affected through [light volumes](#light-volumes).
+  - **Realtime Specular Occlusion** *(Google Filament)*: How much the realtime directional light darkens reflections where the waves face away from it, and in its shadows in Opaque mode. Has no effect without a realtime directional light.
 
 ### Reflections
 - **Reflections**: Where reflections come from.
