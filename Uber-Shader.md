@@ -602,8 +602,8 @@ Overlays the mesh's wireframe.
 - **Invisible**: Hides the mesh entirely. Useful for toggling visibility with an animation.
 
 ### Near Clipping
-- **Enable**: Clips pixels closer to the camera than the specified range. Useful for keeping your own head or hair out of view in first person. Doesn't apply in mirrors. *Coming in the v2.0 update:* An animation can turn it off, but turning it on only works if it's already on in the material.
-- **Mask**: Limits which areas get clipped. White areas clip; black areas never do.
+- **Enable**: Clips pixels closer to the camera than the specified range. Useful for keeping your own head or hair out of view in first person. Doesn't apply in mirrors. *Coming in the v2.0 update:* An animation can turn it off, but turning it on only works if it's already on in the material. On PC, the clipping is worked out at the mesh's vertices, so a triangle only gets clipped when one of its corners is within the range.
+- **Mask**: Limits which areas get clipped. White areas clip; black areas never do. *Coming in the v2.0 update:* On PC, the mask is read at the mesh's vertices, so the clipped edge follows the triangles and details smaller than them are lost.
 - **Range**: The clipping distance from the camera, in meters.
 
 ### Stencil
