@@ -2,9 +2,9 @@ The **Taken Shader** (`Mochie/Taken`) is a stylized **avatar** effect shader ins
 
 ## Shader Variant
 
-*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and the **Lighting** toggle from the [Lighting](#lighting) header.
+*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and **Shading** is the checkbox that was on the [Lighting](#lighting) header.
 
-- **Lighting**: Enables [Lighting](#lighting). Its section only appears while this is on.
+- **Shading**: `On` enables [Lighting](#lighting). Its section only appears while this is on.
 - **Blending Mode**: How the material handles transparency. Non-opaque modes use the Base Color texture's alpha.
   - `Opaque`: No transparency.
   - `Cutout`: Parts with alpha below the **Cutout** threshold are cut away, with smoothed edges when MSAA is on.
@@ -23,7 +23,7 @@ The **Taken Shader** (`Mochie/Taken`) is a stylized **avatar** effect shader ins
 
 ## Lighting
 
-Enabled with its toggle. Multiplies the base color by the scene's lighting (the realtime light's color plus ambient light), without directional shading or shadows. Emission and the other effects aren't affected by lighting. *Coming in the v2.0 update:* the toggle is **Lighting** in [Shader Variant](#shader-variant), and this section only appears while it's on.
+Enabled with its toggle. Multiplies the base color by the scene's lighting (the realtime light's color plus ambient light), without directional shading or shadows. Emission and the other effects aren't affected by lighting. *Coming in the v2.0 update:* the toggle is **Shading** in [Shader Variant](#shader-variant), and this section only appears while it's on.
 - **Spherical Harmonics**: Applies spherical harmonic shading based on ambient light data, which gives a more Standard-like appearance. When off, the ambient light is one flat color.
 - **Reflections**: Enables reflections of the world's reflection probes.
 - **Metallic** *(Reflections)*: How metallic the surface looks. Metallic surfaces have a darker base color and reflections tinted by it. The value multiplies the map.
@@ -98,3 +98,4 @@ Enabled with its toggle. Requires a non-transparent blending mode (Opaque, Cutou
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects.
 - **Culling**: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
 - **ZWrite** *(Fade)*: Whether the material writes to the depth buffer. Turning it on can fix sorting issues within the mesh, at the cost of hiding transparent objects behind it. *Coming in the v2.0 update:* it shows in Fade mode instead of Transparent mode, which always turns it off.
+- **Enable GPU Instancing**: Lets many copies of the same mesh with this material render in one batch, which helps performance.

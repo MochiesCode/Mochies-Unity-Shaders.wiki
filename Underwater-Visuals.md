@@ -129,7 +129,8 @@ Fills the view with colored fog that thickens with distance from the viewer. It 
 
 ## Render Settings
 
-*Coming in the v2.0 update:* these settings move here from [Base](#base).
+*Coming in the v2.0 update:* these settings move here from [Base](#base), where the render queue is set directly instead of with an offset.
 
-- **Render Queue**: When the effect draws relative to other objects. It has to draw after the water surface, which it needs for the stencil, and anything that draws after the effect isn't blurred or fogged.
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the effect draws relative to other objects. It starts from Transparent+1 (3001). The effect has to draw after the water surface, which it needs for the stencil, and anything that draws after the effect isn't blurred or fogged. Existing materials keep their queue, converted to the matching offset.
+- **Enable GPU Instancing**: Lets many copies of the same mesh with this material render in one batch.
 - **Stencil Reference**: Must match the [Stencil Reference](Water-Shader#render-settings) of the water's material, which keeps the caustics off the water's surface.

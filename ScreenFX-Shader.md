@@ -32,14 +32,14 @@ Every effect section has these settings. They control how strongly the effect is
   - `Multiply`: Multiplies the screen by the processed image, darkening it.
   - `Multiply 2x`: Multiplies the screen by double the processed image, which increases contrast: darker areas get darker and brighter areas get brighter.
 - **Opacity** *(non-opaque modes)*: How strongly the result is blended over the screen.
-
-## General
-
-- **Display Range Gizmos**: Draws the Global Falloff volume in the Scene view (the min and max spheres, or the box and its blend area) so you can see where the effect will be active.
 - **VRC Handheld Camera**: Controls whether the effect shows up in VRChat's handheld camera.
   - `Show in Camera`: The effect appears in the camera as normal.
   - `Hide in Camera`: The effect is hidden from the camera, so photos and streams don't capture it.
   - `Camera Only`: The effect only appears in the camera, not in the player's own view.
+
+## General
+
+- **Display Range Gizmos**: Draws the Global Falloff volume in the Scene view (the min and max spheres, or the box and its blend area) so you can see where the effect will be active.
 
 ### Global Falloff
 The default falloff volume, used by every effect that has **Use Global Falloff** enabled.
@@ -286,6 +286,7 @@ Drives effects from [VRChat AudioLink](https://github.com/llealloo/vrc-udon-audi
 
 ## Render Settings
 
-*Coming in the v2.0 update:* **Render Queue** moves here from [General](#general).
+*Coming in the v2.0 update:* the render queue moves here from [General](#general), where it's set directly instead of with an offset.
 
-- **Render Queue**: When the material draws relative to other objects. Screen effects usually need to render after everything they affect.
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the effect draws relative to other effects and objects. It starts from Overlay-2 (3998), since screen effects usually need to render after everything they affect. Existing materials keep their queue, converted to the matching offset.
+- **Enable GPU Instancing** *(🔒 Screen FX X)*: Lets many copies of the same mesh with this material render in one batch.

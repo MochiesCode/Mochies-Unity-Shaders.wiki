@@ -84,13 +84,22 @@ Procedural rain ripples. The ripples use the mesh's first UV set, regardless of 
 - **Ripple Size**: How far each ripple spreads before it fades out.
 - **Puddle Ripple Density** and **Puddle Ripple Size**: Separate ripple settings used inside puddles (with Puddle Height Blend), so pooled water can ripple differently than wet ground.
 
-## LTCGI
+## Lightmap Settings
 
-Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your project. LTCGI lets video players and other screens light up and reflect on the surface realistically.
-- **Strength**: Brightness of LTCGI's lighting and reflections. At 0 they're turned off.
-- **Roughness Multiplier**: Multiplies the surface roughness used for LTCGI reflections. Higher values give blurrier reflections.
-- **Diffuse Color**: A color multiplied over the light LTCGI casts onto the surface.
-- **Specular Color**: A color multiplied over LTCGI's reflections.
+- **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes, which make baked lighting respond to normal maps: `None`, `SH`, `RNM`, or `MonoSH`. Match this to the directional mode used in your Bakery bake. See the Bakery documentation for details.
+- **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
+- **Nonlinear SH**: Evaluates light probe lighting and Bakery's SH and MonoSH lightmaps with a non-linear method, which gives more accurate contrast between lit and unlit sides.
+- **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
+- **Apply Height Mapping** *(Coming in the v2.0 update)*: Shown when a layer uses Parallax Occlusion. Applies the parallax offset to the lightmap as well, so baked shadows follow the parallax depth. Where layers blend, the offset blends between them the same way, and layers without Parallax Occlusion don't move the lightmap. Lightmaps are atlased, so moving their UVs often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
+- **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.
+
+## Light Volumes
+
+Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), which provide higher quality, more localized baked lighting than Unity's light probes. Enabled by default.
+- **Strength**: How much light volumes replace regular light probe lighting.
+- **Additive Volumes**: Enables additive light volumes, which add extra light on top of lightmapped surfaces. The value sets their brightness. See the Light Volumes documentation for more info.
+- **Specular Highlights**: Specular highlights derived from VRC Light Volumes. The value sets their brightness.
+- **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking.
 
 ## AreaLit
 
@@ -106,22 +115,13 @@ Only appears when AreaLit is installed in your project. AreaLit adds realistic l
 
 The AreaLit package files **must** be inside a folder named `AreaLit` (case sensitive) directly in the Assets folder (`Assets/AreaLit`).
 
-## Light Volumes
+## LTCGI
 
-Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), which provide higher quality, more localized baked lighting than Unity's light probes. Enabled by default.
-- **Strength**: How much light volumes replace regular light probe lighting.
-- **Additive Volumes**: Enables additive light volumes, which add extra light on top of lightmapped surfaces. The value sets their brightness. See the Light Volumes documentation for more info.
-- **Specular Highlights**: Specular highlights derived from VRC Light Volumes. The value sets their brightness.
-- **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking.
-
-## Lightmap Settings
-
-- **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes, which make baked lighting respond to normal maps: `None`, `SH`, `RNM`, or `MonoSH`. Match this to the directional mode used in your Bakery bake. See the Bakery documentation for details.
-- **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
-- **Nonlinear SH**: Evaluates light probe lighting and Bakery's SH and MonoSH lightmaps with a non-linear method, which gives more accurate contrast between lit and unlit sides.
-- **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
-- **Apply Height Mapping** *(Coming in the v2.0 update)*: Shown when a layer uses Parallax Occlusion. Applies the parallax offset to the lightmap as well, so baked shadows follow the parallax depth. Where layers blend, the offset blends between them the same way, and layers without Parallax Occlusion don't move the lightmap. Lightmaps are atlased, so moving their UVs often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
-- **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.
+Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your project. LTCGI lets video players and other screens light up and reflect on the surface realistically.
+- **Strength**: Brightness of LTCGI's lighting and reflections. At 0 they're turned off.
+- **Roughness Multiplier**: Multiplies the surface roughness used for LTCGI reflections. Higher values give blurrier reflections.
+- **Diffuse Color**: A color multiplied over the light LTCGI casts onto the surface.
+- **Specular Color**: A color multiplied over LTCGI's reflections.
 
 ## Debug
 
@@ -135,3 +135,10 @@ Enabled with its toggle. Replaces the material's output with the selected compon
 - **Reflections**: The reflections, with Environment Reflections enabled.
 - **Specular Highlights**: The specular highlights, with Specular Highlights enabled.
 - **Rain Angle Mask**: Where rain can appear based on the Angle Mask, with Rain enabled.
+
+## Render Settings
+
+*Coming in the v2.0 update.*
+
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects. The base queue is Geometry (2000), or Transparent (3000) while Screen Space Reflections are on.
+- **Enable GPU Instancing**: Lets many copies of the same mesh with this material render in one batch, which helps performance.

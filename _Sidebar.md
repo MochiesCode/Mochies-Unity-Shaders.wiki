@@ -84,10 +84,10 @@
 - [Puddles](Standard-Shader#puddles)
 - [Filtering](Standard-Shader#filtering)
 - [Extra UVs](Standard-Shader#extra-uvs)
+- [Lightmap Settings](Standard-Shader#lightmap-settings)
+- [Light Volumes](Standard-Shader#light-volumes)
 - [AreaLit](Standard-Shader#arealit)
 - [LTCGI](Standard-Shader#ltcgi)
-- [Light Volumes](Standard-Shader#light-volumes)
-- [Lightmap Settings](Standard-Shader#lightmap-settings)
 - [Render Settings](Standard-Shader#render-settings)
 - [Debug](Standard-Shader#debug)
 
@@ -106,10 +106,10 @@
 - [Depth Effects](Water-Shader#depth-effects)
 - [Foam](Water-Shader#foam)
 - [Rain](Water-Shader#rain)
-- [LTCGI](Water-Shader#ltcgi)
-- [AreaLit](Water-Shader#arealit)
-- [Light Volumes](Water-Shader#light-volumes)
 - [Lightmap Settings](Water-Shader#lightmap-settings)
+- [Light Volumes](Water-Shader#light-volumes)
+- [AreaLit](Water-Shader#arealit)
+- [LTCGI](Water-Shader#ltcgi)
 - [Render Settings](Water-Shader#render-settings)
 
 </details>
@@ -145,8 +145,8 @@
 - [Rain](Glass-Shader#rain)
 - [Lightmap Settings](Glass-Shader#lightmap-settings)
 - [Light Volumes](Glass-Shader#light-volumes)
-- [LTCGI](Glass-Shader#ltcgi)
 - [AreaLit](Glass-Shader#arealit)
+- [LTCGI](Glass-Shader#ltcgi)
 - [Render Settings](Glass-Shader#render-settings)
 
 </details>
@@ -161,11 +161,12 @@
 - [Layer 3 (B)](Splat-Mapping-Shader#layer-3-b)
 - [Specularity](Splat-Mapping-Shader#specularity)
 - [Rain](Splat-Mapping-Shader#rain)
-- [LTCGI](Splat-Mapping-Shader#ltcgi)
-- [AreaLit](Splat-Mapping-Shader#arealit)
-- [Light Volumes](Splat-Mapping-Shader#light-volumes)
 - [Lightmap Settings](Splat-Mapping-Shader#lightmap-settings)
+- [Light Volumes](Splat-Mapping-Shader#light-volumes)
+- [AreaLit](Splat-Mapping-Shader#arealit)
+- [LTCGI](Splat-Mapping-Shader#ltcgi)
 - [Debug](Splat-Mapping-Shader#debug)
+- [Render Settings](Splat-Mapping-Shader#render-settings)
 
 </details>
 

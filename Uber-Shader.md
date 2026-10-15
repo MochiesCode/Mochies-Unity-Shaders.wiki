@@ -589,6 +589,7 @@ Overlays the mesh's wireframe.
 
 ### General
 - **Render Queue**: When the material draws relative to other objects. Refraction and SSR need 2501 or above.
+- **Render Queue Offset** *(Coming in the v2.0 update)*: Replaces Render Queue. Offsets the render queue by this value, to change when the material draws relative to other objects. The base queue comes from the blending mode: Geometry (2000) for Opaque, AlphaTest (2450) for Cutout and Dithered, and Transparent (3000) for Fade and Transparent, so the offset carries over when you change the mode. Refraction and SSR need a queue of 2501 or above, so turning Refraction on for an Opaque material sets the offset to 501. Existing materials keep their queue, converted to the matching offset.
 - **Culling**:
   - `Off`: Renders both back and front faces at all times. Only use this if absolutely necessary.
   - `Front`: Culls front faces, only displaying back faces.

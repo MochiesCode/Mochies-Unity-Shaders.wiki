@@ -321,6 +321,31 @@ Each has:
 - **Swizzle** *(World and Local)*: Which two axes are used as UVs.
 - **Tiling**, **Offset**, **Scroll Speed**, and **Rotation**: Scale, shift, animate, and rotate the mask.
 
+## Lightmap Settings
+
+- **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes, which make baked lighting respond to normal maps. Match this to the directional mode used in your Bakery bake.
+  - `None`: Regular (or Unity directional) lightmaps.
+  - `SH`: Bakery's spherical harmonics lightmaps. Highest quality directional lighting.
+  - `RNM`: Bakery's radiosity normal mapping lightmaps.
+  - `MonoSH`: Bakery's single-color spherical harmonics lightmaps. Cheaper than SH with similar quality.
+- **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps, so baked lights appear as highlights on the surface. The value sets their brightness. Requires one of the Bakery modes.
+- **Bicubic Lightmap Sampling**: Samples lightmaps with bicubic filtering to hide aliasing on shadows, giving a smooth gradient on otherwise low-resolution shadows. Only works on PC. *Coming in the v2.0 update:* It works on mobile platforms like Quest too. It samples each lightmap four times instead of once, so turn it off on mobile if performance is tight.
+- **Apply Height Mapping** *(when the material has a height map)*: Applies the parallax height offset to the lightmap as well, so baked shadows follow the parallax depth.
+- **Nonlinear SH**: Evaluates light probe lighting with a non-linear method, which gives more accurate, higher-contrast probe lighting.
+- **Double Sided Global Illumination**: Treats faces as double-sided during lightmapping, so the back faces of single-sided geometry also block and bounce light.
+- **Ignore Realtime GI**: When enabled, the material ignores Enlighten realtime GI.
+
+Lightmaps are atlased, so manipulating their UVs with **Apply Height Mapping** often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
+
+## Light Volumes
+
+Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), which provide higher quality, more localized baked lighting than Unity's light probes. Enabled by default.
+
+- **Strength**: How much light volumes replace regular light probe lighting. At 1 the surface is lit entirely by light volumes wherever they're available.
+- **Additive Volumes**: Enables additive light volumes, which add extra light on top of lightmapped surfaces. The value sets their brightness. See the Light Volumes documentation for more info.
+- **Specular Highlights**: Adds specular highlights derived from VRC Light Volumes. The value sets their brightness.
+- **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking through walls.
+
 ## AreaLit
 
 Only appears when AreaLit is installed in your project. AreaLit adds realistic lighting and reflections from rectangular area lights, like screens and light panels.
@@ -347,31 +372,6 @@ Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your
 - **Diffuse Color**: Tints the light LTCGI casts onto the surface.
 - **Specular Color**: Tints the reflections of LTCGI screens.
 
-## Light Volumes
-
-Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), which provide higher quality, more localized baked lighting than Unity's light probes. Enabled by default.
-
-- **Strength**: How much light volumes replace regular light probe lighting. At 1 the surface is lit entirely by light volumes wherever they're available.
-- **Additive Volumes**: Enables additive light volumes, which add extra light on top of lightmapped surfaces. The value sets their brightness. See the Light Volumes documentation for more info.
-- **Specular Highlights**: Adds specular highlights derived from VRC Light Volumes. The value sets their brightness.
-- **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking through walls.
-
-## Lightmap Settings
-
-- **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes, which make baked lighting respond to normal maps. Match this to the directional mode used in your Bakery bake.
-  - `None`: Regular (or Unity directional) lightmaps.
-  - `SH`: Bakery's spherical harmonics lightmaps. Highest quality directional lighting.
-  - `RNM`: Bakery's radiosity normal mapping lightmaps.
-  - `MonoSH`: Bakery's single-color spherical harmonics lightmaps. Cheaper than SH with similar quality.
-- **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps, so baked lights appear as highlights on the surface. The value sets their brightness. Requires one of the Bakery modes.
-- **Bicubic Lightmap Sampling**: Samples lightmaps with bicubic filtering to hide aliasing on shadows, giving a smooth gradient on otherwise low-resolution shadows. Only works on PC. *Coming in the v2.0 update:* It works on mobile platforms like Quest too. It samples each lightmap four times instead of once, so turn it off on mobile if performance is tight.
-- **Apply Height Mapping** *(when the material has a height map)*: Applies the parallax height offset to the lightmap as well, so baked shadows follow the parallax depth.
-- **Nonlinear SH**: Evaluates light probe lighting with a non-linear method, which gives more accurate, higher-contrast probe lighting.
-- **Double Sided Global Illumination**: Treats faces as double-sided during lightmapping, so the back faces of single-sided geometry also block and bounce light.
-- **Ignore Realtime GI**: When enabled, the material ignores Enlighten realtime GI.
-
-Lightmaps are atlased, so manipulating their UVs with **Apply Height Mapping** often reveals visual artifacts and usually isn't recommended. Check for artifacts if you use it.
-
 ## Render Settings
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when this material draws relative to others. The base queue is set automatically from the blending mode.
@@ -379,12 +379,12 @@ Lightmaps are atlased, so manipulating their UVs with **Apply Height Mapping** o
   - `Off`: Renders both back and front faces at all times. Only use this if absolutely necessary.
   - `Front`: Culls front faces, only displaying back faces.
   - `Back`: Culls back faces, only displaying front faces.
+- **Enable GPU Instancing**: Lets many copies of this mesh with this material render in one batch, which helps performance. Recommended over static batching when using Vertex Manipulation. *Coming in the v2.0 update:* Static batching works with Vertex Manipulation too, and instancing is only needed for objects that rotate, scale or get spawned at runtime.
 - **Primary Wrap/Filter Settings**: Assign any texture here, and its import settings (wrap mode and filtering) are used for all textures except the detail textures. Lets you change clamping or filtering for the whole material without editing every texture.
 - **Detail Wrap/Filter Settings**: The same, for the detail textures.
 - **Unity Scene Fog**: Enables or disables Unity's scene fog on this material.
 - **Vertex Base Color**: Multiplies the base color by the mesh's vertex colors.
 - **Flip Normals on Backfaces**: Flips the normals of back faces. This both causes and fixes issues with backfaces appearing black when lightmapped, and which way it goes appears to be random. *We love Unity.*
-- **Enable GPU Instancing**: Lets many copies of this mesh with this material render in one batch, which helps performance. Recommended over static batching when using Vertex Manipulation. *Coming in the v2.0 update:* Static batching works with Vertex Manipulation too, and instancing is only needed for objects that rotate, scale or get spawned at runtime.
 - **Debug Mode**: Shows the **Debug** section.
 
 ## Debug

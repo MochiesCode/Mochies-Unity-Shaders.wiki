@@ -28,5 +28,7 @@ The **LED Screen Shader** (`Mochie/LED Screen`) emulates the red, green, and blu
 
 ## Render Settings
 
-- **ZWrite** *(Transparent variant)*: Whether the screen writes to the depth buffer, which hides objects drawn after it behind the screen. Turning it off can fix sorting issues with other transparent objects.
 - **Render Queue**: When the screen draws relative to other objects. Defaults to Geometry (2000) for the opaque variant and Transparent (3000) for the transparent one.
+- **Render Queue Offset** *(Coming in the v2.0 update)*: Replaces Render Queue. Offsets the render queue by this value, to change when the screen draws relative to other objects. It starts from Geometry (2000) for the opaque variant and Transparent (3000) for the transparent one. Existing materials keep their queue, converted to the matching offset.
+- **ZWrite** *(Transparent variant)*: Whether the screen writes to the depth buffer, which hides objects drawn after it behind the screen. Turning it off can fix sorting issues with other transparent objects.
+- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance.

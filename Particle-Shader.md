@@ -23,9 +23,10 @@ Each texture has its own UV settings.
 
 ## Shader Variant
 
-*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and the **Lighting** toggle from the [Lighting](#lighting) header.
+*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and **Shading** is the checkbox that was on the [Lighting](#lighting) header.
 
-- **Lighting**: Makes the particles respond to the scene's lighting. The [Lighting](#lighting) and [Light Volumes](#light-volumes) sections only appear while it's on.
+- **Shading**: `On` makes the particles respond to the scene's lighting. The [Lighting](#lighting) and [Light Volumes](#light-volumes) sections only appear while it's on.
+- **Flipbook Blending**: For particles using the **Texture Sheet Animation** module. Fades between frames instead of immediately cutting to make the animation smoother. It applies to the Base Color, Alpha Mask, and normal maps.
 - **Blending Mode**: How the particle combines with what's behind it.
   - `Alpha`: Standard transparency using the particle's alpha.
   - `Premultiplied`: Premultiplied alpha blending, which keeps soft edges clean.
@@ -37,11 +38,10 @@ Each texture has its own UV settings.
 - **Alpha Source** *(non-opaque modes, or with Cutout)*: Where the particle's alpha comes from: the `Base Color` texture's alpha, or a separate `Alpha Mask`.
 - **Opacity** *(non-opaque modes)*: Multiplies the particle's alpha.
 - **Cutout**: Discards pixels whose alpha is below the threshold, giving hard edges. Works in every blending mode.
+- **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab). *Coming in the v2.0 update:* It doesn't work on mobile platforms like Quest.
 
 ## Base
 
-- **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab). *Coming in the v2.0 update:* It doesn't work on mobile platforms like Quest.
-- **Flipbook Blending**: For particles using the **Texture Sheet Animation** module. Fades between frames instead of immediately cutting to make the animation smoother. It applies to the Base Color, Alpha Mask, and normal maps.
 - **Cutout Rim** *(🔒 Particles X, with Cutout)*: Draws a colored edge along the boundary of the cut-out area.
   - **Rim Width**: How wide the edge is.
   - **Rim Color**: The HDR color of the edge. Its alpha sets how strong it is.
@@ -58,7 +58,7 @@ Each texture has its own UV settings.
 
 ## Lighting
 
-Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module. *Coming in the v2.0 update:* the toggle is **Lighting** in [Shader Variant](#shader-variant), and this section only appears while it's on.
+Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module. *Coming in the v2.0 update:* the toggle is **Shading** in [Shader Variant](#shader-variant), and this section only appears while it's on.
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
   - `Metallic`: Each is its own texture.
@@ -196,6 +196,7 @@ The **Filtering**, **Distortion**, **Opacity** *(non-opaque modes)*, **Cutout**,
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the particles draw relative to other objects. Non-opaque modes start from the Transparent queue (3000); Opaque starts from Geometry (2000), or AlphaTest (2450) with Cutout.
 - **Culling**: Which sides of the particle are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces.
 - **ZTest**: How the particle is depth tested against other objects. The default, `LessEqual`, hides it behind closer objects; `Always` draws it on top of everything.
+- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance.
 - **Stencil**: Advanced settings for the stencil buffer, which lets materials mask each other. Outlines' **Stencil Mode** changes these automatically.
   - **Reference Value**: The value compared against and written to the stencil buffer.
   - **Pass Operation**: What happens to the stencil buffer when both the stencil and depth tests pass.

@@ -9,12 +9,16 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 
 ## Shader Variant
 
-*Coming in the v2.0 update:* this moves here from [Surface](#surface), where it's called **Transparency**.
+*Coming in the v2.0 update:* **Blending Mode** moves here from [Surface](#surface), where it's called **Transparency**, and the texture coordinate settings from [Render Settings](#render-settings).
 
 - **Blending Mode**: How the glass handles transparency.
   - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android. *Coming in the v2.0 update:* the material stays on Grabpass and renders as Premultiplied on mobile platforms instead, so it's still Grabpass on PC after you switch the build target back.
   - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
   - `Opaque`: No transparency. Only the base color, reflections, highlights, and emission are visible.
+- **Texture Coordinate Space**: How textures and rain are mapped.
+  - `UV`: Uses the regular UVs baked into the mesh.
+  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate meshes. The **Swizzle** sets which two axes are used.
+- **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often.
 
 ## Surface
 
@@ -119,13 +123,6 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 - **Specular Highlights**: Specular highlights derived from VRC Light Volumes. The value sets their brightness.
 - **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking.
 
-## LTCGI
-
-Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your project. LTCGI lets video players and other screens reflect realistically on the glass.
-- **Strength**: Brightness of LTCGI's reflections. At 0 they're turned off.
-- **Roughness Multiplier**: Multiplies the surface roughness used for LTCGI reflections. Higher values give blurrier reflections.
-- **Tint**: The color multiplied over LTCGI's reflections.
-
 ## AreaLit
 
 Only appears when AreaLit is installed in your project. AreaLit adds realistic reflections of rectangular area lights, like screens and light panels. With **Lit** enabled on the Base Color, the area lights also light the base color.
@@ -138,14 +135,18 @@ Only appears when AreaLit is installed in your project. AreaLit adds realistic r
 
 The AreaLit package files **must** be inside a folder named `AreaLit` (case sensitive) directly in the Assets folder (`Assets/AreaLit`).
 
+## LTCGI
+
+Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your project. LTCGI lets video players and other screens reflect realistically on the glass.
+- **Strength**: Brightness of LTCGI's reflections. At 0 they're turned off.
+- **Roughness Multiplier**: Multiplies the surface roughness used for LTCGI reflections. Higher values give blurrier reflections.
+- **Tint**: The color multiplied over LTCGI's reflections.
+
 ## Render Settings
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the glass draws relative to other objects. Grabpass and Premultiplied glass starts from the Transparent queue (3000), and Opaque glass from the Geometry queue (2000).
 - **Culling** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
+- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance.
 - **Sampling Mode**: How the base color, normal, and PBR maps are sampled.
   - `Default`: Samples textures normally.
   - `Stochastic`: Uses the UVs to generate pseudo-random sampling positions that hide tiling artifacts. 3 samples per texture.
-- **Texture Coordinate Space**: How textures and rain are mapped.
-  - `UV`: Uses the regular UVs baked into the mesh.
-  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate meshes. The **Swizzle** sets which two axes are used.
-- **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often.
