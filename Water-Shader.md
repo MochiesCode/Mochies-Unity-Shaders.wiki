@@ -202,14 +202,14 @@ Waves driven by an animated height texture array.
 
 ### Caustics
 
-Projects moving light patterns onto the geometry under the water, like sunlight focused through ripples. Caustics are only visible when looking down through the surface, not from below it. *Coming in the v2.0 update:* [Underwater Visuals](Underwater-Visuals#caustics) can show the `Normal Maps` ones from below.
+Projects moving light patterns onto the geometry under the water, like sunlight focused through ripples. Caustics are only visible when looking down through the surface, not from below it. *Coming in the v2.0 update:* [Underwater Visuals](Underwater-Visuals#caustics) can show them from below. They only show where the sunlight reaches the ground, going by the same lightmap or realtime shadows as the [God Rays](#god-rays), so there are none in the shade under a pier.
 
 - **Mode**: How the caustics are generated.
   - `Off`: No caustics.
   - `Voronoi`: Procedural, generated in the shader. No texture needed.
   - `Texture`: A caustics texture, layered twice for movement.
   - `Flipbook`: An animated caustics texture array. Gives the most realistic motion.
-  - `Normal Maps` *(Coming in the v2.0 update)*: Calculated from the water's own [normal maps](#normal-maps): the sunlight is bent by the waves on the surface above, the way real caustics form, so they match the ripples and move with them. Like real caustics, the light is even right under the surface and gathers into bright lines a little deeper. [God Rays](#god-rays) with the Normal Maps pattern land on them. They brighten and darken the ground rather than adding light, since they only move the sunlight around. They only show where the sunlight reaches the ground, going by the same lightmap or realtime shadows as the God Rays, so there are none in the shade under a pier. No texture needed.
+  - `Normal Maps` *(Coming in the v2.0 update)*: Calculated from the water's own [normal maps](#normal-maps): the sunlight is bent by the waves on the surface above, the way real caustics form, so they match the ripples and move with them. Like real caustics, the light is even right under the surface and gathers into bright lines a little deeper. [God Rays](#god-rays) with the Normal Maps pattern land on them. They brighten and darken the ground rather than adding light, since they only move the sunlight around. No texture needed.
 - **Caustics Texture** *(Texture)*: The caustics pattern.
 - **Shadow Texture** *(Texture)*: A second pattern that subtly darkens the ground under the caustics, for extra contrast. The value sets how strong the darkening is.
 - **Caustics Flipbook** *(Flipbook)*: The animated caustics texture array.
@@ -221,10 +221,10 @@ Projects moving light patterns onto the geometry under the water, like sunlight 
 - **Speed** *(Voronoi, Texture, and Flipbook)*: How fast the caustics animate.
 - **Scale** *(Voronoi, Texture, and Flipbook)*: How large the caustic pattern is. Higher values give smaller patterns.
 - **Depth Fade**: Determines how strongly caustics will fade out at greater depths. Higher values make them fade out closer to the surface.
-- **Rotation** *(Voronoi, Texture, and Flipbook)*: Rotates the caustics projection in 3D space. This changes the angle they're projected at, like the angle of the sun.
+- **Rotation** *(Voronoi, Texture, and Flipbook)*: Rotates the caustics projection in 3D space. This changes the angle they're projected at, like the angle of the sun. *Coming in the v2.0 update:* The shadows that hide them are found along this angle too, so match it to the baked sun.
 - **Light Direction** *(Normal Maps)* *(Coming in the v2.0 update)*: The direction the light comes from (XYZ, pointing toward it) when Rotate With Light is off or there's no realtime directional light. It's the same setting as the Light Direction of the [God Rays](#god-rays) and Manual specular highlights, so the rays land on the caustics.
 - **Rotate With Light**: Rotates the caustics projection to align with the directional light vector in the scene. If no directional light is present, falls back to the manual rotation setting. *Coming in the v2.0 update:* In Normal Maps mode it falls back to the Light Direction, and lights as dim as the Depth Light prefab are ignored.
-- **Lightmap Threshold** *(Normal Maps)* *(Coming in the v2.0 update)*: On lightmapped water, how bright the lightmap is where the water is in sunlight. The caustics fade out where it's darker and are gone below half of it. It's the same setting as the Lightmap Threshold of the God Rays. Not used with a shadowmask.
+- **Lightmap Threshold** *(Coming in the v2.0 update)*: On lightmapped water, how bright the lightmap is where the water is in sunlight. The caustics fade out where it's darker and are gone below half of it. It's the same setting as the Lightmap Threshold of the God Rays. Not used with a shadowmask.
 - **Distortion** *(Voronoi and Texture)*: Warps the caustics with a normal map, so they wobble naturally.
   - **Distortion Texture**: The normal map that warps the caustics.
   - **Distortion Strength**: How far the caustics are warped.
@@ -262,7 +262,7 @@ The shadows come from the water's lightmap when it has one, otherwise from realt
 - **Samples**: The most steps each pixel takes through the water. Each step also reads the light's pattern up to a quarter as many times as this (1 to 4), so higher values give smoother rays as well as following shadows more closely. They cost more, though, and the rays are traced for every pixel of the water, so they're one of its more expensive features, especially at VR resolutions. Distant water takes fewer steps on its own.
 - **Light Direction**: The direction the light comes from (XYZ, pointing toward it) when Rotate With Light is off or there's no realtime directional light. Set it to match a baked sun so the rays line up with its shadows. It's the same setting as the Light Direction of Manual specular highlights and Normal Maps caustics.
 - **Rotate With Light**: Uses the direction of the scene's realtime directional light when there is one, otherwise the Light Direction. Lights as dim as the Depth Light prefab are ignored.
-- **Lightmap Threshold**: On lightmapped water, how bright the lightmap is where the water is in sunlight. The rays fade out where it's darker and are gone below half of it. Raise it if shadowed water still gets rays, lower it if sunlit water doesn't. It's the same setting as the Lightmap Threshold of Normal Maps caustics. Not used with a shadowmask.
+- **Lightmap Threshold**: On lightmapped water, how bright the lightmap is where the water is in sunlight. The rays fade out where it's darker and are gone below half of it. Raise it if shadowed water still gets rays, lower it if sunlit water doesn't. It's the same setting as the Lightmap Threshold of the [caustics](#caustics). Not used with a shadowmask.
 
 ### Edge Foam
 
