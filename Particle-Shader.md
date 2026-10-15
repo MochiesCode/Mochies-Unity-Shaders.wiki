@@ -34,7 +34,7 @@ Each texture has its own UV settings.
 - **Alpha Source** *(non-opaque modes, or with Cutout)*: Where the particle's alpha comes from: the `Base Color` texture's alpha, or a separate `Alpha Mask`.
 - **Opacity** *(non-opaque modes)*: Multiplies the particle's alpha.
 - **Cutout**: Discards pixels whose alpha is below the threshold, giving hard edges. Works in every blending mode.
-- **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab).
+- **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab). *Coming in the v2.0 update:* It doesn't work on mobile platforms like Quest.
 - **Flipbook Blending**: For particles using the **Texture Sheet Animation** module. Fades between frames instead of immediately cutting to make the animation smoother. It applies to the Base Color, Alpha Mask, and normal maps.
 - **Cutout Rim** *(🔒 Particles X, with Cutout)*: Draws a colored edge along the boundary of the cut-out area.
   - **Rim Width**: How wide the edge is.
@@ -102,7 +102,7 @@ Enabled with its toggle. Distorts the scene behind the particle using a normal m
 - **Mesh Refraction**: Includes mesh normals in refraction calculations, like a lens, which is useful for mesh particles. The value is the **IOR** (index of refraction): 1 doesn't bend at all, and higher values bend more. Do not use on flat surfaces.
 - **Blend** *(non-opaque modes)*: How much of the particle's color is replaced by the distorted view of the scene behind it. At 0 only Distort UVs has an effect; at 1 the particle shows only the distorted scene.
 
-When the material is opaque, only UV distortion works.
+When the material is opaque, only UV distortion works. *Coming in the v2.0 update:* The same goes for mobile platforms like Quest.
 
 ## Dissolve 🔒
 

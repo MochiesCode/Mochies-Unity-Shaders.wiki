@@ -13,7 +13,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
   - `Metallic`: Each is its own texture.
   - `Packed Metallic`: All three are packed into the channels of one texture, which improves performance and file size.
 - **Transparency**: How the glass handles transparency.
-  - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android.
+  - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android. *Coming in the v2.0 update:* the material stays on Grabpass and renders as Premultiplied on mobile platforms instead, so it's still Grabpass on PC after you switch the build target back.
   - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
   - `Opaque`: No transparency. Only the base color, reflections, highlights, and emission are visible.
 - **Grabpass Tint** *(Grabpass)*: A color multiplied over the view through the glass. Darker colors make the glass darker, like tinted windows.

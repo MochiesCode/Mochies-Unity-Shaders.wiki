@@ -226,7 +226,7 @@ Used when the world has no realtime light. The shader builds its lighting from t
 - **Manual Roughness**: Uses a fixed roughness for reflections instead of the surface's roughness.
 - **Stepping**: Posterizes reflections into the set number of brightness steps, for a toon look. Rough areas are affected less.
 - **Specular Occlusion**: Darkens reflections inside shadowed areas of the material.
-- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They fade out as roughness rises. *Coming in the v2.0 update:* They also blur as roughness rises, up to a roughness of 0.5, by the same amount at any screen resolution.
+- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They fade out as roughness rises. *Coming in the v2.0 update:* They also blur as roughness rises, up to a roughness of 0.5, by the same amount at any screen resolution. They don't render on mobile platforms like Quest.
   - **Strength**: How strongly SSR replaces the other reflections.
   - **Max Steps**: The maximum number of steps each reflection ray takes. More steps reach further but cost more.
   - **Step Size**: How far each step moves. Larger steps reach further with fewer steps but are less precise.
@@ -300,7 +300,7 @@ A rim that shows the world's reflections around the edges of the mesh, which hel
 - **Manual Roughness**: Uses a fixed roughness to blur the rim's reflections, instead of the surface's roughness.
 
 ### Refraction
-Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above. *Coming in the v2.0 update:* Turning it on with the Opaque blend mode sets the render queue to 2501 once, if it's below that.
+Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above. *Coming in the v2.0 update:* Turning it on with the Opaque blend mode sets the render queue to 2501 once, if it's below that. It doesn't render on mobile platforms like Quest.
 - **Tint**: A color multiplied over the refracted image.
 - **IOR**: Index of refraction. How strongly the view bends; 1 is no bending, and higher values bend more.
 - **Opacity**: How much of the original surface shows on top of the refraction. At 0 the surface is fully see-through.

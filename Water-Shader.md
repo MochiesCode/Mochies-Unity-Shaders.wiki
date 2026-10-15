@@ -17,7 +17,7 @@ Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Pr
 - **Transparency Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v1.78 update:* only `Opaque` water casts shadows, since the shadow can't be transparent.
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.
-  - `Grabpass`: The water refracts and tints the scene behind it. Required for [depth effects](#depth-effects).
+  - `Grabpass`: The water refracts and tints the scene behind it. Required for [depth effects](#depth-effects). *Coming in the v2.0 update:* on mobile platforms like Quest it renders as Premultiplied, with Premultiplied's Surface Tint and Backface Tint.
 - **Texture Coordinate Space**: How textures are mapped.
   - `UV`: Uses the regular UVs baked into the mesh. Vertex offsets (Noise, Gerstner, Voronoi, and Flipbook) are applied in object space, so they scale with the object.
   - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water. *Coming in the v1.78 update:* vertex offsets are calculated from world position in world units too, so waves line up across separate meshes and aren't affected by the object's scale or rotation, and the remaining axis of the Swizzle is the direction they push the surface. Normal maps follow the world coordinates instead of rotating with the mesh. A scaled-up mesh needs more vertices to hold the same wave detail, which [tessellation](#tessellation-) adds automatically.
@@ -338,7 +338,7 @@ The AreaLit package files **must** be inside a folder named `AreaLit` (case sens
 
 ## Tessellation 🔒
 
-Subdivides the mesh on the GPU near the viewer, so waves stay smooth up close without needing a dense mesh everywhere. *Coming in the v1.78 update:* the mesh is only subdivided while a [Vertex Offset](#vertex-offset) mode is on, since without one the extra vertices wouldn't change anything. *Coming in the v2.0 update:* the **Tessellation** checkbox in the section header turns tessellation off, so waves only move the mesh's own vertices. While it's off, none of the settings below have any effect, including the Vertex Offset Mask, so waves reach full height at any distance. `Mochie/Water` is still cheaper for water that never needs tessellation.
+Subdivides the mesh on the GPU near the viewer, so waves stay smooth up close without needing a dense mesh everywhere. *Coming in the v1.78 update:* the mesh is only subdivided while a [Vertex Offset](#vertex-offset) mode is on, since without one the extra vertices wouldn't change anything. *Coming in the v2.0 update:* the **Tessellation** checkbox in the section header turns tessellation off, so waves only move the mesh's own vertices. While it's off, none of the settings below have any effect, including the Vertex Offset Mask, so waves reach full height at any distance. `Mochie/Water` is still cheaper for water that never needs tessellation. Mobile platforms like Quest don't tessellate, so there it renders like `Mochie/Water`.
 
 - **Vertex Offset Mask**: Fades the vertex offset out over the same distance range as the tessellation, so distant, less-subdivided water stays flat instead of looking jagged.
 - **Min Factor**: How much the mesh is subdivided at and beyond the Max Distance.
