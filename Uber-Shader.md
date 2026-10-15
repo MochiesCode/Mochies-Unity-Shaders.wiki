@@ -37,14 +37,13 @@ The **Standard** button in this section's header applies preset values that visu
 
 ## Base
 
-- **Main Texture Type**: Where the base color comes from.
+- **Type**: Where the base color comes from. *Coming in the v2.0 update:* it's the dropdown beside the Base Color (or Cubemap) texture, instead of its own **Main Texture Type** field above it.
   - `2D`: The default base color texture.
   - `Cubemap`: Uses a cubemap for the base color, sampled by view direction, so the surface looks like a window into another space. Looks neat when combined with shading.
   - `Combined`: Uses both a cubemap and a 2D texture for the base color, blending between them with a mask or slider.
 
 ### Textures in this section
 - **Base Color**: The unshaded color of the surface, with a color tint multiplied over it. Includes tiling, offset, scrolling, and **Rotation** (in degrees).
-- **Tint Clamp** *(with Shading on)*: Clamps the material's maximum brightness to the base color plus reflections, specular, and subsurface scattering. This stops bright world lighting from washing the colors out to white.
 - **Base Color (Mirror)** *(Textured Reflection)*: The base color texture that appears in mirrors instead of the regular one.
 - **Cubemap** *(Cubemap and Combined)*: The base color cubemap, with a color tint.
   - **Rotation**: Rotates the cubemap on each axis, in degrees. With **Auto Rotate** on, these values become rotation speeds.
@@ -176,6 +175,7 @@ Dissolves between the base color and a second base color using a noise texture, 
 
 #### General
 - **Static Direction**: Uses a fixed light direction (XYZ) for shading instead of the scene's. Useful for keeping toon shadows consistent in worlds with odd lighting.
+- **Tint Clamp**: Clamps the material's maximum brightness to the base color plus reflections, specular, and subsurface scattering. This stops bright world lighting from washing the colors out to white. *Coming in the v2.0 update:* it's here instead of beside the Base Color texture in [Base](#base).
 - **Direct Occlusion**: Applies ambient occlusion to direct lighting. Requires an occlusion map.
 - **Indirect Occlusion**: Applies ambient occlusion to indirect ambient lighting. Requires an occlusion map.
 
