@@ -72,6 +72,22 @@ In **Lite** and **Mobile**, the **Workflow**, **Sampling Mode**, **Packed Height
 - **Height Mask** *(Packed Metallic with Packed Height)*: Limits where height mapping applies.
 - **Pack Textures** *(Metallic)*: Packs the separate Metallic, Roughness, Occlusion, and Height maps into a single new texture, then switches the material to Packed Metallic with the channels set up automatically. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of the **Primary Textures** header.
 
+### Packed Channels & Strengths *(Packed Metallic)*
+- **Metallic Channel**: Which channel of the packed map holds metallic.
+- **Roughness Channel** (or **Smoothness Channel**): Which channel holds roughness.
+- **Occlusion Channel**: Which channel holds occlusion.
+- **Height Channel** *(with Packed Height)*: Which channel holds height.
+- **Metallic Strength**: Multiplies the packed metallic value.
+- **Roughness Strength** (or **Smoothness Strength**): Multiplies the packed roughness value.
+- **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
+- **Height Strength** *(with Packed Height)*: How deep the parallax effect is.
+- **Height Samples** *(with Packed Height)*: How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother but cost more.
+- **Refinement Steps** *(Coming in the v2.0 update)*: With Packed Height. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. Steps too small to see, like on distant surfaces or ones seen head-on, are skipped, so the value is a maximum and higher values mostly cost up close at sharp angles. From 0 to 8 (4 by default).
+- **Height Offset** *(with Packed Height)*: Moves the whole height map up or down.
+- **Height Falloff** *(Coming in the v2.0 update)*: With Packed Height. Fades the height effect out with distance, which helps performance in large environments.
+  - **Min Range**: The distance, in meters, where the fade begins.
+  - **Max Range**: The distance, in meters, where the effect is completely gone.
+
 ### Emission
 Enabled with the **Emission** checkbox. Emission adds color after all lighting calculations, so the surface appears to glow.
 - **Global Illumination**: Whether the emission lights up the surrounding scene when lighting is baked or calculated in realtime (`Realtime`, `Baked`, or `None`).
@@ -90,22 +106,6 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
   - **Audio Link Meta Pass**: Also applies AudioLink to the emission used for realtime global illumination, so the light cast onto the scene reacts to the music too. Enable it only if you're using realtime GI.
 - **Color**: The emission map, HDR color, and strength. The map is multiplied by the color and strength.
 - **Mask** *(not in Mobile)*: Limits where emission appears, with a channel selector. Darker areas reduce the emission; lighter areas keep it.
-
-### Packed Channels & Strengths *(Packed Metallic)*
-- **Metallic Channel**: Which channel of the packed map holds metallic.
-- **Roughness Channel** (or **Smoothness Channel**): Which channel holds roughness.
-- **Occlusion Channel**: Which channel holds occlusion.
-- **Height Channel** *(with Packed Height)*: Which channel holds height.
-- **Metallic Strength**: Multiplies the packed metallic value.
-- **Roughness Strength** (or **Smoothness Strength**): Multiplies the packed roughness value.
-- **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
-- **Height Strength** *(with Packed Height)*: How deep the parallax effect is.
-- **Height Samples** *(with Packed Height)*: How many steps are used to trace the height, from 1 to 16 (8 by default). More samples look smoother but cost more.
-- **Refinement Steps** *(Coming in the v2.0 update)*: With Packed Height. Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. Steps too small to see, like on distant surfaces or ones seen head-on, are skipped, so the value is a maximum and higher values mostly cost up close at sharp angles. From 0 to 8 (4 by default).
-- **Height Offset** *(with Packed Height)*: Moves the whole height map up or down.
-- **Height Falloff** *(Coming in the v2.0 update)*: With Packed Height. Fades the height effect out with distance, which helps performance in large environments.
-  - **Min Range**: The distance, in meters, where the fade begins.
-  - **Max Range**: The distance, in meters, where the effect is completely gone.
 
 ### UVs
 - **UV Set**: Which coordinates the primary textures use.
