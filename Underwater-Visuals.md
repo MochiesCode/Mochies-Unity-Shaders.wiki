@@ -86,7 +86,7 @@ Their pattern, color, strength, contrast, fade distance, directionality, light d
 ## Fog
 
 Fills the view with colored fog that thickens with distance from the viewer. It covers everything behind it, including the sky. *Coming in the v2.0 update:* With a [Surface Material](#surface-material) picked, only the water fogs, so what's seen up through the surface, like the sky, only gets as much fog as the water in front of it. Close under the surface it stays clear, and it thickens the deeper the viewer is and the lower the angle they look up at the surface, since there's more water in the way.
-- **Color**: The color of the fog. *Coming in the v2.0 update:* With a [Surface Material](#surface-material) picked, it's the water's [Depth Fog](Water-Shader#depth-fog) color times its **Brightness**, and it isn't shown here.
-- **Opacity**: How opaque the fog gets at full thickness. At 1, anything past the Radius is completely hidden.
+- **Color**: The color of the fog. *Coming in the v2.0 update:* Its alpha sets how opaque the fog gets at full thickness, replacing **Opacity**. With a [Surface Material](#surface-material) picked, it's the water's [Depth Fog](Water-Shader#depth-fog) color, alpha included, times its **Brightness**, and it isn't shown here.
+- **Opacity**: How opaque the fog gets at full thickness. At 1, anything past the Radius is completely hidden. *Coming in the v2.0 update:* Replaced by the alpha of **Color**.
 - **Radius**: The distance from the viewer, in meters, at which the fog reaches full thickness.
 - **Fade**: How far before the Radius the fog starts, in meters. Objects closer than Radius minus Fade are clear of fog.
