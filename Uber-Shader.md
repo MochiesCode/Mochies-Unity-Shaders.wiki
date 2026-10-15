@@ -238,6 +238,7 @@ Used when the world has no realtime light. The shader builds its lighting from t
   - **Intersection (L)**: How close a ray must pass to a surface to count as a hit during the initial search. Larger values find more reflections but can cause artifacts.
   - **Intersection (S)**: How close a ray must pass to a surface during the refinement steps. Smaller values are more precise.
   - **Edge Fade**: How far from the edge of the screen SSR fades out, masking edges with no screen information.
+  - **Enable in VR** *(Coming in the v2.0 update)*: Whether SSR is also used for VR players. Turn it off to save performance in VR. When it's off, it's also left out of mirrors for VR players.
 
 SSR requires a render queue of **2501** or above and can only be used on **one material per scene or avatar**. It's *very* expensive, so use it sparingly.
 

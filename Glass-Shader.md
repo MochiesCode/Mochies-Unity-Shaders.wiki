@@ -55,6 +55,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 - **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
+  - **Enable in VR** *(Coming in the v2.0 update)*: Whether screen space reflections are also used for VR players. Turn it off to save performance in VR. When it's off, they're also left out of mirrors for VR players.
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
 - **Specular Antialiasing**: Increases the roughness where the mesh's surface curves sharply, to hide sparkly artifacts from specular lighting. The value sets its strength. Since roughness also drives the blur, this can blur the view through those areas.
 
