@@ -126,6 +126,7 @@
 - [Blur](Underwater-Visuals#blur)
 - [Caustics](Underwater-Visuals#caustics)
 - [God Rays](Underwater-Visuals#god-rays)
+- [Normal Maps](Underwater-Visuals#normal-maps)
 - [Fog](Underwater-Visuals#fog)
 
 </details>
