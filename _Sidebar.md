@@ -121,6 +121,7 @@
 <details>
 <summary><a href="Underwater-Visuals">Underwater Visuals</a></summary>
 
+- [Surface Material](Underwater-Visuals#surface-material)
 - [Base](Underwater-Visuals#base)
 - [Blur](Underwater-Visuals#blur)
 - [Caustics](Underwater-Visuals#caustics)
