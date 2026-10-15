@@ -209,16 +209,22 @@ Sways the mesh using scrolling noise, for foliage, flags, and fabric. Each wind 
 
 *Standard only.*
 
-Simulates light passing through thin or translucent materials like leaves, wax, skin, and fabric, so they glow when lit from behind. It uses the main directional light and ambient lighting.
+Simulates light passing through thin or translucent materials like leaves, wax, skin, and fabric, so they glow when lit from behind. It uses the main directional light and ambient lighting. *Coming in the v2.0 update:* Point and spot lights shine through too, light probes and [Light Volumes](#light-volumes) provide the baked and ambient light coming from behind, and metallic areas don't let light through.
 
-- **Thickness Map**: How thick the surface is. White is thick and blocks light; black is thin and lets light through. The value is a power that sharpens or softens the map.
-- **Subsurface Color**: The color of light that passes through the surface.
+- **Thickness Map**: How thick the surface is. White is thick and blocks light; black is thin and lets light through. The value is a power that sharpens or softens the map. *Coming in the v2.0 update:* Thin areas also get more wrapping.
+- **Subsurface Color**: The color of light that passes through the surface. *Coming in the v2.0 update:* It also colors the light that **Wrapping** carries into the shadowed side, while the lit side keeps the base color.
 - **Base Color Tint**: Tints the scattered light with the base color, so it matches the surface.
+- **Wrapping** *(Coming in the v2.0 update)*: Renamed from **Wrapping Factor**, which only dimmed the direct light. Lets light wrap around into the shadowed side for a softer falloff, like light spreading inside wax, skin, or marble. It applies to realtime lights, lightmaps, and light probes alike, and doesn't add light overall: the brightest areas dim slightly as the light spreads past where it would normally stop. 0.25 by default; existing materials keep their value.
 - **Direct Strength**: The brightness of light shining through from behind.
-- **Indirect Strength**: A constant amount of scattering added regardless of the light's direction, for a softer, always-present glow.
-- **Power**: How closely the viewer has to look toward the light to see the glow. Higher values give a tighter, more focused glow.
-- **Distance**: How much the surface's normals bend the light passing through. Higher values spread the glow across more of the surface.
-- **Wrapping Factor**: Lets light wrap further around the surface into the shadowed side, for a softer shading falloff on thin areas.
+- **Indirect Strength**: A constant amount of scattering added regardless of the light's direction, for a softer, always-present glow. *Coming in the v2.0 update:* The brightness of the baked and ambient light shining through from behind, from light probes and Light Volumes. Up to 1, and 0.5 by default. Existing materials keep their value, and it used to default to 0, so raise it to see the light from behind.
+- **Shadow Strength** *(Coming in the v2.0 update)*: How much realtime shadows block the light passing through, and the light that wrapping spreads into the shadowed side. Closed meshes lit from behind are in their own shadow, so at 1 they only let light through where they don't shadow themselves. Lower it to let the light through them, at the cost of light also leaking through other objects' shadows.
+- **Directionality** *(Coming in the v2.0 update)*: How the light passing through spreads. At 0 it glows the same from every angle, like paper, cloth, or leaves. At 1 it only shows when looking toward the light through the surface, which is how it always worked before. 0.5 by default; existing materials are set to 1 so they keep their look.
+- **Power**: How closely the viewer has to look toward the light to see the glow. Higher values give a tighter, more focused glow. *Coming in the v2.0 update:* Only shown when Directionality is above 0.
+- **Distortion**: How much the surface's normals bend the light passing through. Higher values pull the glow away from the parts of the surface facing you and toward its edges. *Coming in the v2.0 update:* renamed from **Distance**, and only shown when Directionality is above 0.
+
+**Baked lighting** *(Coming in the v2.0 update)*: Lightmaps only store the light reaching the front of a surface, so lightmapped objects take the light from behind from the scene's Light Volumes. Without Light Volumes, the lightmap's own color stands in for it. Thin, single-sided meshes like leaf cards look better lit by light probes or Light Volumes than lightmapped. Bakery can also bake the effect into lightmaps: its Lightmap Group's **Subsurface scattering** setting bakes light passing through closed meshes with real thickness (a flat plane won't work), and **Backface GI** passes light through thin surfaces like leaves into the bounced lighting. When you use Bakery's subsurface scattering, lower **Indirect Strength** so the light from behind isn't added twice.
+
+On double-sided meshes (**Culling** set to `Off`), turn on **Flip Normals on Backfaces** in [Render Settings](#render-settings) so the back faces scatter light from the correct side.
 
 ## Rain
 
