@@ -13,7 +13,7 @@ Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Pr
 
 - **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
   - `Unity Standard`: The default. Matches Unity's Standard shader.
-  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, most noticeably on rough water. Reflections also dim everything beneath them, like the view through the water and foam, so glancing angles show more reflection and less of what's below the surface. It also darkens reflections and Bakery lightmap highlights in dimly lit areas (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
+  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Shading Model. Its fresnel is less intense at glancing angles, most noticeably on rough water. Reflections also dim everything beneath them, like the view through the water and foam, so glancing angles show more reflection and less of what's below the surface. It also darkens reflections and Bakery lightmap highlights in dimly lit areas (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
 - **Blending Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v1.78 update:* only `Opaque` water casts shadows, since the shadow can't be transparent. *Coming in the v2.0 update:* renamed from **Transparency Mode**.
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.

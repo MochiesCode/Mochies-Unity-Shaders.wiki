@@ -50,7 +50,7 @@ Nothing changes until you click **Apply Changes** at the bottom of the window. S
 
 #### Specularity Settings
 Matches the [Specularity](Standard-Shader#specularity) and [Shader Variant](Standard-Shader#shader-variant) settings.
-- **Shading Model**: The **Specular Model**: `Unity Standard` or `Google Filament`.
+- **Shading Model**: `Unity Standard` or `Google Filament`.
 - **Reflections**: Turns **Environment Reflections** `On` or `Off`.
 - **Specular Highlights**: Turns realtime **Specular Highlights** `On` or `Off`.
 

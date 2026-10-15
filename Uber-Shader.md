@@ -18,17 +18,17 @@ The X variants are more expensive than the non-X versions by default. If you don
 The **Standard** button in this section's header applies preset values that visually match Unity's Standard shader: smooth directional ambient lighting, environment reflections, and GGX specular highlights.
 
 - **Shading**: Enables or disables all lighting and shading. With it off, the material is unlit and shows its colors at full brightness, which can give a huge performance boost if you aren't using any shading features. The **Textures** and **Shading** sections only appear while it's on.
+- **Mirror Behavior**: How the material appears in VRChat mirrors.
+  - `Default`: Displays normally everywhere.
+  - `Only Reflection`: Only displays the material in mirror reflections. Useful for things only you should see in a mirror.
+  - `Textured Reflection`: Displays an alternative base color texture in mirror reflections.
+  - `No Reflection`: Only displays the material outside of mirror reflections.
 - **Blending Mode**: How the material handles transparency.
   - `Opaque`: The default. The surface is fully solid and ignores alpha.
   - `Cutout`: Pixels with alpha below **Cutout** are removed, giving hard-edged holes. Edges are smoothed with alpha to coverage when MSAA is on.
   - `Dithered`: Removes pixels in a fine dither pattern based on alpha, which mimics the semi-transparency of Fade while still sorting correctly like Cutout.
   - `Fade`: Smooth transparency that fades everything, including reflections and highlights, based on alpha.
   - `Transparent`: Smooth transparency that keeps reflections and specular highlights visible on transparent areas, so it behaves like real glass.
-- **Mirror Behavior**: How the material appears in VRChat mirrors.
-  - `Default`: Displays normally everywhere.
-  - `Only Reflection`: Only displays the material in mirror reflections. Useful for things only you should see in a mirror.
-  - `Textured Reflection`: Displays an alternative base color texture in mirror reflections.
-  - `No Reflection`: Only displays the material outside of mirror reflections.
 - **Alpha Source** *(non-opaque modes)*: Where transparency comes from.
   - `Base Color Alpha`: The alpha channel of the base color texture.
   - `Alpha Mask`: A separate alpha mask texture, set in [Base](#base).

@@ -12,9 +12,13 @@ Create a material with **Assets > Create > Material (Mochie Standard / Standard 
 
 ## Shader Variant
 
-- **Specular Model**: The lighting model used for reflections and specular highlights.
+- **Shading Model**: The lighting model used for reflections and specular highlights.
   - `Unity Standard`: Matches Unity's Standard shader, so materials look the way artists expect from Unity.
   - `Google Filament`: Google's physically based model. Its fresnel is less intense at glancing angles, and it calculates specular occlusion automatically from the lighting, so reflections darken naturally in shadowed and occluded areas.
+- **Smoothness Mode**: Treats roughness maps and values as smoothness instead, where white is smooth and black is rough. Useful for textures made for Unity's Standard shader, which uses smoothness.
+- **Triplanar Coordinates** *(when a sampling mode is Triplanar)*: Which space triplanar textures are projected in.
+  - `Local`: Textures stick to the object and move with it.
+  - `World`: Textures are projected in world space, so they stay seamless across separate objects but slide across an object when it moves.
 - **Blending Mode**: How the surface handles transparency.
   - `Opaque`: The default. The surface is fully solid and ignores alpha.
   - `Cutout`: Pixels with alpha below **Alpha Cutoff** are removed, giving hard-edged holes, like leaves or chain-link fences. Edges are smoothed with alpha to coverage when MSAA is on.
@@ -24,10 +28,6 @@ Create a material with **Assets > Create > Material (Mochie Standard / Standard 
   - `Base Color Alpha`: The alpha channel of the Base Color texture, multiplied by the color's alpha.
   - `Alpha Mask`: A separate texture, set in Primary Textures.
   - `Vertex Color Alpha`: The alpha of the mesh's vertex colors, so transparency can be painted onto the mesh.
-- **Smoothness Mode**: Treats roughness maps and values as smoothness instead, where white is smooth and black is rough. Useful for textures made for Unity's Standard shader, which uses smoothness.
-- **Triplanar Coordinates** *(when a sampling mode is Triplanar)*: Which space triplanar textures are projected in.
-  - `Local`: Textures stick to the object and move with it.
-  - `World`: Textures are projected in world space, so they stay seamless across separate objects but slide across an object when it moves.
 - **Mip Map Rescaling** *(Cutout only)*: Keeps cutout surfaces from thinning out and disappearing at a distance, a common problem where lower-resolution mip maps blur the alpha until it falls below the cutoff.
   - **Mip Map Scale**: How strongly alpha is boosted at a distance. Raise it if distant foliage still thins out; lower it if distant cutouts look too thick.
 - **Alpha Cutoff** *(Cutout only)*: The alpha threshold. Pixels below this value are removed.

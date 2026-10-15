@@ -4,7 +4,10 @@ The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface b
 
 - **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
   - `Unity Standard`: The default. Matches Unity's Standard shader.
-  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, and it darkens reflections and Bakery lightmap highlights in dimly lit and occluded areas automatically (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
+  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Shading Model. Its fresnel is less intense at glancing angles, and it darkens reflections and Bakery lightmap highlights in dimly lit and occluded areas automatically (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
+- **Layer Blending Source**: Where the layer blend values come from. The red, green, and blue values control how much of Layers 1, 2, and 3 show, in that order, each drawn on top of the layers before it. Wherever all three are black, only the Base Layer shows.
+  - `Vertex Color`: The mesh's vertex colors, so layers can be painted directly onto the mesh with a vertex painting tool.
+  - `Mask Texture`: A texture mapped with the mesh's first UV set.
 - **Blending Mode** *(Coming in the v2.0 update)*: How the surface handles transparency. Realtime shadows follow the alpha: Cutout's have the same holes, and Fade and Transparent cast dithered shadows that let some light through.
   - `Opaque`: The default. The surface is fully solid and ignores alpha.
   - `Cutout`: Pixels with alpha below **Alpha Cutoff** are removed, giving hard-edged holes. Edges are smoothed with alpha to coverage when MSAA is on.
@@ -13,9 +16,6 @@ The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface b
 - **Alpha Source** *(Coming in the v2.0 update)*: With Cutout, Fade, or Transparent. Where transparency comes from.
   - `Base Color Alpha`: The alpha of each layer's Base Color texture, multiplied by its color's alpha and blended between the layers like their colors.
   - `Layer Blending Alpha`: The alpha channel of the Layer Blending Source: the vertex colors' alpha, or the mask's alpha channel. Lets transparency be painted or masked separately from the layers.
-- **Layer Blending Source**: Where the layer blend values come from. The red, green, and blue values control how much of Layers 1, 2, and 3 show, in that order, each drawn on top of the layers before it. Wherever all three are black, only the Base Layer shows.
-  - `Vertex Color`: The mesh's vertex colors, so layers can be painted directly onto the mesh with a vertex painting tool.
-  - `Mask Texture`: A texture mapped with the mesh's first UV set.
 - **Mask (RGBA)** *(Mask Texture)*: The blend mask, with tiling and offset.
   - **Bicubic Sampling**: Samples the mask with bicubic filtering, which smooths out the blocky edges of low resolution masks.
 - **Mip Map Rescaling** *(Coming in the v2.0 update)*: With Cutout. Keeps cutout surfaces from thinning out and disappearing at a distance, where lower resolution mip maps blur the alpha until it falls below the cutoff. Vertex colors have no mip maps, so it does nothing with Layer Blending Alpha from vertex colors.

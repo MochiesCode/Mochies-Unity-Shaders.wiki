@@ -23,6 +23,10 @@ Every effect section has these settings. They control how strongly the effect is
 
 *Coming in the v2.0 update:* these settings move here from [General](#general).
 
+- **VRC Handheld Camera**: Controls whether the effect shows up in VRChat's handheld camera.
+  - `Show in Camera`: The effect appears in the camera as normal.
+  - `Hide in Camera`: The effect is hidden from the camera, so photos and streams don't capture it.
+  - `Camera Only`: The effect only appears in the camera, not in the player's own view.
 - **Blending Mode**: How the effect's result combines with what's already on screen.
   - `Opaque`: Replaces the screen with the processed image. Each effect's own falloff controls how strong it is.
   - `Alpha`: Blends the processed image over the screen using **Opacity**.
@@ -32,10 +36,6 @@ Every effect section has these settings. They control how strongly the effect is
   - `Multiply`: Multiplies the screen by the processed image, darkening it.
   - `Multiply 2x`: Multiplies the screen by double the processed image, which increases contrast: darker areas get darker and brighter areas get brighter.
 - **Opacity** *(non-opaque modes)*: How strongly the result is blended over the screen.
-- **VRC Handheld Camera**: Controls whether the effect shows up in VRChat's handheld camera.
-  - `Show in Camera`: The effect appears in the camera as normal.
-  - `Hide in Camera`: The effect is hidden from the camera, so photos and streams don't capture it.
-  - `Camera Only`: The effect only appears in the camera, not in the player's own view.
 
 ## General
 
