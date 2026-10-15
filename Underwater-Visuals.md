@@ -17,7 +17,7 @@ The material slot beside the header, at the top of the inspector.
   - **Texture coordinates**: The water needs world space texture coordinates across XZ, or UVs that lie flat across it, like Unity's Plane.
   - **Shadows**: The object's lightmap (or shadowmask), the same way the water's own [God Rays](Water-Shader#god-rays) use it, so its lightmap UVs need to be in one piece. Without a lightmap, realtime shadows are used like the water does.
 
-  If something's wrong, a warning under the header says what. Everything is copied into this material whenever either material's inspector is open or edited, after a lightmap bake, when entering Play mode, and before a VRChat upload, which also makes any caustics maps the water's normal maps are missing. Bakery bakes don't trigger it, but the next upload or opening this material does.
+  If something's wrong, a warning under the header says what. Everything is copied into this material whenever either material's inspector is open or edited, when the water or underwater object is moved, resized, or otherwise edited in the scene (undo and redo included), after a lightmap bake, when entering Play mode, and before a VRChat upload, which also makes any caustics maps the water's normal maps are missing. Bakery bakes don't trigger it, but the next upload or opening this material does.
 
 ## Base
 
