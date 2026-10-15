@@ -11,7 +11,7 @@ A ready-made **Underwater** prefab is in `Assets/Mochie/Unity/Prefabs`, alongsid
 *Coming in the v2.0 update.*
 
 The material slot beside the header, at the top of the inspector.
-- **Surface Material**: The [Water](Water-Shader) material of the water this effect is under. `Normal Maps` [caustics](#caustics) and [God Rays](#god-rays) follow it: they use its normal maps, light direction, and caustics and god rays settings, so they're the same light the water shows from above. Neither shows until a water is picked. The rest comes from the object in the open scene that uses the material (if several do, the one whose area this object's position is in, or the nearest):
+- **Surface Material**: The [Water](Water-Shader) material of the water this effect is under, which sets the effect up to match it. The [caustics](#caustics) are the water's own, on the same spots on the ground as the ones it shows from above, and the [fog](#fog) takes its depth fog color. `Normal Maps` caustics and [God Rays](#god-rays) also use its normal maps, light direction, and god rays settings, so they're the same light the water shows from above. Neither of those two shows until a water is picked. The rest comes from the object in the open scene that uses the material (if several do, the one whose area this object's position is in, or the nearest):
   - **Surface**: The top of the object's bounds, so the water should be flat. Its waves don't move it. The [Fog](#fog) and Depth of Field [blur](#blur) stop at it too, so what's seen up through the surface, like the sky, is only as fogged and blurred as the water in front of it. The whole effect hides once the viewer is more than 0.1 m above it, the same way it does outside the **Falloff** box.
   - **Area**: The object's bounds across X and Z, which the **Falloff** box covers.
   - **Texture coordinates**: The water needs world space texture coordinates across XZ, or UVs that lie flat across it, like Unity's Plane.
@@ -48,7 +48,7 @@ Blurs the view and applies the tint and hue settings below. The tint and hue set
 
 ## Caustics
 
-Projects moving light patterns onto everything around the viewer, like sunlight filtering down through the surface. They're added on top of the scene, fade out with distance, and don't appear on the sky. *Coming in the v2.0 update:* `Normal Maps` caustics are multiplied in instead, and only light what's under the water's surface.
+Projects moving light patterns onto everything around the viewer, like sunlight filtering down through the surface. They're added on top of the scene, fade out with distance, and don't appear on the sky. *Coming in the v2.0 update:* `Normal Maps` caustics are multiplied in instead, and only light what's under the water's surface. With a [Surface Material](#surface-material) picked, the caustics are the water's [Caustics](Water-Shader#caustics): its style and every setting but **Range** and **Fade** come from the water, scaled so the pattern lands on the same spots seen from above and below the surface. Only Range and Fade show here then. When the water's caustics are off, these are too. The water's **Depth Fade** doesn't carry over, and its `Flipbook` caustics are added here even with **Blending** set to `Overlay`.
 
 - **Style**: How the caustics are generated.
   - `Voronoi`: Procedural, generated in the shader. No texture needed.
@@ -86,7 +86,7 @@ Their pattern, color, strength, contrast, fade distance, directionality, light d
 ## Fog
 
 Fills the view with colored fog that thickens with distance from the viewer. It covers everything behind it, including the sky. *Coming in the v2.0 update:* With a [Surface Material](#surface-material) picked, only the water fogs, so what's seen up through the surface, like the sky, only gets as much fog as the water in front of it. Close under the surface it stays clear, and it thickens the deeper the viewer is and the lower the angle they look up at the surface, since there's more water in the way.
-- **Color**: The color of the fog.
+- **Color**: The color of the fog. *Coming in the v2.0 update:* With a [Surface Material](#surface-material) picked, it's the water's [Depth Fog](Water-Shader#depth-fog) color times its **Brightness**, and it isn't shown here.
 - **Opacity**: How opaque the fog gets at full thickness. At 1, anything past the Radius is completely hidden.
 - **Radius**: The distance from the viewer, in meters, at which the fog reaches full thickness.
 - **Fade**: How far before the Radius the fog starts, in meters. Objects closer than Radius minus Fade are clear of fog.
