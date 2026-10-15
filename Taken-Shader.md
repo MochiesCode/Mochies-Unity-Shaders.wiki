@@ -77,7 +77,7 @@ Enabled with its toggle. Animated patches of noise that replace the surface colo
 
 ## Dissolve
 
-Enabled with its toggle. Dissolves the mesh away with a pattern.
+Enabled with its toggle. Requires a non-opaque blending mode. Dissolves the mesh away with a pattern.
 - **Dissolve Map**: The dissolve pattern (red channel). Darker areas dissolve first. Includes tiling and offset.
 - **Strength**: The dissolve amount. At 0 the mesh is whole; at 1 it's gone.
 - **Rim Brightness**: The brightness of the glowing edge along the dissolve.
