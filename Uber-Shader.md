@@ -277,15 +277,17 @@ Two matcap layers: **Primary Matcap** and **Secondary Matcap**. A matcap is a te
 - **No Depth in VR**: Uses the center point between the eyes for the matcap in VR, so both eyes see the same image instead of slightly different ones.
 
 ### Subsurface Scattering
-Simulates light passing through thin or translucent areas like ears, fingers, and fabric, so they glow when lit from behind.
-- **Thickness Map**: How thick the surface is. White is thick and blocks light; black is thin and lets light through. The value is a power that sharpens or softens the map.
-- **Color**: The color of scattered light, with an optional texture.
-  - **Base Color Tint**: Tints the scattered light with the base color.
+Simulates light passing through thin or translucent areas like ears, fingers, and fabric, so they glow when lit from behind. *Coming in the v2.0 update:* Vertex lights shine through too, point and spot lights fade out with distance instead of filling a hard-edged area around them, the ambient light from light probes shines through from behind, and metallic areas don't let light through.
+- **Thickness Map**: How thick the surface is. White is thick and blocks light; black is thin and lets light through. The value is a power that sharpens or softens the map. *Coming in the v2.0 update:* Thin areas also get more wrapping.
+- **Color**: The color of scattered light, with an optional texture. *Coming in the v2.0 update:* It also colors the light that **Wrapping** carries into the shadowed side, while the lit side keeps the base color.
+  - **Base Color Tint**: Tints the scattered light with the base color. *Coming in the v2.0 update:* When it's off, realtime lights no longer tint the scattered light with the base color anyway, so turn it on if your material relied on that.
+- **Wrapping** *(Coming in the v2.0 update)*: Renamed from **Wrapping Factor**, which had no effect. Lets light wrap around into the shadowed side, like light spreading inside wax, skin, or marble: the shadow's edge moves back, and the band it uncovers takes on the scattered light's color. It moves the edge of the [Shadows](#shadows) **Mode**, so it needs `Manual Blend` or `Ramp`, and it also softens light probe shading when **Spherical Harmonics** is above 0. 0.25 by default; existing materials are set to 0 so they keep their look.
 - **Direct Strength**: The brightness of light shining through from behind.
-- **Indirect Strength**: A constant amount of scattering added regardless of the light's direction, for a softer, always-present glow.
-- **Power**: How closely the viewer has to look toward the light to see the glow. Higher values give a tighter glow.
-- **Normal Strength**: How much the surface's normals bend the light passing through. Higher values spread the glow across more of the surface.
-- **Wrapping Factor**: How far light wraps around the surface into the shadowed side.
+- **Indirect Strength**: A constant amount of scattering added regardless of the light's direction, for a softer, always-present glow. *Coming in the v2.0 update:* The brightness of the ambient light shining through from behind, from light probes, scaled by the lighting's **Indirect Intensity**. Up to 1, and 0.5 by default. Existing materials keep their value, and it used to default to 0, so raise it to see the light from behind.
+- **Shadow Strength** *(Coming in the v2.0 update)*: How much realtime shadows block the light passing through, and the light that wrapping spreads into the shadowed side. Closed meshes lit from behind are in their own shadow, so at 1 they only let light through where they don't shadow themselves. Lower it to let the light through them, at the cost of light also leaking through other objects' shadows. Only applies where the material receives realtime shadows: with a shadow **Mode** other than `Off`, and for directional lights only with **Directional Light Shadows** on. Existing materials are set to 0, since the light used to pass through shadows.
+- **Directionality** *(Coming in the v2.0 update)*: How the light passing through spreads. At 0 it glows the same from every angle, like paper, cloth, or leaves. At 1 it only shows when looking toward the light through the surface, which is how it always worked before. 0.5 by default; existing materials are set to 1 so they keep their look.
+- **Power**: How closely the viewer has to look toward the light to see the glow. Higher values give a tighter glow. *Coming in the v2.0 update:* Only shown when Directionality is above 0.
+- **Distortion**: How much the surface's normals bend the light passing through. Higher values pull the glow away from the parts of the surface facing you and toward its edges. *Coming in the v2.0 update:* Renamed from **Normal Strength**, and only shown when Directionality is above 0.
 
 ### Basic Rim
 A glow around the edges of the mesh, facing away from the viewer.
@@ -319,7 +321,7 @@ Shows a distorted view of what's behind the mesh, like looking through glass or 
 - **Dissolve Mask**: A texture that limits the refraction, with tiling, offset, and scrolling. The value is a threshold: areas of the mask darker than it refract, so raising it spreads the refraction.
 
 ### Iridescence
-A shifting rainbow sheen on reflections and specular highlights, like soap bubbles or oil. It only appears on metallic areas.
+A shifting rainbow sheen on reflections and specular highlights, like soap bubbles or oil. It only appears on metallic areas. *Coming in the v2.0 update:* With the `Specular` and `Specular (Alpha Smoothness)` workflows, it appears where the specular color is bright.
 - **Mode**:
   - `Hue Shift`: Shifts the hue of reflections based on viewing angle.
   - `Color Ramp`: Colors reflections using a ramp texture based on viewing angle.
@@ -600,7 +602,7 @@ Overlays the mesh's wireframe.
 - **Invisible**: Hides the mesh entirely. Useful for toggling visibility with an animation.
 
 ### Near Clipping
-- **Enable**: Clips pixels closer to the camera than the specified range. Useful for keeping your own head or hair out of view in first person. Doesn't apply in mirrors.
+- **Enable**: Clips pixels closer to the camera than the specified range. Useful for keeping your own head or hair out of view in first person. Doesn't apply in mirrors. *Coming in the v2.0 update:* An animation can turn it off, but turning it on only works if it's already on in the material.
 - **Mask**: Limits which areas get clipped. White areas clip; black areas never do.
 - **Range**: The clipping distance from the camera, in meters.
 
