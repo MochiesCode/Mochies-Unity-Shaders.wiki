@@ -1,13 +1,28 @@
 The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface blending shader for **worlds**. It blends up to four PBR layers across a single mesh using vertex colors or a mask texture, with height-based blending, parallax occlusion mapping, rain, and puddles. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
 
-## Layer Blending Source
+## Shader Variant
 
-At the top of the inspector. The red, green, and blue values of the blending source control how much of Layers 1, 2, and 3 show, in that order, each drawn on top of the layers before it. Wherever all three are black, only the Base Layer shows.
-- **Layer Blending Source**: Where the blend values come from.
+- **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
+  - `Unity Standard`: The default. Matches Unity's Standard shader.
+  - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, and it darkens reflections and Bakery lightmap highlights in dimly lit and occluded areas automatically (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
+- **Blending Mode** *(Coming in the v2.0 update)*: How the surface handles transparency. Realtime shadows follow the alpha: Cutout's have the same holes, and Fade and Transparent cast dithered shadows that let some light through.
+  - `Opaque`: The default. The surface is fully solid and ignores alpha.
+  - `Cutout`: Pixels with alpha below **Alpha Cutoff** are removed, giving hard-edged holes. Edges are smoothed with alpha to coverage when MSAA is on.
+  - `Fade`: Smooth transparency that fades everything, including reflections and highlights, based on alpha.
+  - `Transparent`: Smooth transparency that keeps reflections and specular highlights visible on transparent areas, so it behaves like real glass.
+- **Alpha Source** *(Coming in the v2.0 update)*: With Cutout, Fade, or Transparent. Where transparency comes from.
+  - `Base Color Alpha`: The alpha of each layer's Base Color texture, multiplied by its color's alpha and blended between the layers like their colors.
+  - `Layer Blending Alpha`: The alpha channel of the Layer Blending Source: the vertex colors' alpha, or the mask's alpha channel. Lets transparency be painted or masked separately from the layers.
+- **Layer Blending Source**: Where the layer blend values come from. The red, green, and blue values control how much of Layers 1, 2, and 3 show, in that order, each drawn on top of the layers before it. Wherever all three are black, only the Base Layer shows.
   - `Vertex Color`: The mesh's vertex colors, so layers can be painted directly onto the mesh with a vertex painting tool.
   - `Mask Texture`: A texture mapped with the mesh's first UV set.
 - **Mask (RGBA)** *(Mask Texture)*: The blend mask, with tiling and offset.
   - **Bicubic Sampling**: Samples the mask with bicubic filtering, which smooths out the blocky edges of low resolution masks.
+- **Mip Map Rescaling** *(Coming in the v2.0 update)*: With Cutout. Keeps cutout surfaces from thinning out and disappearing at a distance, where lower resolution mip maps blur the alpha until it falls below the cutoff. Vertex colors have no mip maps, so it does nothing with Layer Blending Alpha from vertex colors.
+  - **Mip Map Scale**: How strongly alpha is boosted at a distance. Raise it if distant cutouts still thin out; lower it if they look too thick.
+- **Alpha Cutoff** *(Coming in the v2.0 update)*: With Cutout. The alpha threshold. Pixels below this value are removed.
+
+**Mobile** *(Coming in the v2.0 update)*: Cutout can be *extremely* expensive on mobile platforms. Avoid it there if at all possible.
 
 ## Base Layer
 
@@ -58,16 +73,18 @@ The same settings as [Layer 1](#layer-1-r), controlled by the blue channel and d
 
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution. They don't render on mobile platforms like Quest, where the material keeps its usual render queue and has no grab pass.
+- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution. Opaque and Cutout materials move to render queue 2501 instead of 3000, right after opaque objects. They don't render on mobile platforms like Quest, where the material keeps its usual render queue and has no grab pass.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information. At 0 the edges are hard.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
   - **Enable in VR**: Whether SSR is also used for VR players.
-- **Fresnel**: The Fresnel effect changes the behavior of specularity (reflections and specular highlights) based on viewing angle. Reflections are more visible on surfaces when viewed from a sharp angle. The value sets its strength. When off, reflections are equally strong from every angle.
-- **Specular Occlusion**: Uses shadows from either realtime directional lights or baked lightmaps to occlude reflections and specular highlights, so shaded areas don't reflect as brightly as lit ones. The value sets its strength. On lightmapped surfaces, it's based on the lightmap and also affects Bakery and light volume highlights. On other surfaces, it's based on realtime shadows and only affects reflections.
+- **Fresnel**: The Fresnel effect changes the behavior of specularity (reflections and specular highlights) based on viewing angle. Reflections are more visible on surfaces when viewed from a sharp angle. The value sets its strength. When off, reflections are equally strong from every angle. *Coming in the v2.0 update:* Only with the Unity Standard shading model.
+- **Specular Occlusion**: Uses shadows from either realtime directional lights or baked lightmaps to occlude reflections and specular highlights, so shaded areas don't reflect as brightly as lit ones. The value sets its strength. On lightmapped surfaces, it's based on the lightmap and also affects Bakery and light volume highlights. On other surfaces, it's based on realtime shadows and only affects reflections. *Coming in the v2.0 update:* Only with the Unity Standard shading model. Google Filament uses Indirect and Realtime Specular Occlusion instead.
   - **Lightmap Tint**: A color multiplied into the lightmap-based occlusion, which tints the reflections it affects.
   - **Lightmap Brightness**: Multiplies the lightmap before it's used as occlusion. Higher values mean only darker areas of the lightmap occlude reflections.
   - **Lightmap Contrast**: Adjusts the contrast of the lightmap before it's used as occlusion. Higher values separate lit and shadowed areas more sharply.
   - **Lightmap HDR**: Blends toward a gamma-expanded version of the lightmap, which darkens its midtones so shadows occlude more strongly.
+- **Indirect Specular Occlusion** *(Google Filament shading model)* *(Coming in the v2.0 update)*: How much baked lighting darkens reflections, from lightmaps, light probes, and light volumes. Low values only affect the darkest spots, while higher values darken reflections in brighter areas too.
+- **Realtime Specular Occlusion** *(Google Filament shading model)* *(Coming in the v2.0 update)*: How much the realtime directional light darkens reflections in its shadows and where the surface faces away from it. Has no effect without a realtime directional light.
 - **Global Roughness**: Multiplies the roughness of every layer.
 - **Contact Hardening**: Sharpens reflections at points of contact between box reflection probe bounds and geometry. Only affects box projected reflection probes.
 
@@ -107,7 +124,7 @@ Only appears when AreaLit is installed in your project. AreaLit adds realistic l
 - **Strength**: Brightness of AreaLit's lighting and reflections.
 - **Roughness Multiplier**: Multiplies the surface roughness used for AreaLit reflections. Higher values give blurrier reflections.
 - **Opaque Lights**: AreaLit's opaque lights option.
-- **Apply Specular Occlusion**: Also applies [Specular Occlusion](#specularity) to AreaLit's lighting. Requires Specular Occlusion to be enabled.
+- **Apply Specular Occlusion**: Also applies [Specular Occlusion](#specularity) to AreaLit's lighting. Requires Specular Occlusion to be enabled. *Coming in the v2.0 update:* With the Google Filament shading model, it applies Filament's specular occlusion instead, to AreaLit's reflections only.
 - **Mesh**: The light mesh data texture generated by AreaLit.
 - **Texture 0**, **Texture 1**, **Texture 2** (intended for indirect light), and **Texture 3+** (intended for static lights): The textures shown on the area lights. These need mip maps and trilinear filtering; the inspector offers a one-click fix.
 - **Occlusion**: A texture that darkens AreaLit's lighting, like an ambient occlusion map, with tiling and offset.
@@ -140,5 +157,9 @@ Enabled with its toggle. Replaces the material's output with the selected compon
 
 *Coming in the v2.0 update.*
 
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects. The base queue is Geometry (2000), or Transparent (3000) while Screen Space Reflections are on.
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects. The base queue comes from the blending mode: Geometry (2000) for Opaque, AlphaTest (2450) for Cutout, and Transparent (3000) for Fade and Transparent. With Screen Space Reflections on, Opaque and Cutout start from 2501 instead, right after opaque objects.
+- **Culling**: Which sides of the mesh are drawn. Back faces are shaded with the front faces' normals, so their lighting can look wrong where both sides are visible.
+  - `Off`: Renders both back and front faces at all times. Only use this if absolutely necessary.
+  - `Front`: Culls front faces, only displaying back faces.
+  - `Back`: Culls back faces, only displaying front faces.
 - **Enable GPU Instancing**: Lets many copies of the same mesh with this material render in one batch, which helps performance.

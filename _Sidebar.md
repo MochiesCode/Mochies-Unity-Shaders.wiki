@@ -154,7 +154,7 @@
 <details>
 <summary><a href="Splat-Mapping-Shader">Splat Mapping</a> 🔒</summary>
 
-- [Layer Blending Source](Splat-Mapping-Shader#layer-blending-source)
+- [Shader Variant](Splat-Mapping-Shader#shader-variant)
 - [Base Layer](Splat-Mapping-Shader#base-layer)
 - [Layer 1 (R)](Splat-Mapping-Shader#layer-1-r)
 - [Layer 2 (G)](Splat-Mapping-Shader#layer-2-g)
