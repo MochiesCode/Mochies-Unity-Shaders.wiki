@@ -1,7 +1,5 @@
 The **Corruption Shader** (`Mochie/Corruption`) eats away at the world around it. Any surface within a radius of the object's center is replaced by a view into a rotating starfield or cubemap, as if reality had been torn open, with a noisy, animated boundary and a glowing rim. It's used by the **Corruption Pool** prefab in `Assets/Mochie/Unity/Prefabs`. It reads the depth of the scene, so it requires a Depth Light prefab (found in the same folder); the Corruption Pool prefab already includes one. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`, while the Corruption Pool prefab stays in `Assets/Mochie/Unity/Prefabs`. The effect is hidden in mirrors. *Coming in the v2.0 update:* It shows in mirrors too. It doesn't render on mobile platforms like Quest.
 
-**Render Queue**, at the top of the inspector, sets when the material draws relative to other objects. It defaults to Transparent (3000).
-
 ## Background
 
 What's seen through the corrupted area.
@@ -30,3 +28,9 @@ The shape of the corrupted area.
 - **Rim Color**: The HDR color of the glow along the boundary. Its alpha sets how strong the glow is.
 - **Rim Brightness**: Multiplies the brightness of the glow.
 - **Rim Width**: How wide the boundary is. Wider boundaries fade in more softly and have a wider glow.
+
+## Render Settings
+
+*Coming in the v2.0 update:* **Render Queue** moves here from the top of the inspector.
+
+- **Render Queue**: When the material draws relative to other objects. It defaults to Transparent (3000).

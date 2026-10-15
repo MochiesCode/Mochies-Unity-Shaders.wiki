@@ -19,8 +19,6 @@ The material slot beside the header, at the top of the inspector.
 
 ## Base
 
-- **Render Queue**: When the effect draws relative to other objects. It has to draw after the water surface, which it needs for the stencil, and anything that draws after the effect isn't blurred or fogged.
-- **Stencil Reference**: Must match the [Stencil Reference](Water-Shader#render-settings) of the water's material, which keeps the caustics off the water's surface.
 - **Falloff**: Only shows the effect while the viewer is inside a box. The box follows the object's position and rotation, but not its scale. The effect switches on and off instantly as the viewer crosses the box's edges. While the object is selected, the box is drawn in the Scene view. *Coming in the v2.0 update:* with a [Surface Material](#surface-material) picked, the box is fitted to the water instead of the object: across X and Z it covers the area of the water object, its top is the water's surface, and **Depth** sets how far down it reaches. The object is scaled around its position to take in the box, so the effect stays in view anywhere inside it. Any scale you set on the object is replaced. Without a Surface Material, the top of the box is the water's surface for `Normal Maps` caustics and [God Rays](#god-rays), and with Falloff off, the surface is at the object's height.
   - **Size**: The width, height, and depth of the box in meters, along the object's local axes.
   - **Offset**: Moves the box away from the object's position, in meters, along the object's local axes.
@@ -128,3 +126,10 @@ Fills the view with colored fog that thickens with distance from the viewer. It 
 - **Opacity**: How opaque the fog gets at full thickness. At 1, anything past the Radius is completely hidden. *Coming in the v2.0 update:* replaced by the alpha of **Color**.
 - **Radius**: The distance from the viewer, in meters, at which the fog reaches full thickness.
 - **Fade**: How far before the Radius the fog starts, in meters. Objects closer than Radius minus Fade are clear of fog.
+
+## Render Settings
+
+*Coming in the v2.0 update:* these settings move here from [Base](#base).
+
+- **Render Queue**: When the effect draws relative to other objects. It has to draw after the water surface, which it needs for the stencil, and anything that draws after the effect isn't blurred or fogged.
+- **Stencil Reference**: Must match the [Stencil Reference](Water-Shader#render-settings) of the water's material, which keeps the caustics off the water's surface.

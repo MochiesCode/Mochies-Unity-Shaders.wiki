@@ -11,6 +11,7 @@
 <details>
 <summary><a href="Uber-Shader">Uber</a></summary>
 
+- [Shader Variant](Uber-Shader#shader-variant)
 - [Base](Uber-Shader#base)
 - [Textures](Uber-Shader#textures)
 - [Shading](Uber-Shader#shading)
@@ -45,6 +46,7 @@
 <details>
 <summary><a href="Taken-Shader">Taken</a> 🔒</summary>
 
+- [Shader Variant](Taken-Shader#shader-variant)
 - [Base](Taken-Shader#base)
 - [Lighting](Taken-Shader#lighting)
 - [Rim](Taken-Shader#rim)
@@ -53,6 +55,7 @@
 - [Noise Patches](Taken-Shader#noise-patches)
 - [Dissolve](Taken-Shader#dissolve)
 - [Outline](Taken-Shader#outline)
+- [Render Settings](Taken-Shader#render-settings)
 
 </details>
 
@@ -128,12 +131,14 @@
 - [God Rays](Underwater-Visuals#god-rays)
 - [Normal Maps](Underwater-Visuals#normal-maps)
 - [Fog](Underwater-Visuals#fog)
+- [Render Settings](Underwater-Visuals#render-settings)
 
 </details>
 
 <details>
 <summary><a href="Glass-Shader">Glass</a></summary>
 
+- [Shader Variant](Glass-Shader#shader-variant)
 - [Surface](Glass-Shader#surface)
 - [Specularity](Glass-Shader#specularity)
 - [Emission](Glass-Shader#emission)
@@ -180,6 +185,7 @@
 <details>
 <summary><a href="Particle-Shader">Particles</a></summary>
 
+- [Shader Variant](Particle-Shader#shader-variant)
 - [Base](Particle-Shader#base)
 - [Lighting](Particle-Shader#lighting)
 - [Filtering](Particle-Shader#filtering)
@@ -209,6 +215,7 @@
 <details>
 <summary><a href="ScreenFX-Shader">Screen FX</a></summary>
 
+- [Shader Variant](ScreenFX-Shader#shader-variant)
 - [General](ScreenFX-Shader#general)
 - [Filtering](ScreenFX-Shader#filtering)
 - [Shake](ScreenFX-Shader#shake)
@@ -216,6 +223,7 @@
 - [Blur](ScreenFX-Shader#blur)
 - [Noise](ScreenFX-Shader#noise)
 - [Audio Link](ScreenFX-Shader#audio-link)
+- [Render Settings](ScreenFX-Shader#render-settings)
 
 </details>
 
@@ -237,6 +245,7 @@
 
 - [Background](Corruption-Shader#background)
 - [Corruption](Corruption-Shader#corruption)
+- [Render Settings](Corruption-Shader#render-settings)
 
 </details>
 

@@ -11,7 +11,9 @@ The **Uber Shader** (`Mochie/Uber`) is a feature-rich shader for VRChat **avatar
 
 The X variants are more expensive than the non-X versions by default. If you don't use anything from Special Features, use the regular Uber shader instead; there's no visual difference.
 
-## Base
+## Shader Variant
+
+*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), along with the **Standard** button.
 
 The **Standard** button in this section's header applies preset values that visually match Unity's Standard shader: smooth directional ambient lighting, environment reflections, and GGX specular highlights.
 
@@ -27,15 +29,18 @@ The **Standard** button in this section's header applies preset values that visu
   - `Only Reflection`: Only displays the material in mirror reflections. Useful for things only you should see in a mirror.
   - `Textured Reflection`: Displays an alternative base color texture in mirror reflections.
   - `No Reflection`: Only displays the material outside of mirror reflections.
+- **Alpha Source** *(non-opaque modes)*: Where transparency comes from.
+  - `Base Color Alpha`: The alpha channel of the base color texture.
+  - `Alpha Mask`: A separate alpha mask texture, set in [Base](#base).
+- **Alpha Strength** *(non-opaque modes)*: How much the alpha affects transparency. At 0 the material is fully opaque even in a transparent mode; at 1 alpha is used as-is.
+- **Cutout** *(Cutout mode)*: The alpha threshold. Pixels below this value are removed.
+
+## Base
+
 - **Main Texture Type**: Where the base color comes from.
   - `2D`: The default base color texture.
   - `Cubemap`: Uses a cubemap for the base color, sampled by view direction, so the surface looks like a window into another space. Looks neat when combined with shading.
   - `Combined`: Uses both a cubemap and a 2D texture for the base color, blending between them with a mask or slider.
-- **Alpha Source** *(non-opaque modes)*: Where transparency comes from.
-  - `Base Color Alpha`: The alpha channel of the base color texture.
-  - `Alpha Mask`: A separate alpha mask texture, set below.
-- **Alpha Strength** *(non-opaque modes)*: How much the alpha affects transparency. At 0 the material is fully opaque even in a transparent mode; at 1 alpha is used as-is.
-- **Cutout** *(Cutout mode)*: The alpha threshold. Pixels below this value are removed.
 
 ### Textures in this section
 - **Base Color**: The unshaded color of the surface, with a color tint multiplied over it. Includes tiling, offset, scrolling, and **Rotation** (in degrees).

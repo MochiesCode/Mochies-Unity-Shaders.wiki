@@ -1,18 +1,21 @@
 The **Taken Shader** (`Mochie/Taken`) is a stylized **avatar** effect shader inspired by the Taken in Destiny. It produces a glowing, corrupted look driven by the mesh's ambient occlusion. Everything it draws is converted to grayscale and then tinted by a single **Global Tint**, so the whole effect is one color.
 
-## Base
+## Shader Variant
 
+*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and the **Lighting** toggle from the [Lighting](#lighting) header.
+
+- **Lighting**: Enables [Lighting](#lighting). Its section only appears while this is on.
 - **Blending Mode**: How the material handles transparency. Non-opaque modes use the Base Color texture's alpha.
   - `Opaque`: No transparency.
   - `Cutout`: Parts with alpha below the **Cutout** threshold are cut away, with smoothed edges when MSAA is on.
   - `Dithered`: Fades with a fine dither pattern while still sorting like an opaque object.
   - `Fade`: Standard alpha-blended transparency.
   - `Transparent`: Premultiplied transparency, which keeps glowing parts bright as the material fades.
-- **ZWrite** *(Transparent)*: Whether the material writes to the depth buffer. Turning it on can fix sorting issues within the mesh, at the cost of hiding transparent objects behind it.
-- **Culling**: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects.
-- **Global Tint**: Determines the color of the majority of effects in the shader. The final result is converted to grayscale and multiplied by this color.
 - **Cutout** *(Cutout mode)*: The alpha threshold. Parts of the Base Color texture with lower alpha are cut away.
+
+## Base
+
+- **Global Tint**: Determines the color of the majority of effects in the shader. The final result is converted to grayscale and multiplied by this color.
 - **Smoothstep**: Applies a smoothstep curve to the base color and emission, which increases their contrast.
 - **Base Color**: The base texture. Its alpha is used for transparency. Includes tiling and offset, which apply to every texture except the emission patterns, dissolve map, and outline mask.
   - **Invert**: Uses an inverted copy of the texture.
@@ -20,7 +23,7 @@ The **Taken Shader** (`Mochie/Taken`) is a stylized **avatar** effect shader ins
 
 ## Lighting
 
-Enabled with its toggle. Multiplies the base color by the scene's lighting (the realtime light's color plus ambient light), without directional shading or shadows. Emission and the other effects aren't affected by lighting.
+Enabled with its toggle. Multiplies the base color by the scene's lighting (the realtime light's color plus ambient light), without directional shading or shadows. Emission and the other effects aren't affected by lighting. *Coming in the v2.0 update:* the toggle is **Lighting** in [Shader Variant](#shader-variant), and this section only appears while it's on.
 - **Spherical Harmonics**: Applies spherical harmonic shading based on ambient light data, which gives a more Standard-like appearance. When off, the ambient light is one flat color.
 - **Reflections**: Enables reflections of the world's reflection probes.
 - **Metallic** *(Reflections)*: How metallic the surface looks. Metallic surfaces have a darker base color and reflections tinted by it. The value multiplies the map.
@@ -87,3 +90,11 @@ Enabled with its toggle. Requires a non-transparent blending mode (Opaque, Cutou
 - **Stencil Mode**: Will only display the outline outside the mesh, so it doesn't draw over the mesh itself.
 - **Thickness**: How far the outline extends from the mesh.
 - **Mask**: Limits the outline's thickness. Black areas have no outline.
+
+## Render Settings
+
+*Coming in the v2.0 update:* these settings move here from [Base](#base).
+
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects.
+- **Culling**: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
+- **ZWrite** *(Fade)*: Whether the material writes to the depth buffer. Turning it on can fix sorting issues within the mesh, at the cost of hiding transparent objects behind it. *Coming in the v2.0 update:* it shows in Fade mode instead of Transparent mode, which always turns it off.

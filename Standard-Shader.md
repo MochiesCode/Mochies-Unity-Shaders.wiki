@@ -374,11 +374,11 @@ Lightmaps are atlased, so manipulating their UVs with **Apply Height Mapping** o
 
 ## Render Settings
 
+- **Render Queue Offset**: Offsets the render queue by this value, to change when this material draws relative to others. The base queue is set automatically from the blending mode.
 - **Culling**: Which sides of the mesh are drawn.
   - `Off`: Renders both back and front faces at all times. Only use this if absolutely necessary.
   - `Front`: Culls front faces, only displaying back faces.
   - `Back`: Culls back faces, only displaying front faces.
-- **Render Queue Offset**: Offsets the render queue by this value, to change when this material draws relative to others. The base queue is set automatically from the blending mode.
 - **Primary Wrap/Filter Settings**: Assign any texture here, and its import settings (wrap mode and filtering) are used for all textures except the detail textures. Lets you change clamping or filtering for the whole material without editing every texture.
 - **Detail Wrap/Filter Settings**: The same, for the detail textures.
 - **Unity Scene Fog**: Enables or disables Unity's scene fog on this material.

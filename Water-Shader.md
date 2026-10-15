@@ -14,7 +14,7 @@ Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Pr
 - **Shading Model** *(Coming in the v2.0 update)*: The lighting model used for reflections and specular highlights.
   - `Unity Standard`: The default. Matches Unity's Standard shader.
   - `Google Filament`: The same model as the [Standard Shader](Standard-Shader#shader-variant)'s Specular Model. Its fresnel is less intense at glancing angles, most noticeably on rough water. Reflections also dim everything beneath them, like the view through the water and foam, so glancing angles show more reflection and less of what's below the surface. It also darkens reflections and Bakery lightmap highlights in dimly lit areas (specular occlusion), set by the specular occlusion options in [Specularity](#specularity).
-- **Transparency Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v1.78 update:* only `Opaque` water casts shadows, since the shadow can't be transparent.
+- **Blending Mode**: How the water handles transparency. The water casts a solid realtime shadow in every mode. *Coming in the v1.78 update:* only `Opaque` water casts shadows, since the shadow can't be transparent. *Coming in the v2.0 update:* renamed from **Transparency Mode**.
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.
   - `Grabpass`: The water refracts and tints the scene behind it. Required for [depth effects](#depth-effects). *Coming in the v2.0 update:* on mobile platforms like Quest it renders as Premultiplied, with Premultiplied's Surface Tint and Backface Tint.
@@ -42,7 +42,7 @@ Ready-made water prefabs (such as Clean and Lava) are in `Assets/Mochie/Unity/Pr
 - **Horizon Tint Distance**: How close to the horizon the viewing angle must be before Horizon Tint appears. Higher values limit the tint to angles nearer the horizon.
 - **Horizon Tint Strength**: How strongly Horizon Tint replaces the Surface Tint.
 
-Surface Tint and Backface Tint keep separate values for Grabpass and for the other two modes, and Glancing Tint and Horizon Tint for Opaque and for the other two, so switching the Transparency Mode can show different tints without losing the old ones.
+Surface Tint and Backface Tint keep separate values for Grabpass and for the other two modes, and Glancing Tint and Horizon Tint for Opaque and for the other two, so switching the Blending Mode can show different tints without losing the old ones.
 
 ## Normal Maps
 
@@ -371,6 +371,6 @@ Turn off **Cast Shadows** on the Mesh Renderer of transparent water before bakin
 ## Render Settings
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the water draws relative to other objects.
-- **Stencil Reference**: The stencil value the water writes wherever its surface is drawn. [Underwater Visuals](Underwater-Visuals) uses it to keep its caustics off the water's surface, so both materials must use the same value.
 - **Culling**: Which sides of the mesh are drawn. Set it to `Off` to see the underside of the water from below.
-- **ZWrite**: Whether the water writes to the depth buffer. It's set automatically when you change the [Transparency Mode](#shader-variant) (on for Opaque, off otherwise), but can be overridden afterward.
+- **ZWrite**: Whether the water writes to the depth buffer. It's set automatically when you change the [Blending Mode](#shader-variant) (on for Opaque, off otherwise), but can be overridden afterward.
+- **Stencil Reference**: The stencil value the water writes wherever its surface is drawn. [Underwater Visuals](Underwater-Visuals) uses it to keep its caustics off the water's surface, so both materials must use the same value.

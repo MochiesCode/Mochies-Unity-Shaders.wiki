@@ -21,8 +21,11 @@ Each texture has its own UV settings.
     - **Rotation Speed**: How fast the texture spins around the center.
   - `Panosphere`: Maps the texture around the viewer based on the direction they're looking, like a panorama, with tiling, offset, and scrolling.
 
-## Base
+## Shader Variant
 
+*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and the **Lighting** toggle from the [Lighting](#lighting) header.
+
+- **Lighting**: Makes the particles respond to the scene's lighting. The [Lighting](#lighting) and [Light Volumes](#light-volumes) sections only appear while it's on.
 - **Blending Mode**: How the particle combines with what's behind it.
   - `Alpha`: Standard transparency using the particle's alpha.
   - `Premultiplied`: Premultiplied alpha blending, which keeps soft edges clean.
@@ -34,6 +37,9 @@ Each texture has its own UV settings.
 - **Alpha Source** *(non-opaque modes, or with Cutout)*: Where the particle's alpha comes from: the `Base Color` texture's alpha, or a separate `Alpha Mask`.
 - **Opacity** *(non-opaque modes)*: Multiplies the particle's alpha.
 - **Cutout**: Discards pixels whose alpha is below the threshold, giving hard edges. Works in every blending mode.
+
+## Base
+
 - **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab). *Coming in the v2.0 update:* It doesn't work on mobile platforms like Quest.
 - **Flipbook Blending**: For particles using the **Texture Sheet Animation** module. Fades between frames instead of immediately cutting to make the animation smoother. It applies to the Base Color, Alpha Mask, and normal maps.
 - **Cutout Rim** *(🔒 Particles X, with Cutout)*: Draws a colored edge along the boundary of the cut-out area.
@@ -52,7 +58,7 @@ Each texture has its own UV settings.
 
 ## Lighting
 
-Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module.
+Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module. *Coming in the v2.0 update:* the toggle is **Lighting** in [Shader Variant](#shader-variant), and this section only appears while it's on.
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
   - `Metallic`: Each is its own texture.

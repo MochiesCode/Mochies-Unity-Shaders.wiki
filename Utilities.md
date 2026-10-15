@@ -283,7 +283,7 @@ It checks every material in the `Assets` folder that uses one of these shaders, 
 - **Standard** and **Splat Mapping** 🔒: When **Screen Space Reflections** is on.
 - **Standard Lite** and **Standard Mobile**: Never, since they have no grabpass.
 - **Glass**: When the **Blending Mode** is `Grabpass`.
-- **Water** and **Water (Tessellated)** 🔒: When the **Transparency Mode** is `Grabpass`.
+- **Water** and **Water (Tessellated)** 🔒: When the **Blending Mode** is `Grabpass`.
 - **Particles** and **Particles X** 🔒: When **Distortion** is on and the **Blending Mode** isn't `Opaque`.
 
 **Material variants** are skipped, since they take the setting from their parent material. Fixing the parent fixes them too.

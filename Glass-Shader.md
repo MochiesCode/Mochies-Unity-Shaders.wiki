@@ -7,15 +7,20 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 | **`Mochie/Glass`** | Single-pass refractive glass. |
 | **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling setting. |
 
+## Shader Variant
+
+*Coming in the v2.0 update:* this moves here from [Surface](#surface), where it's called **Transparency**.
+
+- **Blending Mode**: How the glass handles transparency.
+  - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android. *Coming in the v2.0 update:* the material stays on Grabpass and renders as Premultiplied on mobile platforms instead, so it's still Grabpass on PC after you switch the build target back.
+  - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
+  - `Opaque`: No transparency. Only the base color, reflections, highlights, and emission are visible.
+
 ## Surface
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
   - `Metallic`: Each is its own texture.
   - `Packed Metallic`: All three are packed into the channels of one texture, which improves performance and file size.
-- **Transparency**: How the glass handles transparency.
-  - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android. *Coming in the v2.0 update:* the material stays on Grabpass and renders as Premultiplied on mobile platforms instead, so it's still Grabpass on PC after you switch the build target back.
-  - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
-  - `Opaque`: No transparency. Only the base color, reflections, highlights, and emission are visible.
 - **Grabpass Tint** *(Grabpass)*: A color multiplied over the view through the glass. Darker colors make the glass darker, like tinted windows.
 - **Specularity Tint**: A color multiplied over reflections and specular highlights.
 - **Base Color Tint**: A color multiplied over the Base Color texture. It's black by default, which hides the base color entirely; set it to a brighter color to see the texture.
@@ -134,6 +139,8 @@ The AreaLit package files **must** be inside a folder named `AreaLit` (case sens
 
 ## Render Settings
 
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the glass draws relative to other objects. Grabpass and Premultiplied glass starts from the Transparent queue (3000), and Opaque glass from the Geometry queue (2000).
+- **Culling** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
 - **Sampling Mode**: How the base color, normal, and PBR maps are sampled.
   - `Default`: Samples textures normally.
   - `Stochastic`: Uses the UVs to generate pseudo-random sampling positions that hide tiling artifacts. 3 samples per texture.
@@ -141,5 +148,3 @@ The AreaLit package files **must** be inside a folder named `AreaLit` (case sens
   - `UV`: Uses the regular UVs baked into the mesh.
   - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate meshes. The **Swizzle** sets which two axes are used.
 - **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often.
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the glass draws relative to other objects. Grabpass and Premultiplied glass starts from the Transparent queue (3000), and Opaque glass from the Geometry queue (2000).
-- **Culling** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).

@@ -4,7 +4,7 @@ The **ScreenFX Shader** (`Mochie/Screen FX`) applies screen-space effects to the
 
 | Variant | Description |
 | :--- | :--- |
-| **`Mochie/Screen FX`** | General, Filtering, Shake, Distortion, Blur, Noise, and Audio Link. |
+| **`Mochie/Screen FX`** | Shader Variant, General, Filtering, Shake, Distortion, Blur, Noise, Audio Link, and Render Settings. |
 | **`Mochie/Screen FX X`** | Adds [Zoom](#zoom-), [Image Overlay](#image-overlay-), [Triplanar](#triplanar-), [Outline](#outline-), [Fog](#fog-), and [Misc](#misc-). |
 
 ### Falloff Settings
@@ -19,14 +19,10 @@ Every effect section has these settings. They control how strongly the effect is
   - **Box Offset** *(Box)*: Moves the box away from the object's position, along the object's local axes.
   - **Blend Distance** *(Box)*: How far inside the box's edges the effect fades in, in meters. At 0 the effect switches on and off instantly at the edge of the box.
 
-## General
+## Shader Variant
 
-- **Display Range Gizmos**: Draws the Global Falloff volume in the Scene view (the min and max spheres, or the box and its blend area) so you can see where the effect will be active.
-- **Render Queue**: When the material draws relative to other objects. Screen effects usually need to render after everything they affect.
-- **VRC Handheld Camera**: Controls whether the effect shows up in VRChat's handheld camera.
-  - `Show in Camera`: The effect appears in the camera as normal.
-  - `Hide in Camera`: The effect is hidden from the camera, so photos and streams don't capture it.
-  - `Camera Only`: The effect only appears in the camera, not in the player's own view.
+*Coming in the v2.0 update:* these settings move here from [General](#general).
+
 - **Blending Mode**: How the effect's result combines with what's already on screen.
   - `Opaque`: Replaces the screen with the processed image. Each effect's own falloff controls how strong it is.
   - `Alpha`: Blends the processed image over the screen using **Opacity**.
@@ -36,6 +32,14 @@ Every effect section has these settings. They control how strongly the effect is
   - `Multiply`: Multiplies the screen by the processed image, darkening it.
   - `Multiply 2x`: Multiplies the screen by double the processed image, which increases contrast: darker areas get darker and brighter areas get brighter.
 - **Opacity** *(non-opaque modes)*: How strongly the result is blended over the screen.
+
+## General
+
+- **Display Range Gizmos**: Draws the Global Falloff volume in the Scene view (the min and max spheres, or the box and its blend area) so you can see where the effect will be active.
+- **VRC Handheld Camera**: Controls whether the effect shows up in VRChat's handheld camera.
+  - `Show in Camera`: The effect appears in the camera as normal.
+  - `Hide in Camera`: The effect is hidden from the camera, so photos and streams don't capture it.
+  - `Camera Only`: The effect only appears in the camera, not in the player's own view.
 
 ### Global Falloff
 The default falloff volume, used by every effect that has **Use Global Falloff** enabled.
@@ -279,3 +283,9 @@ Full-screen edge detection based on the colors on screen, like a sketch or comic
 ## Audio Link
 
 Drives effects from [VRChat AudioLink](https://github.com/llealloo/vrc-udon-audio-link) frequency bands (`Bass`, `Low Mids`, `Upper Mids`, `Treble`).
+
+## Render Settings
+
+*Coming in the v2.0 update:* **Render Queue** moves here from [General](#general).
+
+- **Render Queue**: When the material draws relative to other objects. Screen effects usually need to render after everything they affect.
