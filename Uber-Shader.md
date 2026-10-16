@@ -598,6 +598,7 @@ Overlays the mesh's wireframe.
   - `Back`: Culls back faces, only displaying front faces.
 - **ZWrite**: Whether the material writes to the depth buffer. Usually on for opaque materials and off for transparent ones.
 - **ZTest**: How the material is depth tested against other objects. `LessEqual` is the default; `Always` draws it on top of everything.
+- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance. Skinned meshes are never instanced, so it only helps regular meshes, like props.
 - **Fallback Shader**: The shader VRChat shows when your shaders are blocked by someone's safety settings: `Unlit`, `Toon`, `Particle`, `Matcap`, `Standard`, `DoubleSided`, or `Hidden`.
 - **Invisible**: Hides the mesh entirely. Useful for toggling visibility with an animation.
 
