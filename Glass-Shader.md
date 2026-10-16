@@ -1,30 +1,21 @@
-The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfaces like windows, display cases, bottles, and frosted glass, with optional rain. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
+The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfaces like windows, display cases, bottles, and frosted glass, with optional rain. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled.
 
 ## 📌 Variants
 
 | Variant | Description |
 | :--- | :--- |
 | **`Mochie/Glass`** | Single-pass refractive glass. |
-| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling setting. *Coming in the v2.0 update:* in Grabpass mode, each Two Pass object captures the screen again after drawing its back faces, so the cost adds up with many of them. With GPU instancing, copies of the same mesh share one capture. |
-
-## Shader Variant
-
-*Coming in the v2.0 update:* **Blending Mode** moves here from [Surface](#surface), where it's called **Transparency**, and the texture coordinate settings from [Render Settings](#render-settings).
-
-- **Blending Mode**: How the glass handles transparency.
-  - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android. *Coming in the v2.0 update:* the material stays on Grabpass and renders as Premultiplied on mobile platforms instead, so it's still Grabpass on PC after you switch the build target back.
-  - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
-  - `Opaque`: No transparency. Only the base color, reflections, highlights, and emission are visible.
-- **Texture Coordinate Space**: How textures and rain are mapped.
-  - `UV`: Uses the regular UVs baked into the mesh.
-  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate meshes. The **Swizzle** sets which two axes are used.
-- **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often.
+| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling Mode setting. |
 
 ## Surface
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
   - `Metallic`: Each is its own texture.
   - `Packed Metallic`: All three are packed into the channels of one texture, which improves performance and file size.
+- **Transparency**: How the glass handles transparency.
+  - `Grabpass`: The glass refracts, blurs, and tints the scene behind it. Not supported on mobile platforms like Quest; the material switches to Premultiplied automatically when your build target is Android.
+  - `Premultiplied`: The glass's reflections, highlights, base color, and emission are added on top of the scene, without refraction, blur, or tinting. Cheaper than Grabpass.
+  - `Opaque`: No transparency. Only the base color, reflections, highlights, and emission are visible.
 - **Grabpass Tint** *(Grabpass)*: A color multiplied over the view through the glass. Darker colors make the glass darker, like tinted windows.
 - **Specularity Tint**: A color multiplied over reflections and specular highlights.
 - **Base Color Tint**: A color multiplied over the Base Color texture. It's black by default, which hides the base color entirely; set it to a brighter color to see the texture.
@@ -36,7 +27,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 - **Metallic** *(Metallic)*: How metallic the glass looks. Higher values make reflections and highlights stronger at every angle, like mirrored or coated glass. The value multiplies the map. Includes tiling and offset.
 - **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher glass has blurrier reflections and broader highlights, and blurs the view through it (see **Blur Strength**). The value multiplies the map. Includes tiling and offset.
 - **Occlusion** *(Metallic)*: Extra shading that simulates contact shadows in crevices and corners. It darkens everything, including the view through the glass. The value sets its strength. Includes tiling and offset.
-- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of the **Surface** header.
+- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings.
 - **Packed Map** *(Packed Metallic)*: The texture holding roughness, metallic, and occlusion in its channels. Includes tiling and offset.
 
 ### Packed Settings *(Packed Metallic)*
@@ -47,19 +38,16 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 
 ### Refraction *(Grabpass)*
 - **Blur Quality**: How many samples the blur uses: `Low` (16), `Medium` (22), `High` (43), or `Ultra` (71). Higher quality blurs look smoother but cost more.
-- **Blur Samples** *(Coming in the v2.0 update)*: Replaces Blur Quality. The most samples the blur takes, from 1 to 64 (22 by default; existing materials get 16, 22, 43 or 64 from their Blur Quality setting). Smaller blurs, like rough glass seen from far away, take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.
-- **Blur Strength**: How strongly the view through the glass is blurred, for a frosted look. The blur is scaled by the roughness, so perfectly smooth glass (0 roughness) is never blurred. *Coming in the v2.0 update:* The blur works like real frosted glass, which scatters light by a fixed angle, so what's behind the glass looks equally blurred from any distance instead of the blur growing over the glass as you back away. Without Depth Aware Blur, the shader assumes the background is 5 meters behind the glass. It's also as strong in VR as on desktop.
-- **Depth Aware Blur** *(Coming in the v2.0 update)*: Keeps objects in front of the glass from smearing a blurred halo into it. The blur checks the camera depth texture at each of its samples and leaves out anything in front of the glass. It also uses the real distance to what's behind the glass instead of assuming 5 meters, so objects close behind the glass stay sharper, as they do through real frosted glass. VRChat only renders the depth texture when the scene has the Depth Light prefab (in `Packages/Mochie's Unity Shaders/Unity/Prefabs`) or another directional light with shadows, and without it the blur can come out wrong. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo. It adds a depth texture read to every sample.
+- **Blur Strength**: How strongly the view through the glass is blurred, for a frosted look. The blur is scaled by the roughness, so perfectly smooth glass (0 roughness) is never blurred.
 - **Normal Refraction**: How strongly the normal map and rain bend the view through the glass.
 - **Mesh Refraction** *(Glass only)*: Bends the view through the glass based on the shape of the mesh itself, like a lens or a bottle. The value is the **IOR** (index of refraction): 1 doesn't bend at all, and higher values bend more. The effect is strongest near the edges of the object, where the surface faces away from the viewer. Don't use it on flat surfaces.
 
 ## Specularity
 
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections. *Coming in the v2.0 update:* They blur as roughness rises, by the same amount at any screen resolution.
+- **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
-  - **Enable in VR** *(Coming in the v2.0 update)*: Whether screen space reflections are also used for VR players. Turn it off to save performance in VR. When it's off, they're also left out of mirrors for VR players.
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
 - **Specular Antialiasing**: Increases the roughness where the mesh's surface curves sharply, to hide sparkly artifacts from specular lighting. The value sets its strength. Since roughness also drives the blur, this can blur the view through those areas.
 
@@ -70,7 +58,7 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
 - **Color**: The emission map and its HDR color, with tiling and offset.
 - **Strength**: Multiplies the brightness of the emission.
 - **Parallax Offset** *(Glass only)*: Pushes the emission back behind the surface, so it appears to be inside or behind the glass, like a neon sign behind a frosted window. Deeper emission is bent more by the normal map and rain, and blurred more by rough glass.
-- **Blur Quality** and **Blur Strength** *(Premultiplied and Opaque, with a Parallax Offset)*: The same settings as in [Refraction](#refraction-grabpass). They blur the offset emission; the blur increases with the Parallax Offset and the roughness. *Coming in the v2.0 update:* **Blur Samples** replaces Blur Quality here too, and the blur is as strong in VR as on desktop.
+- **Blur Quality** and **Blur Strength** *(Premultiplied and Opaque, with a Parallax Offset)*: The same settings as in [Refraction](#refraction-grabpass). They blur the offset emission; the blur increases with the Parallax Offset and the roughness.
 
 ## Rain
 
@@ -123,6 +111,13 @@ Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), w
 - **Specular Highlights**: Specular highlights derived from VRC Light Volumes. The value sets their brightness.
 - **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking.
 
+## LTCGI
+
+Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your project. LTCGI lets video players and other screens reflect realistically on the glass.
+- **Strength**: Brightness of LTCGI's reflections. At 0 they're turned off.
+- **Roughness Multiplier**: Multiplies the surface roughness used for LTCGI reflections. Higher values give blurrier reflections.
+- **Tint**: The color multiplied over LTCGI's reflections.
+
 ## AreaLit
 
 Only appears when AreaLit is installed in your project. AreaLit adds realistic reflections of rectangular area lights, like screens and light panels. With **Lit** enabled on the Base Color, the area lights also light the base color.
@@ -135,18 +130,14 @@ Only appears when AreaLit is installed in your project. AreaLit adds realistic r
 
 The AreaLit package files **must** be inside a folder named `AreaLit` (case sensitive) directly in the Assets folder (`Assets/AreaLit`).
 
-## LTCGI
-
-Only appears when [LTCGI](https://github.com/PiMaker/ltcgi) is installed in your project. LTCGI lets video players and other screens reflect realistically on the glass.
-- **Strength**: Brightness of LTCGI's reflections. At 0 they're turned off.
-- **Roughness Multiplier**: Multiplies the surface roughness used for LTCGI reflections. Higher values give blurrier reflections.
-- **Tint**: The color multiplied over LTCGI's reflections.
-
 ## Render Settings
 
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the glass draws relative to other objects. Grabpass and Premultiplied glass starts from the Transparent queue (3000), and Opaque glass from the Geometry queue (2000).
-- **Culling** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).
-- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance.
 - **Sampling Mode**: How the base color, normal, and PBR maps are sampled.
   - `Default`: Samples textures normally.
   - `Stochastic`: Uses the UVs to generate pseudo-random sampling positions that hide tiling artifacts. 3 samples per texture.
+- **Texture Coordinate Space**: How textures and rain are mapped.
+  - `UV`: Uses the regular UVs baked into the mesh.
+  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate meshes. The **Swizzle** sets which two axes are used.
+- **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often.
+- **Render Queue Offset**: Offsets the render queue by this value, to change when the glass draws relative to other objects. Grabpass and Premultiplied glass starts from the Transparent queue (3000), and Opaque glass from the Geometry queue (2000).
+- **Culling Mode** *(Glass only)*: Which sides of the mesh are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces (the default).

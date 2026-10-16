@@ -1,10 +1,10 @@
-The **ScreenFX Shader** (`Mochie/Screen FX`) applies screen-space effects to the viewer's camera. Each effect fades in based on the viewer's distance from the object, inside a **sphere** or **box** falloff volume. That lets you build localized effect zones in worlds, or effects on avatars. A ready-made **Screen FX** prefab is in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which is required for certain effects depth-based effects (Triplanar distortion, Depth of Field, Triplanar, Outline, Fog, and Depth Buffer). *Coming in the v2.0 update:* both prefabs are in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
+The **ScreenFX Shader** (`Mochie/Screen FX`) applies screen-space effects to the viewer's camera. Each effect fades in based on the viewer's distance from the object, inside a **sphere** or **box** falloff volume. That lets you build localized effect zones in worlds, or effects on avatars. A ready-made **Screen FX** prefab is in `Assets/Mochie/Unity/Prefabs`, alongside a Depth Light prefab, which is required for certain effects depth-based effects (Triplanar distortion, Depth of Field, Triplanar, Outline, Fog, and Depth Buffer).
 
 ## 📌 Variants
 
 | Variant | Description |
 | :--- | :--- |
-| **`Mochie/Screen FX`** | Shader Variant, General, Filtering, Shake, Distortion, Blur, Noise, Audio Link, and Render Settings. |
+| **`Mochie/Screen FX`** | General, Filtering, Shake, Distortion, Blur, Noise, and Audio Link. |
 | **`Mochie/Screen FX X`** | Adds [Zoom](#zoom-), [Image Overlay](#image-overlay-), [Triplanar](#triplanar-), [Outline](#outline-), [Fog](#fog-), and [Misc](#misc-). |
 
 ### Falloff Settings
@@ -19,10 +19,10 @@ Every effect section has these settings. They control how strongly the effect is
   - **Box Offset** *(Box)*: Moves the box away from the object's position, along the object's local axes.
   - **Blend Distance** *(Box)*: How far inside the box's edges the effect fades in, in meters. At 0 the effect switches on and off instantly at the edge of the box.
 
-## Shader Variant
+## General
 
-*Coming in the v2.0 update:* these settings move here from [General](#general).
-
+- **Display Range Gizmos**: Draws the Global Falloff volume in the Scene view (the min and max spheres, or the box and its blend area) so you can see where the effect will be active.
+- **Render Queue**: When the material draws relative to other objects. Screen effects usually need to render after everything they affect.
 - **VRC Handheld Camera**: Controls whether the effect shows up in VRChat's handheld camera.
   - `Show in Camera`: The effect appears in the camera as normal.
   - `Hide in Camera`: The effect is hidden from the camera, so photos and streams don't capture it.
@@ -36,10 +36,6 @@ Every effect section has these settings. They control how strongly the effect is
   - `Multiply`: Multiplies the screen by the processed image, darkening it.
   - `Multiply 2x`: Multiplies the screen by double the processed image, which increases contrast: darker areas get darker and brighter areas get brighter.
 - **Opacity** *(non-opaque modes)*: How strongly the result is blended over the screen.
-
-## General
-
-- **Display Range Gizmos**: Draws the Global Falloff volume in the Scene view (the min and max spheres, or the box and its blend area) so you can see where the effect will be active.
 
 ### Global Falloff
 The default falloff volume, used by every effect that has **Use Global Falloff** enabled.
@@ -109,11 +105,11 @@ Warps the screen using a normal map, like looking through rippled glass or heat 
   - `Pixel`: A smooth, disc-shaped blur.
   - `Dither`: A grainy blur made by jittering the screen randomly per pixel.
   - `Radial`: A zoom blur that streaks outward from the center of the screen.
-- **Samples** *(Pixel)*: How many samples the blur takes: `16`, `22`, `43`, `71`, or `136`. More samples look smoother but cost more. High counts can be very laggy, so if your Strength is low, stay at or below 43. *Coming in the v2.0 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the blur takes (materials set to 71 or 136 use 64). Weaker blurs, and areas where the blur fades out at the edge of the falloff or near the Depth of Field focus, take only as many as they need, so high counts only cost more when the blur is strong.
+- **Sample Count** *(Pixel)*: How many samples the blur takes: `16`, `22`, `43`, `71`, or `136`. More samples look smoother but cost more. High counts can be very laggy, so if your Strength is low, stay at or below 43.
 - [Falloff settings](#falloff-settings).
 - **Opacity**: How strongly the blurred image replaces the original.
 - **Strength**: How blurry the image gets.
-- **Samples** *(Radial)*: How many steps the radial blur takes. More steps give smoother streaks but cost more.
+- **Sample Count** *(Radial)*: How many steps the radial blur takes. More steps give smoother streaks but cost more.
 - **Radius** *(Radial)*: How quickly the blur builds up toward the edges of the screen. The center always stays sharp; higher values reduce the blur so more of the screen stays sharp.
 - **Pixelation**: Breaks the screen into large square pixels, like a low-resolution display.
 - **Ripple Grid**: Warps the screen with a fine, wavy grid pattern.
@@ -121,9 +117,8 @@ Warps the screen using a normal map, like looking through rippled glass or heat 
   - **Radius**: How far from the focus point, in meters, things stay sharp.
   - **Fade**: How gradually sharp areas transition into blur.
   - **Player to Object**: Where the focus point is. 0 is the viewer's camera, 1 is the object.
-  - **Depth Aware** *(Pixel)* *(Coming in the v2.0 update)*: Keeps sharp objects in front from smearing a blurred halo into the blurred areas behind them, while blurred objects still spread over what's behind them. It checks the depth texture at each blur sample, which adds a texture read to every sample. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo.
 - **Y Axis Only** *(Pixel and Dither)*: Blurs only vertically.
-- **Chromatic Aberration** *(Pixel and Dither)*: Blurs the red, green, and blue channels in different directions, creating colored fringes.
+- **Chrom. Abberation** *(Pixel and Dither)*: Blurs the red, green, and blue channels in different directions, creating colored fringes.
 - **Crush** *(Pixel)*: Pushes every pixel of the blur to full brightness in its strongest color channel, giving a harsh, oversaturated look.
 
 ## Noise
@@ -205,7 +200,7 @@ Draws outlines around scene geometry, based on the depth of what's on screen.
 - [Falloff settings](#falloff-settings).
 - **Enable Mix Tint** *(Sobel)*: Adds a second line color that's mixed with the first.
 - **Remove Inner Shading** *(Sobel)*: Removes fainter lines on nearby surfaces, keeping mainly the strong silhouette edges.
-- **Samples** *(Aura)*: How many samples the aura takes: `16`, `22`, or `43`. More samples look smoother but cost more. *Coming in the v2.0 update:* A slider from 1 to 64 instead of a fixed list, setting the most samples the aura takes; a thin aura takes only as many as it needs.
+- **Sample Count** *(Aura)*: How many samples the aura takes: `16`, `22`, or `43`. More samples look smoother but cost more.
 - **Auto Hue Shift**: Continuously cycles the line color's hue, at the set **Shift Speed**. When off, **Hue** sets a fixed hue shift.
 - **Base Line Tint** *(Texture)*: The line color, with an optional texture.
   - **Coordinates**: The spot on the texture that the line color is taken from.
@@ -283,9 +278,3 @@ Full-screen edge detection based on the colors on screen, like a sketch or comic
 ## Audio Link
 
 Drives effects from [VRChat AudioLink](https://github.com/llealloo/vrc-udon-audio-link) frequency bands (`Bass`, `Low Mids`, `Upper Mids`, `Treble`).
-
-## Render Settings
-
-*Coming in the v2.0 update:* the render queue moves here from [General](#general), where it's set directly instead of with an offset.
-
-- **Render Queue Offset**: Offsets the render queue by this value, to change when the effect draws relative to other effects and objects. It starts from Overlay-2 (3998), since screen effects usually need to render after everything they affect. Existing materials keep their queue, converted to the matching offset.

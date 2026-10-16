@@ -11,7 +11,6 @@
 <details>
 <summary><a href="Uber-Shader">Uber</a></summary>
 
-- [Shader Variant](Uber-Shader#shader-variant)
 - [Base](Uber-Shader#base)
 - [Textures](Uber-Shader#textures)
 - [Shading](Uber-Shader#shading)
@@ -46,7 +45,6 @@
 <details>
 <summary><a href="Taken-Shader">Taken</a> 🔒</summary>
 
-- [Shader Variant](Taken-Shader#shader-variant)
 - [Base](Taken-Shader#base)
 - [Lighting](Taken-Shader#lighting)
 - [Rim](Taken-Shader#rim)
@@ -55,7 +53,6 @@
 - [Noise Patches](Taken-Shader#noise-patches)
 - [Dissolve](Taken-Shader#dissolve)
 - [Outline](Taken-Shader#outline)
-- [Render Settings](Taken-Shader#render-settings)
 
 </details>
 
@@ -84,10 +81,10 @@
 - [Puddles](Standard-Shader#puddles)
 - [Filtering](Standard-Shader#filtering)
 - [Extra UVs](Standard-Shader#extra-uvs)
-- [Lightmap Settings](Standard-Shader#lightmap-settings)
-- [Light Volumes](Standard-Shader#light-volumes)
 - [AreaLit](Standard-Shader#arealit)
 - [LTCGI](Standard-Shader#ltcgi)
+- [Light Volumes](Standard-Shader#light-volumes)
+- [Lightmap Settings](Standard-Shader#lightmap-settings)
 - [Render Settings](Standard-Shader#render-settings)
 - [Debug](Standard-Shader#debug)
 
@@ -96,20 +93,21 @@
 <details>
 <summary><a href="Water-Shader">Water</a></summary>
 
-- [Shader Variant](Water-Shader#shader-variant)
 - [Base](Water-Shader#base)
 - [Normal Maps](Water-Shader#normal-maps)
 - [Specularity](Water-Shader#specularity)
 - [Emission](Water-Shader#emission)
 - [Flow Mapping](Water-Shader#flow-mapping)
 - [Vertex Offset](Water-Shader#vertex-offset)
-- [Depth Effects](Water-Shader#depth-effects)
+- [Caustics](Water-Shader#caustics)
 - [Foam](Water-Shader#foam)
+- [Depth Fog](Water-Shader#depth-fog)
+- [Edge Fade](Water-Shader#edge-fade)
 - [Rain](Water-Shader#rain)
-- [Lightmap Settings](Water-Shader#lightmap-settings)
-- [Light Volumes](Water-Shader#light-volumes)
-- [AreaLit](Water-Shader#arealit)
 - [LTCGI](Water-Shader#ltcgi)
+- [AreaLit](Water-Shader#arealit)
+- [Light Volumes](Water-Shader#light-volumes)
+- [Lightmap Settings](Water-Shader#lightmap-settings)
 - [Render Settings](Water-Shader#render-settings)
 
 </details>
@@ -124,29 +122,24 @@
 <details>
 <summary><a href="Underwater-Visuals">Underwater Visuals</a></summary>
 
-- [Surface Material](Underwater-Visuals#surface-material)
 - [Base](Underwater-Visuals#base)
 - [Blur](Underwater-Visuals#blur)
 - [Caustics](Underwater-Visuals#caustics)
-- [God Rays](Underwater-Visuals#god-rays)
-- [Normal Maps](Underwater-Visuals#normal-maps)
 - [Fog](Underwater-Visuals#fog)
-- [Render Settings](Underwater-Visuals#render-settings)
 
 </details>
 
 <details>
 <summary><a href="Glass-Shader">Glass</a></summary>
 
-- [Shader Variant](Glass-Shader#shader-variant)
 - [Surface](Glass-Shader#surface)
 - [Specularity](Glass-Shader#specularity)
 - [Emission](Glass-Shader#emission)
 - [Rain](Glass-Shader#rain)
 - [Lightmap Settings](Glass-Shader#lightmap-settings)
 - [Light Volumes](Glass-Shader#light-volumes)
-- [AreaLit](Glass-Shader#arealit)
 - [LTCGI](Glass-Shader#ltcgi)
+- [AreaLit](Glass-Shader#arealit)
 - [Render Settings](Glass-Shader#render-settings)
 
 </details>
@@ -154,29 +147,26 @@
 <details>
 <summary><a href="Splat-Mapping-Shader">Splat Mapping</a> 🔒</summary>
 
-- [Shader Variant](Splat-Mapping-Shader#shader-variant)
+- [Layer Blending Source](Splat-Mapping-Shader#layer-blending-source)
 - [Base Layer](Splat-Mapping-Shader#base-layer)
 - [Layer 1 (R)](Splat-Mapping-Shader#layer-1-r)
 - [Layer 2 (G)](Splat-Mapping-Shader#layer-2-g)
 - [Layer 3 (B)](Splat-Mapping-Shader#layer-3-b)
 - [Specularity](Splat-Mapping-Shader#specularity)
 - [Rain](Splat-Mapping-Shader#rain)
-- [Lightmap Settings](Splat-Mapping-Shader#lightmap-settings)
-- [Light Volumes](Splat-Mapping-Shader#light-volumes)
-- [AreaLit](Splat-Mapping-Shader#arealit)
 - [LTCGI](Splat-Mapping-Shader#ltcgi)
+- [AreaLit](Splat-Mapping-Shader#arealit)
+- [Light Volumes](Splat-Mapping-Shader#light-volumes)
+- [Lightmap Settings](Splat-Mapping-Shader#lightmap-settings)
 - [Debug](Splat-Mapping-Shader#debug)
-- [Render Settings](Splat-Mapping-Shader#render-settings)
 
 </details>
 
 <details>
 <summary><a href="LED-Screen-Shader">LED Screen</a></summary>
 
-- [Shader Variant](LED-Screen-Shader#shader-variant)
 - [Image](LED-Screen-Shader#image)
 - [Panel](LED-Screen-Shader#panel)
-- [Surface](LED-Screen-Shader#surface)
 - [Render Settings](LED-Screen-Shader#render-settings)
 
 </details>
@@ -188,7 +178,6 @@
 <details>
 <summary><a href="Particle-Shader">Particles</a></summary>
 
-- [Shader Variant](Particle-Shader#shader-variant)
 - [Base](Particle-Shader#base)
 - [Lighting](Particle-Shader#lighting)
 - [Filtering](Particle-Shader#filtering)
@@ -218,7 +207,6 @@
 <details>
 <summary><a href="ScreenFX-Shader">Screen FX</a></summary>
 
-- [Shader Variant](ScreenFX-Shader#shader-variant)
 - [General](ScreenFX-Shader#general)
 - [Filtering](ScreenFX-Shader#filtering)
 - [Shake](ScreenFX-Shader#shake)
@@ -226,7 +214,6 @@
 - [Blur](ScreenFX-Shader#blur)
 - [Noise](ScreenFX-Shader#noise)
 - [Audio Link](ScreenFX-Shader#audio-link)
-- [Render Settings](ScreenFX-Shader#render-settings)
 
 </details>
 
@@ -248,7 +235,6 @@
 
 - [Background](Corruption-Shader#background)
 - [Corruption](Corruption-Shader#corruption)
-- [Render Settings](Corruption-Shader#render-settings)
 
 </details>
 

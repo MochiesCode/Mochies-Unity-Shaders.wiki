@@ -17,12 +17,12 @@ Patron-only shaders and packages are distributed only through [Patreon](https://
 Some features read the camera depth texture:
 - **Screen Space Reflections** in Standard, Glass, Splat Mapping 🔒, Uber, and Water
 - **Water**: Foam, edge fade, depth fog, and caustics
+- **Underwater Visuals**: Blur, caustics, and fog
 - **Particles**: Softening
-- **Screen FX**: Depth of field and triplanar distortion, plus Triplanar, Outline, Fog, and Depth Buffer in Screen FX X 🔒
-- **Depth Aware blur** *(Coming in the v2.0 update)*: Glass, Uber refraction, and Screen FX
-- **Underwater Visuals**, **Corruption** 🔒, and **Blindness** 🔒: The whole shader
+- **Screen FX**: Depth of field, triplanar distortion, and several Screen FX X 🔒 effects
+- **Corruption** 🔒 and **Blindness** 🔒
 
-Unity only generates a depth texture when something requests it. In VRChat you can't add scripts to cameras, so the included **Depth Light** prefab (`Assets/Mochie/Unity/Prefabs`) handles it. It's a directional light with near-zero intensity and shadows enabled, which makes Unity render the depth texture. Any directional light with shadows enabled has the same effect. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
+Unity only generates a depth texture when something requests it. In VRChat you can't add scripts to cameras, so the included **Depth Light** prefab (`Assets/Mochie/Unity/Prefabs`) handles it. It's a directional light with near-zero intensity and shadows enabled, which makes Unity render the depth texture. Any directional light with shadows enabled has the same effect.
 
 - **Worlds**: Place a Depth Light in the scene if no directional light with shadows is present.
 - **Avatars**: Parent a Depth Light anywhere on the avatar. Its position doesn't matter.
@@ -45,9 +45,7 @@ The inspectors set the render queue automatically from the blending mode:
 The package includes these editor utilities. See [Utilities](Utilities) for full details.
 
 - [Global Standard Settings](Utilities#global-standard-settings): Applies specularity, lightmapping, filtering, and AreaLit settings to many Standard materials at once, and swaps materials between Standard variants.
-- [Texture Packer](Utilities#texture-packer) *(Coming in the v1.78 update)*: A window that packs any channel of any texture into one texture, with filtering, previews, and presets.
-- [Pack Textures Button](Utilities#pack-textures-button): The **Pack Textures** button in the inspectors packs separate PBR maps into one packed texture.
-- [Copy and Paste Sections](Utilities#copy-and-paste-sections) *(Coming in the v2.0 update)*: Right-click a section header in a material's inspector to copy its settings to the same section of other materials.
+- [Texture Packer](Utilities#texture-packer): The **Pack Textures** button in the inspectors packs separate PBR maps into one packed texture.
 - [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset): Converts a GIF into a texture array flipbook.
 - [Create Material](Utilities#create-material): Creates a new material that uses Standard, Standard Lite, or Standard Mobile.
-- [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version. *Coming in the v2.0 update:* also converts settings that changed in other shaders, and animation clips that animate them.
+- [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version.

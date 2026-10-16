@@ -21,12 +21,8 @@ Each texture has its own UV settings.
     - **Rotation Speed**: How fast the texture spins around the center.
   - `Panosphere`: Maps the texture around the viewer based on the direction they're looking, like a panorama, with tiling, offset, and scrolling.
 
-## Shader Variant
+## Base
 
-*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), and **Shading** is the checkbox that was on the [Lighting](#lighting) header.
-
-- **Shading**: `On` makes the particles respond to the scene's lighting. The [Lighting](#lighting) and [Light Volumes](#light-volumes) sections only appear while it's on.
-- **Flipbook Blending**: For particles using the **Texture Sheet Animation** module. Fades between frames instead of immediately cutting to make the animation smoother. It applies to the Base Color, Alpha Mask, and normal maps.
 - **Blending Mode**: How the particle combines with what's behind it.
   - `Alpha`: Standard transparency using the particle's alpha.
   - `Premultiplied`: Premultiplied alpha blending, which keeps soft edges clean.
@@ -38,10 +34,8 @@ Each texture has its own UV settings.
 - **Alpha Source** *(non-opaque modes, or with Cutout)*: Where the particle's alpha comes from: the `Base Color` texture's alpha, or a separate `Alpha Mask`.
 - **Opacity** *(non-opaque modes)*: Multiplies the particle's alpha.
 - **Cutout**: Discards pixels whose alpha is below the threshold, giving hard edges. Works in every blending mode.
-- **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab). *Coming in the v2.0 update:* It doesn't work on mobile platforms like Quest.
-
-## Base
-
+- **Softening** *(non-opaque modes)*: Fades out the edges of particles where they intersect with opaque geometry to hide harsh cutoffs. The value sets how far the fade extends; higher values give a softer, wider fade. Requires the depth texture (in VRChat, the **Depth Light** prefab).
+- **Flipbook Blending**: For particles using the **Texture Sheet Animation** module. Fades between frames instead of immediately cutting to make the animation smoother. It applies to the Base Color, Alpha Mask, and normal maps.
 - **Cutout Rim** *(🔒 Particles X, with Cutout)*: Draws a colored edge along the boundary of the cut-out area.
   - **Rim Width**: How wide the edge is.
   - **Rim Color**: The HDR color of the edge. Its alpha sets how strong it is.
@@ -58,7 +52,7 @@ Each texture has its own UV settings.
 
 ## Lighting
 
-Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module. *Coming in the v2.0 update:* the toggle is **Shading** in [Shader Variant](#shader-variant), and this section only appears while it's on.
+Enabled with its toggle. Makes the particles respond to the scene's lighting, with optional PBR shading. For full lighting support, also enable the lighting options at the bottom of the Particle System's **Renderer** module.
 
 - **Workflow**: How the metallic, roughness, and occlusion maps are provided.
   - `Metallic`: Each is its own texture.
@@ -67,7 +61,7 @@ Enabled with its toggle. Makes the particles respond to the scene's lighting, wi
 - **Metallic** *(Metallic)*: How metallic the particle looks. Higher values decrease visibility of the base color in favor of reflective color, like metal. The value multiplies the map.
 - **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher surfaces have blurrier reflections and broader highlights. The value multiplies the map.
 - **Occlusion** *(Metallic)*: Extra shading that simulates contact shadows in crevices. The value sets its strength.
-- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of this section's header.
+- **Pack Textures** *(Metallic)*: Packs the separate maps into one texture (occlusion in red, roughness in green, metallic in blue) and switches to the Packed Metallic workflow with matching channel settings.
 - **Packed Map** *(Packed Metallic)*: The texture holding metallic, roughness, and occlusion in its channels.
   - **Metallic Channel**, **Roughness Channel**, and **Occlusion Channel**: Which channel holds each value.
   - **Metallic Strength** and **Roughness Strength**: Multiply the packed values.
@@ -108,7 +102,7 @@ Enabled with its toggle. Distorts the scene behind the particle using a normal m
 - **Mesh Refraction**: Includes mesh normals in refraction calculations, like a lens, which is useful for mesh particles. The value is the **IOR** (index of refraction): 1 doesn't bend at all, and higher values bend more. Do not use on flat surfaces.
 - **Blend** *(non-opaque modes)*: How much of the particle's color is replaced by the distorted view of the scene behind it. At 0 only Distort UVs has an effect; at 1 the particle shows only the distorted scene.
 
-When the material is opaque, only UV distortion works. *Coming in the v2.0 update:* The same goes for mobile platforms like Quest.
+When the material is opaque, only UV distortion works.
 
 ## Dissolve 🔒
 
@@ -120,7 +114,7 @@ Enabled with its toggle. Dissolves the particle away with a noise pattern.
   - **Random Offset**: Randomly offsets UVs on a per-particle basis, so each particle dissolves in a different pattern.
 - **Dissolve Amount** *(Manual)*: How much of the particle is dissolved. At 0 it's whole; at 1 it's gone.
 - **Age Threshold** *(Particle Lifetime)*: The part of the particle's life over which it dissolves, where 0 is when it spawns and 1 is when it dies. It starts dissolving at the minimum and is fully gone at the maximum.
-- **Rim Blend**: How the glowing edge combines with the particle: `Add` brightens it with the color, and `Multiply` tints it.
+- **Rim Blending**: How the glowing edge combines with the particle: `Add` brightens it with the color, and `Multiply` tints it.
 - **Rim Color**: The HDR color of the edge along the dissolve. Its alpha sets how strong it is.
 - **Rim Width**: How wide the edge is.
 
@@ -196,7 +190,6 @@ The **Filtering**, **Distortion**, **Opacity** *(non-opaque modes)*, **Cutout**,
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the particles draw relative to other objects. Non-opaque modes start from the Transparent queue (3000); Opaque starts from Geometry (2000), or AlphaTest (2450) with Cutout.
 - **Culling**: Which sides of the particle are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces.
 - **ZTest**: How the particle is depth tested against other objects. The default, `LessEqual`, hides it behind closer objects; `Always` draws it on top of everything.
-- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance. This only affects regular mesh objects. Particle Systems instance mesh particles through **Enable GPU Instancing** in their own **Renderer** module (Render Mode `Mesh`), whether this is on or not.
 - **Stencil**: Advanced settings for the stencil buffer, which lets materials mask each other. Outlines' **Stencil Mode** changes these automatically.
   - **Reference Value**: The value compared against and written to the stencil buffer.
   - **Pass Operation**: What happens to the stencil buffer when both the stencil and depth tests pass.

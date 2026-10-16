@@ -1,4 +1,4 @@
-The **Uber Shader** (`Mochie/Uber`) is a feature-rich shader for VRChat **avatars**. It combines toon-style shadows with PBR materials, and adds lighting controls, dual matcaps, outlines, subsurface scattering, refraction, flipbooks, AudioLink, near-clip culling, and mirror-specific behavior. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`. *Coming in the v2.0 update:* the Depth Light prefab is in `Packages/Mochie's Unity Shaders/Unity/Prefabs`.
+The **Uber Shader** (`Mochie/Uber`) is a feature-rich shader for VRChat **avatars**. It combines toon-style shadows with PBR materials, and adds lighting controls, dual matcaps, outlines, subsurface scattering, refraction, flipbooks, AudioLink, near-clip culling, and mirror-specific behavior. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`.
 
 ## 📌 Variants
 
@@ -11,39 +11,35 @@ The **Uber Shader** (`Mochie/Uber`) is a feature-rich shader for VRChat **avatar
 
 The X variants are more expensive than the non-X versions by default. If you don't use anything from Special Features, use the regular Uber shader instead; there's no visual difference.
 
-## Shader Variant
-
-*Coming in the v2.0 update:* these settings move here from the top of [Base](#base), along with the **Standard** button.
+## Base
 
 The **Standard** button in this section's header applies preset values that visually match Unity's Standard shader: smooth directional ambient lighting, environment reflections, and GGX specular highlights.
 
 - **Shading**: Enables or disables all lighting and shading. With it off, the material is unlit and shows its colors at full brightness, which can give a huge performance boost if you aren't using any shading features. The **Textures** and **Shading** sections only appear while it's on.
-- **Mirror Behavior**: How the material appears in VRChat mirrors.
-  - `Default`: Displays normally everywhere.
-  - `Only Reflection`: Only displays the material in mirror reflections. Useful for things only you should see in a mirror.
-  - `Textured Reflection`: Displays an alternative base color texture in mirror reflections.
-  - `No Reflection`: Only displays the material outside of mirror reflections.
 - **Blending Mode**: How the material handles transparency.
   - `Opaque`: The default. The surface is fully solid and ignores alpha.
   - `Cutout`: Pixels with alpha below **Cutout** are removed, giving hard-edged holes. Edges are smoothed with alpha to coverage when MSAA is on.
   - `Dithered`: Removes pixels in a fine dither pattern based on alpha, which mimics the semi-transparency of Fade while still sorting correctly like Cutout.
   - `Fade`: Smooth transparency that fades everything, including reflections and highlights, based on alpha.
   - `Transparent`: Smooth transparency that keeps reflections and specular highlights visible on transparent areas, so it behaves like real glass.
-- **Alpha Source** *(non-opaque modes)*: Where transparency comes from.
-  - `Base Color Alpha`: The alpha channel of the base color texture.
-  - `Alpha Mask`: A separate alpha mask texture, set in [Base](#base).
-- **Alpha Strength** *(non-opaque modes)*: How much the alpha affects transparency. At 0 the material is fully opaque even in a transparent mode; at 1 alpha is used as-is.
-- **Cutout** *(Cutout mode)*: The alpha threshold. Pixels below this value are removed.
-
-## Base
-
-- **Type**: Where the base color comes from. *Coming in the v2.0 update:* it's the dropdown beside the Base Color (or Cubemap) texture, instead of its own **Main Texture Type** field above it.
+- **Mirror Behavior**: How the material appears in VRChat mirrors.
+  - `Default`: Displays normally everywhere.
+  - `Only Reflection`: Only displays the material in mirror reflections. Useful for things only you should see in a mirror.
+  - `Textured Reflection`: Displays an alternative base color texture in mirror reflections.
+  - `No Reflection`: Only displays the material outside of mirror reflections.
+- **Main Texture Type**: Where the base color comes from.
   - `2D`: The default base color texture.
   - `Cubemap`: Uses a cubemap for the base color, sampled by view direction, so the surface looks like a window into another space. Looks neat when combined with shading.
   - `Combined`: Uses both a cubemap and a 2D texture for the base color, blending between them with a mask or slider.
+- **Alpha Source** *(non-opaque modes)*: Where transparency comes from.
+  - `Base Color Alpha`: The alpha channel of the base color texture.
+  - `Alpha Mask`: A separate alpha mask texture, set below.
+- **Alpha Strength** *(non-opaque modes)*: How much the alpha affects transparency. At 0 the material is fully opaque even in a transparent mode; at 1 alpha is used as-is.
+- **Cutout** *(Cutout mode)*: The alpha threshold. Pixels below this value are removed.
 
 ### Textures in this section
 - **Base Color**: The unshaded color of the surface, with a color tint multiplied over it. Includes tiling, offset, scrolling, and **Rotation** (in degrees).
+- **Tint Clamp** *(with Shading on)*: Clamps the material's maximum brightness to the base color plus reflections, specular, and subsurface scattering. This stops bright world lighting from washing the colors out to white.
 - **Base Color (Mirror)** *(Textured Reflection)*: The base color texture that appears in mirrors instead of the regular one.
 - **Cubemap** *(Cubemap and Combined)*: The base color cubemap, with a color tint.
   - **Rotation**: Rotates the cubemap on each axis, in degrees. With **Auto Rotate** on, these values become rotation speeds.
@@ -63,33 +59,28 @@ The **Standard** button in this section's header applies preset values that visu
   - `Specular`: A specular map defines the color of reflections, with a separate smoothness map.
   - `Specular (Alpha Smoothness)`: A specular map with smoothness in its alpha channel, as in Unity's Standard (Specular setup) shader.
   - `Packed Metallic`: Metallic, roughness, occlusion, and height packed into the channels of one texture.
-- **Normal Map**: Determines how light behaves on the surface. Mainly used to fake small details or smooth bevels on sharp edges without adding geometry. The value sets its strength; negative values invert it.
+- **Normal**: Determines how light behaves on the surface. Mainly used to fake small details or smooth bevels on sharp edges without adding geometry. The value sets its strength; negative values invert it.
 - **Metallic** *(Metallic)*: How metallic the surface looks. Higher values reduce the visibility of the base color in favor of reflective color, simulating metal. Lower values look more like plastic. The value is used when no texture is set.
 - **Roughness** *(Metallic)*: How rough or smooth the surface looks. Rougher surfaces scatter more light instead of reflecting it like a mirror, giving blurrier reflections and broader highlights. The value is used when no texture is set.
 - **Specular Map** *(Specular modes)*: The color and brightness of reflections, with a color used when no texture is set. Bright, colored values look metallic; dark gray values look like plastic.
 - **Smoothness** *(Specular)*: A smoothness map (red channel) with a strength multiplier. White is smooth and black is rough.
 - **Smoothness** *(Specular (Alpha Smoothness))*: A multiplier for the smoothness in the specular map's alpha.
 - **Packed Texture** *(Packed Metallic)*: One texture containing the PBR maps.
-  - **Metallic Channel**, **Roughness Channel**, **Occlusion Channel**, and **Height Channel**: Which channel holds each value.
+  - **Metallic**, **Roughness**, **Occlusion**, and **Height**: Which channel holds each value.
   - **Occlusion Strength**: How strongly the packed occlusion darkens the surface.
   - **Height Strength**: Enables parallax height mapping from the height channel, and sets how deep it looks.
-  - **Height Offset** and **Height Samples** *(with height enabled)*: See Height Map below.
-  - **Refinement Steps** and **Height Falloff** *(Coming in the v2.0 update)*: With height enabled. See Refinement Steps and Height Falloff under Height Map below.
+  - **Height Offset** and **Height Samples** *(with height enabled)*: See Height below.
 - **Occlusion** *(non-packed)*: Extra shading that simulates contact shadows in crevices and corners where less light reaches. Darker areas of the map get darker shading. The value sets how strong it is.
-- **Height Map** *(non-packed)*: Uses parallax occlusion mapping to make the surface look like it has real depth. White is high and black is low. The value sets how deep it looks.
-  - **Height Offset**: Moves the whole height map up or down to hide artifacts.
-  - **Height Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more. *Coming in the v2.0 update:* The range is 1 to 16 (8 by default) instead of 1 to 50, and upgrading a material lowers anything above 16 to 16.
-  - **Refinement Steps** *(Coming in the v2.0 update)*: Once the samples find roughly where the view passes under the surface, each refinement step halves the gap around that point to pin down the exact spot, for one more texture sample each. Steps too small to see, like on distant surfaces or ones seen head-on, are skipped, so the value is a maximum and higher values mostly cost up close at sharp angles. They smooth out stepping artifacts more cheaply than extra samples. From 0 to 8 (4 by default).
-  - **Height Falloff** *(Coming in the v2.0 update)*: Fades the parallax out with distance from the camera, so far away avatars skip the cost.
-    - **Min Range**: The distance, in meters, where the fade begins (5 by default).
-    - **Max Range**: The distance, in meters, where the parallax is completely gone (10 by default).
-- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically. *Coming in the v2.0 update:* it's an icon with red, green, and blue stripes in the top right of the **Textures** header.
+- **Height** *(non-packed)*: Uses parallax occlusion mapping to make the surface look like it has real depth. White is high and black is low. The value sets how deep it looks.
+  - **Parallax Offset**: Moves the whole height map up or down to hide artifacts.
+  - **Parallax Samples**: How many steps are used to trace the height. More samples look smoother, especially at sharp angles, but cost more.
+- **Pack Textures** *(Metallic)*: Packs the separate Occlusion, Roughness, Metallic, and Height maps into a single new texture, then switches the workflow to Packed Metallic with the channels set up automatically.
 
 ### Detail Maps
 A second set of textures, usually tiled smaller, layered over the primary maps to add close-up detail.
 - **UV Set**: Which UV channel the detail maps use: `UV0`, `UV1`, or `UV2`.
 - **Base Color**: A detail color texture, with strength and blend mode.
-- **Normal Map**: A detail normal map combined with the primary one, with strength.
+- **Normal**: A detail normal map combined with the primary one, with strength.
 - **Metallic** and **Roughness** *(Metallic and Packed Metallic)*: Detail maps, each with strength and blend mode.
 - **Occlusion**: A detail occlusion map, with strength and blend mode.
 - **Tiling**, **Offset**, **Scrolling**, and **Rotation** *(once a detail map is set)*: Shared by all detail maps.
@@ -134,7 +125,7 @@ Limit individual features with masks. Darker parts of a mask reduce the masked e
 | **Mask 3** | Basic Rim | Environment Rim | Refraction | Specular Blend |
 | **Mask 4** | Emission | Emission Pulse | Filtering | Outline Thickness |
 
-Packed Specular Blend is the reverse of the separate mask: white gives anisotropic highlights and black gives GGX. *Coming in the v1.78 update:* it matches the separate mask (white is GGX), and the [Texture Packer](Utilities#presets) has a preset for each packed mask.
+Packed Specular Blend is the reverse of the separate mask: white gives anisotropic highlights and black gives GGX. A packed mask without an alpha channel reads its alpha as white.
 
 With **Shading** off, a top-level **Masks** section appears instead, with only the Emission, Emission Pulse, Filtering, and Outline Thickness masks (or **Mask 4** when packed).
 
@@ -175,7 +166,6 @@ Dissolves between the base color and a second base color using a noise texture, 
 
 #### General
 - **Static Direction**: Uses a fixed light direction (XYZ) for shading instead of the scene's. Useful for keeping toon shadows consistent in worlds with odd lighting.
-- **Tint Clamp**: Clamps the material's maximum brightness to the base color plus reflections, specular, and subsurface scattering. This stops bright world lighting from washing the colors out to white. *Coming in the v2.0 update:* it's here instead of beside the Base Color texture in [Base](#base).
 - **Direct Occlusion**: Applies ambient occlusion to direct lighting. Requires an occlusion map.
 - **Indirect Occlusion**: Applies ambient occlusion to indirect ambient lighting. Requires an occlusion map.
 
@@ -212,7 +202,7 @@ Used when the world has no realtime light. The shader builds its lighting from t
 - **Ramp 2** *(Manual Blend)*: The softness of a second shadow edge.
 - **Ramp Blend** *(Manual Blend)*: Blends between Ramp 1 and Ramp 2, so you can mix a sharp edge with a soft one.
 - **Offset** *(Manual Blend)*: Moves the shadow edge across the surface. Higher values bring the shadow further into the lit side.
-- **Ramp** *(Ramp)*: The shadow ramp texture. Its left side is used for fully shadowed areas and its right side for fully lit areas. You can also build a ramp with the gradient editor below it and click **Apply** to save it as a texture in `Assets/Mochie/Unity/Textures/Ramps`. *Coming in the v2.0 update:* the texture is saved next to the material instead, named after it (`<material>_ShadowRamp.png`).
+- **Ramp** *(Ramp)*: The shadow ramp texture. Its left side is used for fully shadowed areas and its right side for fully lit areas. You can also build a ramp with the gradient editor below it and click **Apply** to save it as a texture in `Assets/Mochie/Unity/Textures/Ramps`.
 - **Strength**: How dark shadows get. At 0 there are no shadows.
 - **Dithering**: Blends the shadow edge with a dither pattern, for a stylized, halftone-like transition.
 - **Directional Light Shadows**: Receives shadows cast by realtime directional lights. These can be ugly because Unity calculates them at a fairly low resolution.
@@ -231,14 +221,13 @@ Used when the world has no realtime light. The shader builds its lighting from t
 - **Manual Roughness**: Uses a fixed roughness for reflections instead of the surface's roughness.
 - **Stepping**: Posterizes reflections into the set number of brightness steps, for a toon look. Rough areas are affected less.
 - **Specular Occlusion**: Darkens reflections inside shadowed areas of the material.
-- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They fade out as roughness rises. *Coming in the v2.0 update:* They also blur as roughness rises, up to a roughness of 0.5, by the same amount at any screen resolution. They don't render on mobile platforms like Quest.
+- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They blur and fade out as roughness rises.
   - **Strength**: How strongly SSR replaces the other reflections.
   - **Max Steps**: The maximum number of steps each reflection ray takes. More steps reach further but cost more.
   - **Step Size**: How far each step moves. Larger steps reach further with fewer steps but are less precise.
   - **Intersection (L)**: How close a ray must pass to a surface to count as a hit during the initial search. Larger values find more reflections but can cause artifacts.
   - **Intersection (S)**: How close a ray must pass to a surface during the refinement steps. Smaller values are more precise.
   - **Edge Fade**: How far from the edge of the screen SSR fades out, masking edges with no screen information.
-  - **Enable in VR** *(Coming in the v2.0 update)*: Whether SSR is also used for VR players. Turn it off to save performance in VR. When it's off, it's also left out of mirrors for VR players.
 
 SSR requires a render queue of **2501** or above and can only be used on **one material per scene or avatar**. It's *very* expensive, so use it sparingly.
 
@@ -277,17 +266,15 @@ Two matcap layers: **Primary Matcap** and **Secondary Matcap**. A matcap is a te
 - **No Depth in VR**: Uses the center point between the eyes for the matcap in VR, so both eyes see the same image instead of slightly different ones.
 
 ### Subsurface Scattering
-Simulates light passing through thin or translucent areas like ears, fingers, and fabric, so they glow when lit from behind. *Coming in the v2.0 update:* Vertex lights shine through too, point and spot lights fade out with distance instead of filling a hard-edged area around them, the ambient light from light probes shines through from behind, and metallic areas don't let light through.
-- **Thickness Map**: How thick the surface is. White is thick and blocks light; black is thin and lets light through. The value is a power that sharpens or softens the map. *Coming in the v2.0 update:* Thin areas also get more wrapping.
-- **Color**: The color of scattered light, with an optional texture. *Coming in the v2.0 update:* It also colors the light that **Wrapping** carries into the shadowed side, while the lit side keeps the base color.
-  - **Base Color Tint**: Tints the scattered light with the base color. *Coming in the v2.0 update:* When it's off, realtime lights no longer tint the scattered light with the base color anyway, so turn it on if your material relied on that.
-- **Wrapping** *(Coming in the v2.0 update)*: Renamed from **Wrapping Factor**, which had no effect. Lets light wrap around into the shadowed side, like light spreading inside wax, skin, or marble: the shadow's edge moves back, and the band it uncovers takes on the scattered light's color. It moves the edge of the [Shadows](#shadows) **Mode**, so it needs `Manual Blend` or `Ramp`, and it also softens light probe shading when **Spherical Harmonics** is above 0. 0.25 by default; existing materials are set to 0 so they keep their look.
+Simulates light passing through thin or translucent areas like ears, fingers, and fabric, so they glow when lit from behind.
+- **Thickness Map**: How thick the surface is. White is thick and blocks light; black is thin and lets light through. The value is a power that sharpens or softens the map.
+- **Color**: The color of scattered light, with an optional texture.
+  - **Base Color Tint**: Tints the scattered light with the base color.
 - **Direct Strength**: The brightness of light shining through from behind.
-- **Indirect Strength**: A constant amount of scattering added regardless of the light's direction, for a softer, always-present glow. *Coming in the v2.0 update:* The brightness of the ambient light shining through from behind, from light probes, scaled by the lighting's **Indirect Intensity**. Up to 1, and 0.5 by default. Existing materials keep their value, and it used to default to 0, so raise it to see the light from behind.
-- **Shadow Strength** *(Coming in the v2.0 update)*: How much realtime shadows block the light passing through, and the light that wrapping spreads into the shadowed side. Closed meshes lit from behind are in their own shadow, so at 1 they only let light through where they don't shadow themselves. Lower it to let the light through them, at the cost of light also leaking through other objects' shadows. Only applies where the material receives realtime shadows: with a shadow **Mode** other than `Off`, and for directional lights only with **Directional Light Shadows** on. Existing materials are set to 0, since the light used to pass through shadows.
-- **Directionality** *(Coming in the v2.0 update)*: How the light passing through spreads. At 0 it glows the same from every angle, like paper, cloth, or leaves. At 1 it only shows when looking toward the light through the surface, which is how it always worked before. 0.5 by default; existing materials are set to 1 so they keep their look.
-- **Power**: How closely the viewer has to look toward the light to see the glow. Higher values give a tighter glow. *Coming in the v2.0 update:* Only shown when Directionality is above 0.
-- **Distortion**: How much the surface's normals bend the light passing through. Higher values pull the glow away from the parts of the surface facing you and toward its edges. *Coming in the v2.0 update:* Renamed from **Normal Strength**, and only shown when Directionality is above 0.
+- **Indirect Strength**: A constant amount of scattering added regardless of the light's direction, for a softer, always-present glow.
+- **Power**: How closely the viewer has to look toward the light to see the glow. Higher values give a tighter glow.
+- **Normal Strength**: How much the surface's normals bend the light passing through. Higher values spread the glow across more of the surface.
+- **Wrapping Factor**: How far light wraps around the surface into the shadowed side.
 
 ### Basic Rim
 A glow around the edges of the mesh, facing away from the viewer.
@@ -308,20 +295,18 @@ A rim that shows the world's reflections around the edges of the mesh, which hel
 - **Manual Roughness**: Uses a fixed roughness to blur the rim's reflections, instead of the surface's roughness.
 
 ### Refraction
-Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above. *Coming in the v2.0 update:* Turning it on with the Opaque blend mode sets the render queue to 2501 once, if it's below that. It doesn't render on mobile platforms like Quest.
+Shows a distorted view of what's behind the mesh, like looking through glass or water. Requires a render queue of **2501** or above.
 - **Tint**: A color multiplied over the refracted image.
 - **IOR**: Index of refraction. How strongly the view bends; 1 is no bending, and higher values bend more.
 - **Opacity**: How much of the original surface shows on top of the refraction. At 0 the surface is fully see-through.
-- **Chromatic Aberration**: Separates the red, green, and blue channels of the refraction, creating colored fringes. The value sets how far apart they spread.
-- **Blur**: Blurs the refracted image, for frosted glass. The value sets how blurry it gets. *Coming in the v2.0 update:* The blur works like real frosted glass, which scatters light by a fixed angle, so what's behind the surface looks equally blurred from any distance instead of the blur growing over the avatar as you back away. Without Depth Aware, the shader assumes the background is 5 meters behind the surface.
+- **Chromatic Abberation**: Separates the red, green, and blue channels of the refraction, creating colored fringes. The value sets how far apart they spread.
+- **Blur**: Blurs the refracted image, for frosted glass. The value sets how blurry it gets.
   - **Use Roughness**: Scales the blur by the surface's roughness, so rougher areas are blurrier.
-  - **Samples** *(Coming in the v2.0 update)*: The most samples the blur takes, from 1 to 64 (16 by default). Weaker or more distant blurs take only as many as they need, so higher values only cost more where the blur is big on screen. More samples look smoother.
-  - **Depth Aware** *(Coming in the v2.0 update)*: Keeps objects in front of the surface from smearing a blurred halo into the refraction. The blur checks the camera depth texture at each of its samples and leaves out anything in front of the surface. It also uses the real distance to what's behind the surface instead of assuming 5 meters, so objects close behind it stay sharper. VRChat only renders the depth texture when the scene has the Depth Light prefab (in `Packages/Mochie's Unity Shaders/Unity/Prefabs`) or another directional light with shadows, and without it the blur can come out wrong. Only opaque objects are in the depth texture, so transparent ones in front can still leave a halo. It adds a depth texture read to every sample.
 - **Unlit**: The refraction ignores scene lighting.
 - **Dissolve Mask**: A texture that limits the refraction, with tiling, offset, and scrolling. The value is a threshold: areas of the mask darker than it refract, so raising it spreads the refraction.
 
 ### Iridescence
-A shifting rainbow sheen on reflections and specular highlights, like soap bubbles or oil. It only appears on metallic areas. *Coming in the v2.0 update:* With the `Specular` and `Specular (Alpha Smoothness)` workflows, it appears where the specular color is bright.
+A shifting rainbow sheen on reflections and specular highlights, like soap bubbles or oil. It only appears on metallic areas.
 - **Mode**:
   - `Hue Shift`: Shifts the hue of reflections based on viewing angle.
   - `Color Ramp`: Colors reflections using a ramp texture based on viewing angle.
@@ -591,20 +576,18 @@ Overlays the mesh's wireframe.
 
 ### General
 - **Render Queue**: When the material draws relative to other objects. Refraction and SSR need 2501 or above.
-- **Render Queue Offset** *(Coming in the v2.0 update)*: Replaces Render Queue. Offsets the render queue by this value, to change when the material draws relative to other objects. The base queue comes from the blending mode: Geometry (2000) for Opaque, AlphaTest (2450) for Cutout and Dithered, and Transparent (3000) for Fade and Transparent, so the offset carries over when you change the mode. Refraction and SSR need a queue of 2501 or above, so turning Refraction on for an Opaque material sets the offset to 501. Existing materials keep their queue, converted to the matching offset.
 - **Culling**:
   - `Off`: Renders both back and front faces at all times. Only use this if absolutely necessary.
   - `Front`: Culls front faces, only displaying back faces.
   - `Back`: Culls back faces, only displaying front faces.
 - **ZWrite**: Whether the material writes to the depth buffer. Usually on for opaque materials and off for transparent ones.
 - **ZTest**: How the material is depth tested against other objects. `LessEqual` is the default; `Always` draws it on top of everything.
-- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance. Skinned meshes are never instanced, so it only helps regular meshes, like props.
 - **Fallback Shader**: The shader VRChat shows when your shaders are blocked by someone's safety settings: `Unlit`, `Toon`, `Particle`, `Matcap`, `Standard`, `DoubleSided`, or `Hidden`.
 - **Invisible**: Hides the mesh entirely. Useful for toggling visibility with an animation.
 
 ### Near Clipping
-- **Enable**: Clips pixels closer to the camera than the specified range. Useful for keeping your own head or hair out of view in first person. Doesn't apply in mirrors. *Coming in the v2.0 update:* An animation can turn it off, but turning it on only works if it's already on in the material. On PC, the clipping is worked out at the mesh's vertices, so a triangle only gets clipped when one of its corners is within the range.
-- **Mask**: Limits which areas get clipped. White areas clip; black areas never do. *Coming in the v2.0 update:* On PC, the mask is read at the mesh's vertices, so the clipped edge follows the triangles and details smaller than them are lost.
+- **Enable**: Clips pixels closer to the camera than the specified range. Useful for keeping your own head or hair out of view in first person. Doesn't apply in mirrors.
+- **Mask**: Limits which areas get clipped. White areas clip; black areas never do.
 - **Range**: The clipping distance from the camera, in meters.
 
 ### Stencil
