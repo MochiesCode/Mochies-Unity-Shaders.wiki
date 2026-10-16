@@ -2,6 +2,7 @@
 🔒 = Patrons only<br>
 - [Installation & Setup](Installation-and-Setup)
 - [Utilities](Utilities)
+- [Shader Overview](Shader-Overview)
 - [PBR Overview](PBR-Overview)
 
 ---
