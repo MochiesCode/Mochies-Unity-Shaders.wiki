@@ -73,7 +73,7 @@ Matches the [AreaLit](Standard-Shader#arealit) settings. Handy for assigning a s
 
 ## Texture Packer
 
-The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](PBR-Overview#packed-maps)). The button is in the Metallic workflow, and works once at least one of the maps is assigned:
+The **Pack Textures** button combines separate grayscale maps into one packed texture, then switches the material to its packed workflow. Packed textures use fewer texture samples and less memory than separate maps (see [Packed Maps](What-is-PBR#packed-maps)). The button is in the Metallic workflow, and works once at least one of the maps is assigned:
 - **[Standard](Standard-Shader#primary-textures)**: In Primary Textures, and in Detail Textures (Standard only).
 - **[Uber](Uber-Shader#primary-maps)**: In Textures > Primary Maps.
 - **[Glass](Glass-Shader#textures)**: In Surface.
