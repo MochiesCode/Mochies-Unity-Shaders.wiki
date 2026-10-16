@@ -196,7 +196,7 @@ The **Filtering**, **Distortion**, **Opacity** *(non-opaque modes)*, **Cutout**,
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the particles draw relative to other objects. Non-opaque modes start from the Transparent queue (3000); Opaque starts from Geometry (2000), or AlphaTest (2450) with Cutout.
 - **Culling**: Which sides of the particle are drawn: `Off` draws both sides, `Front` hides front faces, and `Back` hides back faces.
 - **ZTest**: How the particle is depth tested against other objects. The default, `LessEqual`, hides it behind closer objects; `Always` draws it on top of everything.
-- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance.
+- **Enable GPU Instancing** *(Coming in the v2.0 update)*: Lets many copies of the same mesh with this material render in one batch, which helps performance. This only affects regular mesh objects. Particle Systems instance mesh particles through **Enable GPU Instancing** in their own **Renderer** module (Render Mode `Mesh`), whether this is on or not.
 - **Stencil**: Advanced settings for the stencil buffer, which lets materials mask each other. Outlines' **Stencil Mode** changes these automatically.
   - **Reference Value**: The value compared against and written to the stencil buffer.
   - **Pass Operation**: What happens to the stencil buffer when both the stencil and depth tests pass.
