@@ -289,4 +289,3 @@ Drives effects from [VRChat AudioLink](https://github.com/llealloo/vrc-udon-audi
 *Coming in the v2.0 update:* the render queue moves here from [General](#general), where it's set directly instead of with an offset.
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the effect draws relative to other effects and objects. It starts from Overlay-2 (3998), since screen effects usually need to render after everything they affect. Existing materials keep their queue, converted to the matching offset.
-- **Enable GPU Instancing** *(🔒 Screen FX X)*: Lets many copies of the same mesh with this material render in one batch.

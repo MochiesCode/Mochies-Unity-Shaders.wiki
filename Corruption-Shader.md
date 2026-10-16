@@ -34,4 +34,3 @@ The shape of the corrupted area.
 *Coming in the v2.0 update:* the render queue moves here from the top of the inspector, where it's set directly instead of with an offset.
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the material draws relative to other objects. It starts from Transparent (3000). Existing materials keep their queue, converted to the matching offset.
-- **Enable GPU Instancing**: Lets many copies of the same mesh with this material render in one batch, which helps performance.
