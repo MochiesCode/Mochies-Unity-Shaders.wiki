@@ -173,8 +173,10 @@
 <details>
 <summary><a href="LED-Screen-Shader">LED Screen</a></summary>
 
+- [Shader Variant](LED-Screen-Shader#shader-variant)
 - [Image](LED-Screen-Shader#image)
 - [Panel](LED-Screen-Shader#panel)
+- [Surface](LED-Screen-Shader#surface)
 - [Render Settings](LED-Screen-Shader#render-settings)
 
 </details>
