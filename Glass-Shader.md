@@ -5,7 +5,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 | Variant | Description |
 | :--- | :--- |
 | **`Mochie/Glass`** | Single-pass refractive glass. |
-| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling setting. |
+| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling setting. *Coming in the v2.0 update:* in Grabpass mode, each Two Pass object captures the screen again after drawing its back faces, so the cost adds up with many of them. With GPU instancing, copies of the same mesh share one capture. |
 
 ## Shader Variant
 
