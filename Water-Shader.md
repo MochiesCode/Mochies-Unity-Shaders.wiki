@@ -163,7 +163,7 @@ Waves driven by an animated height texture array.
 - **Speed**: How fast the flipbook plays.
 
 ### Mask
-*Noise Texture, Voronoi, and Flipbook modes.* Limits where the offset applies, with strength and channel selection.
+*Noise Texture, Voronoi, and Flipbook modes.* Limits where the offset applies, with strength and channel selection. It doesn't affect Voronoi waves.
 
 ### Subsurface Scattering
 *When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color. It shifts the Surface Tint toward its color on the crests.
