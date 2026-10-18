@@ -157,7 +157,7 @@ The metallic settings have no effect with the Specular primary workflow.
 - **Environment Reflections**: Reflections of the surroundings from reflection probes. Supports box projection and blending between two probes. The value sets their brightness.
 - **Screen Space Reflections** *(Standard only)*: Adds reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly.
   - **Edge Fade**: How far from the edge of the screen SSR fades out. This hides the edges, where there's no screen information to reflect. At 0 the reflections cut off sharply.
-  - **Depth**: How far from the surface objects are picked up in the reflection. Larger values reach further but lose precision for close objects.
+  - **Depth**: How far reflection rays reach, about 100 times this value in meters (about 20 m at 0.2). Objects further away only show in the probe reflections. Larger values reach further, but miss thin objects and leave a gap where objects meet the surface.
   - **Enable in VR**: Whether SSR is also used for VR players. Turn it off to save performance in VR.
 - **Fresnel** *(Unity Standard model)*: Makes reflections stronger at glancing angles, the way real surfaces reflect more when viewed edge-on. The value sets how strong the effect is.
 - **Contact Hardening**: Sharpens reflections where the surface is close to the reflected object, like a floor meeting a wall. Only works with box-projected reflection probes.

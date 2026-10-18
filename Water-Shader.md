@@ -75,7 +75,7 @@ A second normal map, enabled with its toggle, blended with the first. Scrolling 
 - **Strength**: Brightness of the reflections.
 - **Screenspace Reflections** *(Environment and Cubemap modes, in Grabpass mode with Depth Effects on)*: Adds reflections of whatever is visible on screen, on top of the probe or cubemap reflections. Only smooth water (roughness below about 0.3) gets them. The value sets their strength.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
-  - **Depth**: The distance from the surface at which objects will appear in screenspace reflections. Larger values will lose precision for closer objects.
+  - **Depth**: How far reflection rays reach, about 100 times this value in meters (about 20 m at 0.2). Objects further away only show in the probe reflections. Larger values reach further, but miss thin objects and leave a gap where objects meet the surface.
   - **Enable SSR in VR**: Whether SSR is also used for VR players.
 - **Apply to Backfaces**: Shows reflections on the underside of the surface too, when viewed from below.
 
