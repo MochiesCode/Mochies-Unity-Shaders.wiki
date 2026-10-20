@@ -5,7 +5,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 | Variant | Description |
 | :--- | :--- |
 | **`Mochie/Glass`** | Single-pass refractive glass. |
-| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, or the Culling Mode setting. |
+| **`Mochie/Glass (Two Pass)`** | Renders back faces before front faces, so the back of a closed object (bottles, orbs) shows through the front. Doesn't include Mesh Refraction, screen space reflections, the emission Parallax Offset, the Bakery lightmap modes, or the Culling Mode setting. |
 
 ## Surface
 
@@ -45,7 +45,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 ## Specularity
 
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections.
+- **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections. In the Metallic workflow they can't be combined with Droplets or Automatic rain, emission, and a normal map (or a Bakery `SH` or `RNM` lightmap) all at once: together they need more textures than the shader can sample, and the material turns pink. The Packed Metallic workflow needs two fewer.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: How far reflection rays reach, about 100 times this value in meters (about 20 m at 0.2). Objects further away only show in the probe reflections. Larger values reach further, but miss thin objects and leave a gap where objects meet the surface.
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
@@ -55,7 +55,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 
 Enabled with the **Emission** checkbox. Emission adds color after all lighting calculations, so the glass appears to glow.
 - **Global Illumination**: Whether the emission lights up the surrounding scene when lighting is baked or calculated in realtime (`Realtime`, `Baked`, or `None`).
-- **Color**: The emission map and its HDR color, with tiling and offset.
+- **Color**: The emission map and its HDR color, with tiling and offset. Only the color's red channel is used, as a brightness multiplier, so the glow keeps the map's own colors (a pure green or blue color turns it off).
 - **Strength**: Multiplies the brightness of the emission.
 - **Parallax Offset** *(Glass only)*: Pushes the emission back behind the surface, so it appears to be inside or behind the glass, like a neon sign behind a frosted window. Deeper emission is bent more by the normal map and rain, and blurred more by rough glass.
 - **Blur Quality** and **Blur Strength** *(Premultiplied and Opaque, with a Parallax Offset)*: The same settings as in [Refraction](#refraction-grabpass). They blur the offset emission; the blur increases with the Parallax Offset and the roughness.
@@ -92,15 +92,15 @@ Adds animated rain to the surface's normals, which also bends the view through t
 
 ## Lightmap Settings
 
-- **Bakery Mode**: Support for the third-party lightmapper Bakery's directional lightmap modes: `None`, `SH`, `RNM`, or `MonoSH`. Match this to the directional mode used in your Bakery bake. See the Bakery documentation for details.
-- **Bakery Specular Highlights**: Adds specular highlights from the directional information in Bakery lightmaps. The value sets their brightness. Requires one of the Bakery modes.
+- **Bakery Mode** *(Glass only)*: Support for the third-party lightmapper Bakery's directional lightmap modes: `None`, `SH`, `RNM`, or `MonoSH`. Match this to the directional mode used in your Bakery bake. See the Bakery documentation for details.
+- **Bakery Specular Highlights** *(Glass only)*: Adds specular highlights from the directional information in Bakery lightmaps, in the `SH` and `MonoSH` modes (`RNM` doesn't add any). The value has no effect.
 - **Apply Lightmaps to**: What the lightmap (and other baked lighting, like light volumes) darkens.
   - `Final Color`: Applies lightmaps to the final color output. This is much more visible, but can result in very unrealistic visuals if the grabpass is darkened or lightened too much.
   - `Specularity`: Applies lightmaps only to specularity. This is more realistic, but often far less discernible.
 - **Lightmap UV Distortion**: How much the normal map and rain warp the lightmap, so baked lighting follows the surface detail.
 - **Lightmap Strength** *(Grabpass and Premultiplied)*: How much the lightmap darkens the glass. At 0 the lightmap is ignored. The lightmap is softened on transparent glass, so only its darker areas have an effect.
 - **Lightmap Saturation** *(Grabpass and Premultiplied)*: The color intensity of the lightmap on the glass. Lower values give more neutral lighting.
-- **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
+- **Bicubic Lightmap Sampling**: Has no effect: Glass samples lightmaps with regular bilinear filtering either way.
 - **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.
 
 ## Light Volumes
@@ -108,7 +108,7 @@ Adds animated rain to the surface's normals, which also bends the view through t
 Support for [VRChat Light Volumes](https://github.com/REDSIM/VRCLightVolumes), which provide higher quality, more localized baked lighting than Unity's light probes. Enabled by default. Transparent glass that isn't lightmapped is only darkened by baked lighting through light volumes, not light probes.
 - **Strength**: How strongly light volumes light the glass. In Opaque mode, lower values blend back toward regular light probe lighting. At 0 they have no effect.
 - **Additive Volumes**: Enables additive light volumes, which add extra light on top of lightmapped glass. The value sets their brightness. See the Light Volumes documentation for more info.
-- **Specular Highlights**: Specular highlights derived from VRC Light Volumes. The value sets their brightness.
+- **Specular Highlights**: Specular highlights derived from VRC Light Volumes. The value has no effect.
 - **Bias**: Offsets the sampling position of the light volume along the surface normal to help avoid light leaking.
 
 ## LTCGI
