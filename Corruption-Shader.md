@@ -9,7 +9,7 @@ What's seen through the corrupted area.
 - **Color**: The star texture and its HDR color. The color tints the background, and its alpha sets the opacity of the whole effect.
 - **Cubemap**: Replaces the star texture with a cubemap, seen in every direction like a skybox.
 - **Samples** *(Star Texture)*: How many layers of stars should appear. Each layer rotates around a different axis, so they drift past each other. More samples is less performant.
-- **Sample Blending** *(Star Texture)*: How the star layers combine: `Add`, `Multiplyx2`, `Overlay`, or `Screen`.
+- **Sample Blending** *(Star Texture)*: How the star layers combine. `Add` adds them together. The other options don't do what their names say: `Multiplyx2` combines the layers like Overlay, `Overlay` combines them like Screen, and `Screen` averages each layer with the ones before it, so the last layers show the most.
 - **Scale** *(Star Texture)*: How many times the star texture repeats horizontally and vertically. Higher values give smaller, denser stars.
 - **Brightness**: Multiplies the brightness of the stars or cubemap.
 - **Rotation Speed** *(Star Texture)*: How fast the star layers rotate.

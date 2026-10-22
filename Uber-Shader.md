@@ -501,7 +501,7 @@ Fades the mesh out with distance from the viewer. Requires a non-opaque blending
 - **Intensity** *(Clip)*: How strongly the rim color shows.
 - **Width** *(Clip)*: How wide the rim is.
 - **Min Range** *(Noise)*: The distance where the mesh starts dissolving.
-- **Max Range** *(Noise)*: The distance where the mesh is fully gone.
+- **Max Range** *(Noise)*: Sets how far the dissolve reaches. The mesh is fully gone halfway between Min Range and Max Range.
 
 ### Dissolve
 - **Style**:

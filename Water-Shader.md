@@ -295,7 +295,7 @@ Turn off **Cast Shadows** on the Mesh Renderer of transparent water before bakin
 - **Lightmap Strength**: How much the lightmap darkens the water. At 0 the water ignores the lightmap. The lightmap is softened on water, so only its darker areas have an effect.
 - **Lightmap Saturation**: The color intensity of the lightmap on the water. Lower values give more neutral lighting.
 - **Depth Fog Contribution**: How much of the depth fog color is added to the water's emission when baking lightmaps, so the fog color lights up the surrounding scene.
-- **Bicubic Lightmap Sampling**: Samples lightmaps using bicubic filtering to hide aliasing on shadows. Provides a smooth gradient on otherwise low resolution shadows.
+- **Bicubic Lightmap Sampling**: Has no effect: Water samples lightmaps with regular bilinear filtering either way.
 - **Ignore Realtime GI**: When enabled this material will ignore Enlighten realtime GI.
 
 ## Render Settings
