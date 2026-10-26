@@ -143,7 +143,7 @@ A second set of textures layered over the primary ones, usually tiled much small
 
 ### Packed Detail Settings *(Standard only, Packed Metallic)*
 - **Metallic Channel**, **Roughness Channel** (or **Smoothness Channel**), and **Occlusion Channel**: Which channel of the packed detail map holds each value.
-- **Metallic Blend**, **Roughness Blend**, and **Occlusion Blend** *(Blend mask mode)*: How each detail value combines with the primary value.
+- **Metallic Blend**, **Roughness Blend**, and **Occlusion Blend** *(Blend mask mode)*: How each detail value combines with the primary value. With `Alpha`, all three blend by the packed detail map's alpha channel, which isn't used for anything else.
 - **Metallic Strength**, **Roughness Strength** (or **Smoothness Strength**), and **Occlusion Strength**: How strongly each detail value is applied.
 
 The metallic settings have no effect with the Specular primary workflow.

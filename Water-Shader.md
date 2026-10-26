@@ -51,7 +51,7 @@ Normal maps shape the small waves and ripples on the surface, which drive the re
 A second normal map, enabled with its toggle, blended with the first. Scrolling the two in different directions gives natural-looking, non-repeating motion. It has the same settings as Primary.
 
 ### Flipbook *(Flipbook mode)*
-- **Flipbook**: An animated normal map texture array. Convert GIFs with **Tools > Mochie > Convert to Flipbook Asset**.
+- **Flipbook**: An animated normal map texture array. Convert GIFs with [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset).
 - **Scale**: How many times the flipbook repeats.
 - **Strength**: How pronounced the ripples are.
 - **Speed**: How fast the flipbook plays.
@@ -103,7 +103,7 @@ Enabled with the **Emission** checkbox. Emission adds color after all lighting c
 
 Makes the normal maps, foam, and optionally emission flow in different directions across the surface, like a river bending around rocks.
 
-- **Flow Map**: A texture whose red and green channels set the direction of the flow at each point. Mid-gray (0.5) means no movement. Includes a UV set selector (`UV0`–`UV3`).
+- **Flow Map**: A texture whose red and green channels set the direction of the flow at each point. Mid-gray (0.5) means no movement. Includes a UV set selector (`UV0`–`UV3`), which only applies in `UV` [Texture Coordinate Space](#render-settings). In `World` the flow map uses the world coordinates like the other textures.
 - **Blend Noise** *(Separate Texture source)*: Each normal map (and some other textures) is sampled twice with different UVs. This texture determines the pattern for blending between the two samples, which hides the moment the flow resets.
 - **Flow Map Scale**: How many times the flow map repeats.
 - **Blend Noise Scale**: How many times the blend noise repeats.
@@ -129,18 +129,21 @@ Waves driven by a scrolling noise texture.
 - **Remap**: Remaps the noise to the range vertices move in, from -1 (full downward) to 1 (full upward).
 
 ### Gerstner Waves
-Physically based ocean waves with sharp crests and wide troughs. Up to three waves are combined.
+Physically based ocean waves with sharp crests and wide troughs. Up to four waves are combined.
 
-For best results ensure your base mesh is a plane of approximately 10m x 10m (before scaling in the scene). Also don't be afraid to use extremely large or small values, these settings vary significantly depending on the scale you're working at.
+In `UV` [Texture Coordinate Space](#render-settings) the waves scale with the object, so for best results use a base mesh of about 10m x 10m (before scaling in the scene), like Unity's Plane. In `World` they're in world units, whatever the mesh's size. Don't be afraid to use very large or small values, since these settings vary a lot with the scale you're working at.
 
 #### Global
 - **Strength**: Multiplies the strength of all waves.
 - **Scale**: Multiplies the scale (wavelength) of all waves.
 - **Speed**: Multiplies the speed of all waves.
 - **Recalculate Normals**: Recalculates the mesh's normals from the waves, so lighting and reflections follow their shape.
-- **Mask**: Limits where waves appear, with strength and channel selection, tiling, and offset. Useful for calming the water near a shore.
+- **Warp Strength**: Bends the wave crests with slowly moving noise, so the combined waves don't form a visibly repeating pattern. Higher values give more irregular, wandering crests. 0 turns it off. At high values the recalculated normals stop matching the wave shape exactly.
+- **Warp Scale**: The frequency of the noise. Lower values give broader bends. Keep the bends several times wider than the largest wave, or the waves distort instead of curving.
+- **Warp Speed**: How fast the noise changes over time.
+- **Mask**: Limits where waves appear, with strength and channel selection, tiling, and offset. Useful for calming the water near a shore. It always uses the mesh's first UV set (UV0), even in `World` [Texture Coordinate Space](#render-settings), and ignores the Texture Coordinate Scale.
 
-#### Wave 1, Wave 2, and Wave 3
+#### Wave 1, Wave 2, Wave 3, and Wave 4
 Every wave has the same settings. A wave with a Strength of 0 is skipped.
 - **Strength**: How steep and tall the wave is. Higher values give sharper crests.
 - **Scale**: The wavelength. Higher values give longer, larger waves.
@@ -163,10 +166,10 @@ Waves driven by an animated height texture array.
 - **Speed**: How fast the flipbook plays.
 
 ### Mask
-*Noise Texture, Voronoi, and Flipbook modes.* Limits where the offset applies, with strength and channel selection. It doesn't affect Voronoi waves.
+*Noise Texture, Voronoi, and Flipbook modes.* Limits where the offset applies, with strength and channel selection. It doesn't affect Voronoi waves. Like the Gerstner mask, it always uses the mesh's first UV set (UV0) and ignores the Texture Coordinate Scale.
 
 ### Subsurface Scattering
-*When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color. It shifts the Surface Tint toward its color on the crests.
+*When a vertex offset mode is on.* Light shining through the thin tops of waves, which gives crests a glowing, translucent color. It tints the [Depth Fog](#depth-fog) color on the crests, so it only shows with Depth Fog on.
 - **Tint**: The color of the light through the crests.
 - **Strength**: How strongly the crests take on the tint.
 - **Brightness**: Multiplies the tint's brightness.
@@ -268,11 +271,11 @@ The AreaLit package files **must** be inside a folder named `AreaLit` (case sens
 
 ## Tessellation 🔒
 
-Subdivides the mesh on the GPU near the viewer, so waves stay smooth up close without needing a dense mesh everywhere.
+Subdivides the mesh on the GPU near the viewer, so waves stay smooth up close without needing a dense mesh everywhere. The mesh is only subdivided while a [Vertex Offset](#vertex-offset) mode is on, since without one the extra vertices wouldn't change anything.
 
 - **Vertex Offset Mask**: Fades the vertex offset out over the same distance range as the tessellation, so distant, less-subdivided water stays flat instead of looking jagged.
 - **Min Factor**: How much the mesh is subdivided at and beyond the Max Distance.
-- **Max Factor**: How much the mesh is subdivided within the Min Distance. Higher values give smoother waves but cost more.
+- **Max Factor**: How much the mesh is subdivided within the Min Distance. Higher values give smoother waves but cost more. In `World` [Texture Coordinate Space](#render-settings) it's multiplied by the object's scale, so a scaled-up mesh keeps the same wave detail up close.
 - **Min Distance**: The distance, in meters, within which tessellation is at its Max Factor.
 - **Max Distance**: The distance, in meters, beyond which tessellation drops to its Min Factor.
 
@@ -302,14 +305,14 @@ Turn off **Cast Shadows** on the Mesh Renderer of transparent water before bakin
 
 - **Render Queue Offset**: Offsets the render queue by this value, to change when the water draws relative to other objects.
 - **Stencil Reference**: The stencil value the water writes wherever its surface is drawn. [Underwater Visuals](Underwater-Visuals) uses it to keep its caustics off the water's surface, so both materials must use the same value.
-- **Transparency Mode**: How the water handles transparency. Transparent water with **ZWrite** on casts a solid realtime shadow.
+- **Transparency Mode**: How the water handles transparency. Only `Opaque` water casts realtime shadows, since the shadow can't be transparent.
   - `Opaque`: The water is solid. Cheapest, and good for stylized water or lava.
   - `Premultiplied`: Alpha-blended transparency without refraction.
   - `Grabpass`: The water refracts and tints the scene behind it. Required for depth effects.
 - **Culling Mode**: Which sides of the mesh are drawn. Set it to `Off` to see the underside of the water from below.
 - **ZWrite**: Whether the water writes to the depth buffer. It's set automatically when you change the Transparency Mode (on for Opaque, off otherwise), but can be overridden afterward.
 - **Depth Effects** *(Grabpass)*: Enables depth-based effects: Caustics, Depth Fog, Edge Fade, depth-based foam, and SSR. Requires a **Depth Light** prefab in the scene.
-- **Texture Coordinate Space**: How textures are mapped.
-  - `UV`: Uses the regular UVs baked into the mesh.
-  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water.
+- **Texture Coordinate Space**: How textures and vertex offsets are mapped.
+  - `UV`: Uses the regular UVs baked into the mesh. Vertex offsets are applied in the mesh's own space, so they scale with the object.
+  - `World`: Uses the world space coordinates of the mesh as UVs, so textures stay seamless across separate water meshes. The **Swizzle** sets which two axes are used; `XZ` is usual for water. Vertex offsets are calculated from world position in world units too, so waves line up across separate meshes and aren't affected by the object's scale or rotation, and the remaining axis of the Swizzle is the direction they push the surface. Normal maps follow the world coordinates instead of rotating with the mesh. A scaled-up mesh needs more vertices to hold the same wave detail, which Water (Tessellated) adds (see [Max Factor](#tessellation-)).
 - **Texture Coordinate Scale**: Multiplies the coordinates of all textures, so higher values tile them more often. UV and World modes keep separate values.

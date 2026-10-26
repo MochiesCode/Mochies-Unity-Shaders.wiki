@@ -125,7 +125,7 @@ Limit individual features with masks. Darker parts of a mask reduce the masked e
 | **Mask 3** | Basic Rim | Environment Rim | Refraction | Specular Blend |
 | **Mask 4** | Emission | Emission Pulse | Filtering | Outline Thickness |
 
-Packed Specular Blend is the reverse of the separate mask: white gives anisotropic highlights and black gives GGX. A packed mask without an alpha channel reads its alpha as white.
+Packed Specular Blend works like the separate mask: white gives GGX highlights and black gives anisotropic. A packed mask without an alpha channel reads its alpha as white. The [Texture Packer](Utilities#presets) has a preset for each packed mask.
 
 With **Shading** off, a top-level **Masks** section appears instead, with only the Emission, Emission Pulse, Filtering, and Outline Thickness masks (or **Mask 4** when packed).
 
@@ -376,7 +376,7 @@ Color adjustments for the material. The **Filtering** mask limits where they app
 
 Two layers: **Primary Layer** and **Secondary Layer**, for animated textures like screens, tattoos, or eyes. Each has:
 - **Mode**: The type of animation.
-  - `Flipbook`: A texture array. Convert GIFs with **Tools > Mochie > Convert to Flipbook Asset**.
+  - `Flipbook`: A texture array. Convert GIFs with [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset).
   - `Sprite Sheet`: A grid of frames in one texture.
 - **Flipbook Asset** or **Sprite Sheet**: The animation, with an HDR color and **Blending** (`Add`, `Sub`, `Mul`, `Mulx2`, `Overlay`, `Screen`, or `Lerp`). The animation's alpha controls where it appears.
 - **Brightness**: Multiplies the brightness of the animation.

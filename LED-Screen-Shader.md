@@ -12,7 +12,7 @@ The **LED Screen Shader** (`Mochie/LED Screen`) emulates the red, green, and blu
 - **Main Texture**: The image shown on the screen, such as a video player's render texture. It's multiplied by the **Color** below it. With a texture set, it has:
   - **Tiling** and **Offset**: Scale and shift the image on the screen.
   - **Scrolling**: How fast the image moves on each axis.
-- **Flipbook**: The toggle next to the texture. When on, the texture slot becomes **Flipbook**, which shows an animated texture array instead of the Main Texture. Convert GIFs with **Tools > Mochie > Convert to Flipbook Asset**. With a flipbook set, it has:
+- **Flipbook**: The toggle next to the texture. When on, the texture slot becomes **Flipbook**, which shows an animated texture array instead of the Main Texture. Convert GIFs with [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset). With a flipbook set, it has:
   - **Tiling** and **Offset**: Scale and shift the flipbook on the screen.
   - **FPS**: How many frames of the flipbook play per second.
 - **Roughness**: How rough the screen's surface is, which blurs its reflections. The value multiplies the map, with tiling and offset. Low values give a glossy screen.

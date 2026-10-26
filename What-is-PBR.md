@@ -116,7 +116,7 @@ This is the common **ORM** layout (occlusion, roughness, metallic) used by Unrea
 
 **Channel selectors** under the packed map let you read any other layout. Check them whenever a packed material looks wrong:
 - **Uber**'s selectors default to metallic in red and occlusion in blue. Its **Pack Textures** button sets them for you, but if you assign an ORM texture yourself, set **Metallic** to `Blue` and **Occlusion** to `Red`.
-- **Standard**'s packed detail map uses the same red, green, and blue layout. Its alpha channel isn't height.
+- **Standard**'s packed detail map uses the same red, green, and blue layout. Its alpha channel isn't height: it's the alpha that the detail maps' `Alpha` blend mode blends with.
 
 ### Other Common Layouts
 | Layout | From | Red | Green | Blue | Alpha | Setup in Standard |
@@ -128,7 +128,8 @@ This is the common **ORM** layout (occlusion, roughness, metallic) used by Unrea
 Swapping from Unity's Standard shader with [Global Standard Settings](Utilities#global-standard-settings) doesn't carry over the smoothness stored in the metallic map's alpha, so set up the Metallic Smoothness layout by hand afterwards.
 
 ### Making Packed Maps
-- **Pack Textures button**: In the Metallic workflow of Standard (primary and detail maps), Uber, Glass, and Particles. Assign the separate maps and click **Pack Textures**. It packs them into the layout above, saves the texture next to the material, assigns it, switches the workflow to Packed Metallic, and sets the channel selectors. See [Texture Packer](Utilities#texture-packer).
+- **Pack Textures button**: In the Metallic workflow of Standard (primary and detail maps), Uber, Glass, and Particles. Assign the separate maps and click **Pack Textures**. It packs them into the layout above, saves the texture next to the material, assigns it, switches the workflow to Packed Metallic, and sets the channel selectors. See [Pack Textures Button](Utilities#pack-textures-button).
+- **Texture Packer**: **Tools > Mochie > Texture Packer** packs maps into any layout, with presets for the ones above, previews, and per-channel adjustments like inverting a smoothness map. See [Texture Packer](Utilities#texture-packer).
 - **Export them packed**: Substance 3D Painter and other tools can write packed maps directly. See [Authoring Tools](#authoring-tools).
 - **Image editors**: In Photoshop, paste each grayscale map into its channel in the **Channels** panel, and save as a 32-bit TGA if it has an alpha channel. Photoshop's PNGs treat alpha as transparency and throw away the color underneath fully transparent areas. In GIMP, use **Colors > Components > Compose** with each map as a layer, and turn on **Save color values from transparent pixels** when exporting a PNG.
 
@@ -148,7 +149,7 @@ To fix a DirectX map:
 ## Texture Import Settings
 
 - **Texture Type**: Set normal maps to `Normal map`, or their lighting comes out wrong.
-- **Compression**: For packed maps without alpha, `Normal Quality` (DXT1 on PC) is half the size of `High Quality` (BC7 on PC), but it compresses the channels together, so detail from one map can bleed into the others as blocky artifacts. Switch to `High Quality` if you see them. With alpha, `Normal Quality` (DXT5) is the same size as `High Quality`, so use `High Quality`.
+- **Compression**: For packed maps without alpha, `Normal Quality` (DXT1 on PC) is half the size of `High Quality` (BC7 on PC), but it compresses the channels together, so detail from one map can bleed into the others as blocky artifacts. Switch to `High Quality` if you see them. With alpha, `Normal Quality` (DXT5) is the same size as `High Quality`, so use `High Quality`. The [Pack Textures button](Utilities#pack-textures-button) and the [Texture Packer](Utilities#texture-packer) set this for you.
 - **Max Size**: Unity imports textures at up to 2048 by default. Raise it to use a larger texture at full resolution.
 - **Generate Mip Maps**: Leave it on. Without mip maps, textures shimmer and sparkle at a distance.
 
@@ -183,7 +184,8 @@ Be careful with photo textures labeled "diffuse" from older sources. They often 
 Photoshop, GIMP, Krita, and Affinity Photo work for editing maps, inverting smoothness, and packing channels by hand (see [Making Packed Maps](#making-packed-maps)). [Materialize](https://boundingboxsoftware.com/materialize/) is a free tool that generates normal, height, roughness, and occlusion maps from a single photo.
 
 ### Built-In Tools
-- **[Texture Packer](Utilities#texture-packer)**: Packs separate maps into one packed map from the inspector.
+- **[Pack Textures button](Utilities#pack-textures-button)**: Packs separate maps into one packed map from the inspector.
+- **[Texture Packer](Utilities#texture-packer)**: Packs any channel of any texture into one texture, with previews, per-channel filtering, and presets for common layouts.
 - **Standard's [Debug](Standard-Shader#debug) view**: Displays one input on the material, like base color, roughness, metallic, occlusion, height, or normals, so you can check your textures in the scene. **Debug View** in [Global Standard Settings](Utilities#global-standard-settings) switches every Standard material in the scene at once, which makes inconsistent textures easy to spot.
 - **Uber's filters**: The [Metallic Filter](Uber-Shader#metallic-filter) and the other filters remap and adjust maps without editing the textures, with a grayscale preview.
 
