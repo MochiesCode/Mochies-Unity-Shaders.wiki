@@ -1,4 +1,4 @@
-The **Uber Shader** (`Mochie/Uber`) is a feature-rich shader for VRChat **avatars**. It combines toon-style shadows with PBR materials, and adds lighting controls, dual matcaps, outlines, subsurface scattering, refraction, flipbooks, AudioLink, near-clip culling, and mirror-specific behavior. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`.
+The **Uber Shader** (`Mochie/Uber`) is a feature-rich shader for VRChat **avatars**. It combines toon-style shadows with PBR materials, and adds lighting controls, dual matcaps, outlines, subsurface scattering, refraction, flipbooks, AudioLink, near-clip culling, and mirror-specific behavior.
 
 ## 📌 Variants
 
@@ -221,7 +221,7 @@ Used when the world has no realtime light. The shader builds its lighting from t
 - **Manual Roughness**: Uses a fixed roughness for reflections instead of the surface's roughness.
 - **Stepping**: Posterizes reflections into the set number of brightness steps, for a toon look. Rough areas are affected less.
 - **Specular Occlusion**: Darkens reflections inside shadowed areas of the material.
-- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They blur and fade out as roughness rises.
+- **Screen Space Reflections**: Adds reflections of whatever is visible on screen, on top of the other reflections. They blur and fade out as roughness rises. Requires the Depth Light prefab (in `Assets/Mochie/Unity/Prefabs`).
   - **Strength**: How strongly SSR replaces the other reflections.
   - **Max Steps**: The maximum number of steps each reflection ray takes. More steps reach further but cost more.
   - **Step Size**: How far each step moves. Larger steps reach further with fewer steps but are less precise.

@@ -1,4 +1,4 @@
-The **Standard Shader** (`Mochie/Standard`) is a PBR shader for **world** surfaces. It features extra sampling modes, parallax occlusion mapping, rain and puddles, wind, and support for Bakery, VRChat Light Volumes, LTCGI, and AreaLit. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled.
+The **Standard Shader** (`Mochie/Standard`) is a PBR shader for **world** surfaces. It features extra sampling modes, parallax occlusion mapping, rain and puddles, wind, and support for Bakery, VRChat Light Volumes, LTCGI, and AreaLit.
 
 ## 📌 Variants
 
@@ -155,7 +155,7 @@ The metallic settings have no effect with the Specular primary workflow.
 
 - **Specular Highlights**: Bright highlights where realtime lights reflect off the surface, using a GGX distribution. The value sets their brightness. Baked lights don't create highlights unless you use Bakery's lightmap specular.
 - **Environment Reflections**: Reflections of the surroundings from reflection probes. Supports box projection and blending between two probes. The value sets their brightness.
-- **Screen Space Reflections** *(Standard only)*: Adds reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly.
+- **Screen Space Reflections** *(Standard only)*: Adds reflections of whatever is visible on screen, on top of probe reflections. Only smooth surfaces (roughness below about 0.3) get them, and they're hidden in mirrors. The value sets their strength. They can be expensive, so use them sparingly. Requires the Depth Light prefab (in `Assets/Mochie/Unity/Prefabs`) or any directional light with shadows.
   - **Edge Fade**: How far from the edge of the screen SSR fades out. This hides the edges, where there's no screen information to reflect. At 0 the reflections cut off sharply.
   - **Depth**: How far reflection rays reach, about 100 times this value in meters (about 20 m at 0.2). Objects further away only show in the probe reflections. Larger values reach further, but miss thin objects and leave a gap where objects meet the surface.
   - **Enable in VR**: Whether SSR is also used for VR players. Turn it off to save performance in VR.

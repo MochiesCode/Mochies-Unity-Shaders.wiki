@@ -1,4 +1,4 @@
-The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfaces like windows, display cases, bottles, and frosted glass, with optional rain. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled.
+The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfaces like windows, display cases, bottles, and frosted glass, with optional rain.
 
 ## 📌 Variants
 
@@ -45,7 +45,7 @@ The **Glass Shader** (`Mochie/Glass`) is a refractive shader for **world** surfa
 ## Specularity
 
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections. In the Metallic workflow they can't be combined with Droplets or Automatic rain, emission, and a normal map (or a Bakery `SH` or `RNM` lightmap) all at once: together they need more textures than the shader can sample, and the material turns pink. The Packed Metallic workflow needs two fewer.
+- **Screen Space Reflections** *(Glass only, Grabpass mode)*: Reflections of whatever is visible on screen, on top of the probe reflections. They only appear on smooth glass (roughness below about 0.3). The value (up to 1) sets how strongly they replace the probe reflections. In the Metallic workflow they can't be combined with Droplets or Automatic rain, emission, and a normal map (or a Bakery `SH` or `RNM` lightmap) all at once: together they need more textures than the shader can sample, and the material turns pink. The Packed Metallic workflow needs two fewer. Requires the Depth Light prefab (in `Assets/Mochie/Unity/Prefabs`) or any directional light with shadows.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information.
   - **Depth**: How far reflection rays reach, about 100 times this value in meters (about 20 m at 0.2). Objects further away only show in the probe reflections. Larger values reach further, but miss thin objects and leave a gap where objects meet the surface.
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.

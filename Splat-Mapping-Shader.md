@@ -1,4 +1,4 @@
-The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface blending shader for **worlds**. It blends up to four PBR layers across a single mesh using vertex colors or a mask texture, with height-based blending, parallax occlusion mapping, rain, and puddles. Screen space reflections require the Depth Light prefab in `Assets/Mochie/Unity/Prefabs`, or any directional light with shadows enabled.
+The **Splat Mapping Shader** (`Mochie/Splat Mapping`) is a terrain and surface blending shader for **worlds**. It blends up to four PBR layers across a single mesh using vertex colors or a mask texture, with height-based blending, parallax occlusion mapping, rain, and puddles.
 
 ## Layer Blending Source
 
@@ -56,7 +56,7 @@ The same settings as [Layer 1](#layer-1-r), controlled by the blue channel and d
 
 - **Specular Highlights**: GGX specular highlights from realtime lights. The value sets their brightness.
 - **Environment Reflections**: Reflections of the world's reflection probes, with support for box projection and blending between probes. The value sets their strength.
-- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly.
+- **Screen Space Reflections**: Reflections of whatever is visible on screen, on top of the probe reflections. Only smooth surfaces (roughness below about 0.3) get them. The value (up to 1) sets how strongly they replace the probe reflections. Enabling them moves the material to the Transparent render queue (3000) with a grab pass. They can be expensive, so use them sparingly. Requires the Depth Light prefab (in `Assets/Mochie/Unity/Prefabs`) or any directional light with shadows.
   - **Edge Fade**: The distance from the edge of the screen at which screenspace reflections will fade out. This helps mask edges where there is no screen information. At 0 the edges are hard.
   - **Depth**: How far reflection rays reach, about 100 times this value in meters (about 20 m at 0.2). Objects further away only show in the probe reflections. Larger values reach further, but miss thin objects and leave a gap where objects meet the surface.
   - **Enable in VR**: Whether SSR is also used for VR players.
