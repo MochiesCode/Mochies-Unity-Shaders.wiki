@@ -123,7 +123,7 @@ This is the common **ORM** layout (occlusion, roughness, metallic) used by Unrea
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | ORM | Unreal, glTF, Substance | Occlusion | Roughness | Metallic | | Works as is. |
 | Mask Map | Unity HDRP | Metallic | Occlusion | Detail mask | Smoothness | Metallic `Red`, Occlusion `Green`, Roughness `Alpha`, and turn on **Smoothness Mode**. |
-| Metallic Smoothness | Unity Standard, URP | Metallic | | | Smoothness | Metallic `Red`, Roughness `Alpha`, **Smoothness Mode** on, and **Occlusion Strength** at 0, since the map has no occlusion. |
+| Metallic Smoothness | Unity Standard, URP | Metallic | Occlusion or height | | Smoothness | Metallic `Red`, Roughness `Alpha`, and turn on **Smoothness Mode**. Occlusion `Green` if green holds occlusion, otherwise **Occlusion Strength** at 0. For height, turn on **Packed Height** with Height `Green`. |
 
 Swapping from Unity's Standard shader with [Global Standard Settings](Utilities#global-standard-settings) doesn't carry over the smoothness stored in the metallic map's alpha, so set up the Metallic Smoothness layout by hand afterwards.
 
