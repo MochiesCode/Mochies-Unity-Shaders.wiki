@@ -39,14 +39,3 @@ The inspectors set the render queue automatically from the blending mode:
 
 - **Screen Space Reflections and refraction** need to render after opaque geometry. For example, Standard moves opaque materials with SSR to queue `2501`, and Uber's SSR and refraction require a queue of `2501` or higher.
 - **Render Queue Offset**: Most inspectors (Standard, Glass, Water, Particles, Taken 🔒) have an offset field that adds to or subtracts from the queue above.
-
-## 🧰 Editor Tools
-
-The package includes these editor utilities. See [Utilities](Utilities) for full details.
-
-- [Global Standard Settings](Utilities#global-standard-settings): Applies specularity, lightmapping, filtering, and AreaLit settings to many Standard materials at once, and swaps materials between Standard variants.
-- [Texture Packer](Utilities#texture-packer): A window that packs any channel of any texture into one texture, with filtering, previews, and presets.
-- [Pack Textures Button](Utilities#pack-textures-button): The **Pack Textures** button in the inspectors packs separate PBR maps into one packed texture.
-- [Convert to Flipbook Asset](Utilities#convert-to-flipbook-asset): Converts a GIF into a texture array flipbook.
-- [Create Material](Utilities#create-material): Creates a new material that uses Standard, Standard Lite, or Standard Mobile.
-- [Material Upgrader](Utilities#material-upgrader): Moves materials made with older versions of Standard or Standard Lite to the current version.
